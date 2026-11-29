@@ -1,0 +1,9 @@
+Baca CLAUDE.md di folder ini dulu, lalu HANDOFF-OTG-TOUCH-v2-CLAUDE.md (versi terbaru), lalu MEMORY.md §35 (koreksi atas handoff lama), §6, §12, §13, §33, §34. Jangan flash permanen (cuma fastboot boot, dan hanya setelah aku konfirmasi), jangan ubah GPT, jangan hapus backup. Pisahkan TERVERIFIKASI vs ASUMSI. Berhenti di titik BERHENTI dan lapor.
+
+Tugas: perbaiki USB OTG (keyboard USB) dan touchscreen FT5435 di Mi A1 tissot.
+
+Urutan:
+1. Touch dulu — uji ulang keyfix28 apa adanya + indikator ActiveButtons != 0 di layar. Kalau putih, touch sudah selesai; jangan sentuh I2C lagi.
+2. OTG — uji dulu pakai hub USB bertenaga. Kalau keyboard terdeteksi, xHCI benar; sisa pekerjaan cuma VBUS dari PMI8940.
+
+Aturan: tidak ada serial console, jadi semua hasil uji harus digambar di layar pakai Blt. Verifikasi image dulu sebelum fastboot boot. Jangan kirim image yang belum terverifikasi.

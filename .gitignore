@@ -1,0 +1,15 @@
+# Build outputs should never be committed
+firmware/edk2-msm/workspace/Build/
+firmware/edk2-msm/workspace/Build-*/
+**/*.wim
+**/*.cpio
+**/*.LOG1
+**/*.LOG2
+**/*.blf
+**/*.regtrans-ms
+
+# Local tool caches / editors
+__pycache__/
+*.pyc
+.vscode/
+.idea/

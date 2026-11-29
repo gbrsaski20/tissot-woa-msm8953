@@ -1,0 +1,3 @@
+#!/bin/sh
+export PYTHONPATH="C:\\Users\\Administrator\\Desktop\\tissot-uefi-backup\\full\\work\\edk2-msm\\Common\\edk2\\BaseTools\\Source\\Python"
+exec "/c/Users/Administrator/.workbuddy-ai/binaries/python/versions/3.13.12/python" "$@"

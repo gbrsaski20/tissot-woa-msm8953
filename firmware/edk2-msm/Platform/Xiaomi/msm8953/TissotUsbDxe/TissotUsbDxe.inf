@@ -1,0 +1,37 @@
+## @file
+#  Bring up the MSM8953 DWC3 controller as an xHCI host and register it as a
+#  non-discoverable PCI device so XhciDxe/UsbKbDxe can bind.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = TissotUsbDxe
+  FILE_GUID                      = 3d9e7a41-6b28-4f0c-8d17-59a2c4e6b8f3
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TissotUsbDxeEntryPoint
+
+[Sources]
+  TissotUsbDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  IoLib
+  DebugLib
+  MemoryAllocationLib
+  NonDiscoverableDeviceRegistrationLib
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid        ## CONSUMES
+  gEfiUsbIoProtocolGuid                 ## CONSUMES
+
+[Depex]
+  TRUE

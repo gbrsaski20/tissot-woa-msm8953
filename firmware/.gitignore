@@ -1,0 +1,8 @@
+work/
+evidence/*.img
+evidence/*.dtb
+evidence/*-iomem.txt
+evidence/*-dmesg.txt
+evidence/*-sha256.txt
+*.pyc
+__pycache__/

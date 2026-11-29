@@ -1,0 +1,20 @@
+﻿2021-06-05 07:20:50, Info                         [windeploy.exe] ------------------------------------------------
+2021-06-05 07:20:50, Info                         [windeploy.exe] WinDeploy.exe launched with command-line []...
+2021-06-05 07:20:50, Info                         [windeploy.exe] LogBootDeviceInfo:The firmware boot device ARC path is [multi(0)disk(0)rdisk(0)partition(52)] and NT path is [\Device\Harddisk0\Partition52].
+2021-06-05 07:20:50, Info                         [windeploy.exe] LogBootDeviceInfo:The system boot device ARC path is [multi(0)disk(0)rdisk(0)partition(53)] and NT path is [\Device\Harddisk0\Partition53].
+2021-06-05 07:20:50, Info                         [windeploy.exe] Waiting for essential OOBE services to start...
+2021-06-05 07:20:50, Info                         [windeploy.exe] Essential OOBE services started successfully.
+2021-06-05 07:20:50, Info                         [windeploy.exe] Found generalization state [0x4], setup.exe completion flag [False] --> launching setup.exe.
+2021-06-05 07:20:50, Info                         [windeploy.exe] Windeploy: Running default setup.
+2021-06-05 07:20:50, Info                         [windeploy.exe] Launching [C:\Windows\system32\oobe\setup.exe]...
+2021-06-05 07:21:38, Info                         [svchost.exe] Enter WinReIsWimBootEnabled
+2021-06-05 07:21:38, Info                         [svchost.exe] Parameters: pszWinDir: NULL
+2021-06-05 07:21:38, Info                         [svchost.exe] Exit WinReIsWimBootEnabled returns 0 with last error: 0x2
+2021-06-05 07:26:26, Info                         [windeploy.exe] ------------------------------------------------
+2021-06-05 07:26:26, Info                         [windeploy.exe] WinDeploy.exe launched with command-line []...
+2021-06-05 07:26:26, Info                         [windeploy.exe] LogBootDeviceInfo:The firmware boot device ARC path is [multi(0)disk(0)rdisk(0)partition(52)] and NT path is [\Device\Harddisk0\Partition52].
+2021-06-05 07:26:26, Info                         [windeploy.exe] LogBootDeviceInfo:The system boot device ARC path is [multi(0)disk(0)rdisk(0)partition(53)] and NT path is [\Device\Harddisk0\Partition53].
+2021-06-05 07:26:26, Info                         [windeploy.exe] Waiting for essential OOBE services to start...
+2021-06-05 07:26:26, Info                         [windeploy.exe] Essential OOBE services started successfully.
+2021-06-05 07:26:26, Error                        [windeploy.exe] Found failed generalization state [6] --> system is in an invalid state
+2021-06-05 07:26:26, Error                        [windeploy.exe] Failure occured during online installation; cannot complete at this time [0x8030000C]

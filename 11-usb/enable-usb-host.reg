@@ -1,0 +1,20 @@
+Windows Registry Editor Version 5.00
+
+; USB Mode Control V9.4 semantics: 1 = HOST, 2 = DEVICE.
+; Only the key that actually exists on the device will matter.
+; Requires administrator rights, then reboot (or pnputil /restart-device).
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ACPI\QCOM0597\0\Device Parameters]
+"RoleSwitchMode"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ACPI\QCOM0304\0\Device Parameters]
+"RoleSwitchMode"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ACPI\QCOM1A8B\0\Device Parameters]
+"RoleSwitchMode"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ACPI\QCOM0497\0\Device Parameters]
+"RoleSwitchMode"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ACPI\QCOM0897\0\Device Parameters]
+"RoleSwitchMode"=dword:00000001

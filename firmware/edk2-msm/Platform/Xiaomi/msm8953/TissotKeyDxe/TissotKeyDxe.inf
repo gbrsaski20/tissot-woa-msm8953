@@ -1,0 +1,34 @@
+## @file
+#  Volume-up key ConIn driver for Xiaomi Mi A1 (tissot).
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = TissotKeyDxe
+  FILE_GUID                      = 8f6b2d41-0c7e-4a35-9d18-5f2a6b1c0e77
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TissotKeyDxeEntryPoint
+
+[Sources]
+  TissotKeyDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  MemoryAllocationLib
+  IoLib
+  DebugLib
+
+[Protocols]
+  gEfiSimpleTextInProtocolGuid
+  gEfiAbsolutePointerProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+
+[Depex]
+  TRUE

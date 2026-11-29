@@ -1,0 +1,4 @@
+rescan
+list disk
+exit
+

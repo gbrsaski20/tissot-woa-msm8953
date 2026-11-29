@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FeatureManifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/embedded/2004/10/ImageUpdate" Revision="1" SchemaVersion="1.3">
+  <!--
+    tissot-minimal: SoC-agnostic subset of n00b69/woa-beryllium drivers.
+
+    INCLUDED:
+      - ANYSOC setup/signature/version support
+      - Qualcomm USB VID/PID based ADB, serial, diagnostic and network drivers
+
+    EXCLUDED:
+      - components/QC845 (SDM845 / ACPI QCOM8450 / Adreno 630)
+      - all beryllium panel/touch/battery/WLAN/graphics extensions
+      - AppX phone packages
+
+    Reason: Xiaomi Mi A1 (tissot) is MSM8953, not SDM845. The QC845 binaries
+    bind to SDM845 ACPI IDs and IP blocks and cannot be made to work by
+    renaming INF IDs. This manifest is safe to stage but does not by itself
+    make Wi-Fi, GPU, touch, battery or cellular work in Windows.
+  -->
+  <Drivers>
+    <BaseDriverPackages>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.BASE\Settings\Version" Name="phonereleaseversion.inf" ID="phonereleaseversion"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.BASE\Signature\DesktopSignature" Name="desktopsignature.inf" ID="desktopsignature"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.BASE\Signature\SSDE" Name="ssde.inf" ID="ssde"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.BASE\Setup" Name="BypassNRO.inf" ID="BypassNRO"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.BASE\Setup" Name="desktopsetup.inf" ID="desktopsetup"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.MOBILE_RIL_EXTRAS\EMBDeviceMetadata" Name="EMBDeviceMetadata.inf" ID="EMBDeviceMetadata"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.MOBILE_RIL\AudioCoreExt" Name="AudioCoreExt.inf" ID="AudioCoreExt"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\SUPPORT.DESKTOP.MOBILE_RIL\EMB" Name="emb.inf" ID="emb"/>
+
+      <!-- Generic Qualcomm USB interfaces; matched by USB\VID_xxxx&PID_xxxx. -->
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcadb.inf" ID="qcadb"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcfilter.inf" ID="qcfilter"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcnet.inf" ID="qcnet"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcser.inf" ID="qcser"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qdbusb.inf" ID="qdbusb"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcwwan.inf" ID="qcwwan"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcwdfser.inf" ID="qcwdfser"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcwdfmdm.inf" ID="qcwdfmdm"/>
+      <DriverPackageFile Path="$(mspackageroot)\components\QCOM" Name="qcmdm.inf" ID="qcmdm"/>
+    </BaseDriverPackages>
+  </Drivers>
+</FeatureManifest>

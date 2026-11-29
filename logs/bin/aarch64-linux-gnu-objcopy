@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "/c/Program Files/LLVM/bin/llvm-objcopy" "$@"

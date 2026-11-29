@@ -1,0 +1,10 @@
+﻿2021-06-05 07:20:55, Error                 CONX   ApphelpDebug: ERROR,ApphelpChpeModSettingsFromQueryResult,872,SdbQueryResults was null or not the correct size.
+
+2021-06-05 07:40:52, Error                 SYSPRP BCD: File is not system store. File: \Device\HarddiskVolume52\EFI\Microsoft\Boot\BCD Status: 0
+2021-06-05 07:40:52, Error                 SYSPRP Sysprep_Specialize_Bcd: There was an error opening the system store. Status=[0xC0000098]
+2021-06-05 07:40:52, Error                 SYSPRP ActionPlatform::LaunchModule: Failure occurred while executing 'Sysprep_Online_Specialize_Bcd' from C:\Windows\System32\spbcd.dll; dwRet = 0x3ee
+2021-06-05 07:40:52, Error                 SYSPRP SysprepSession::ExecuteAction: Failed during sysprepModule operation; dwRet = 0x3ee
+2021-06-05 07:40:52, Error                 SYSPRP SysprepSession::ExecuteInternal: Error in executing action for Microsoft-Windows-Sysprep-SpBcd; dwRet = 0x3ee
+2021-06-05 07:40:52, Error                 SYSPRP SysprepSession::Execute: Error in executing actions from C:\Windows\System32\Sysprep\ActionFiles\Specialize.xml; dwRet = 0x3ee
+2021-06-05 07:40:52, Error                 SYSPRP RunPlatformActions:Failed while executing Sysprep session actions; dwRet = 0x3ee
+2021-06-05 07:40:52, Error      [0x0f0435] SYSPRP Callback_Specialize: An error occurred while either deciding if we need to specialize or while specializing; dwRet = 0x3ee[gle=0x00000002]

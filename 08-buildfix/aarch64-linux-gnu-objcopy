@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Windows shim: emulate aarch64-linux-gnu-objcopy.
+#
+# Zig's `objcopy` does not implement the GNU binary-input interface
+# (-I binary / -B <arch> / --rename-section), which EDK2 uses to turn
+# .rc HII resources into .hii sections. Use the real LLVM objcopy, which
+# supports that interface and emits the same SHF_ALLOC|SHF_WRITE .hii
+# section that GNU objcopy produces.
+exec "/c/Program Files/LLVM/bin/llvm-objcopy.exe" "$@"

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#python `dirname $0`/RunToolFromSource.py `basename $0` $*
+
+# If a ${PYTHON_COMMAND} command is available, use it in preference to python
+if command -v ${PYTHON_COMMAND} >/dev/null 2>&1; then
+    python_exe=${PYTHON_COMMAND}
+fi
+
+full_cmd=${BASH_SOURCE:-$0} # see http://mywiki.wooledge.org/BashFAQ/028 for a discussion of why $0 is not a good choice here
+dir=$(dirname "$full_cmd")
+cmd=${full_cmd##*[\\/]}
+
+# LOCAL WINDOWS PATCH: native python needs a Windows-style PYTHONPATH.
+py_dir="$dir/../../Source/Python"
+if command -v cygpath >/dev/null 2>&1; then
+  py_dir="$(cygpath -w "$py_dir")"
+  export PYTHONPATH="$py_dir${PYTHONPATH:+;$PYTHONPATH}"
+else
+  export PYTHONPATH="$py_dir${PYTHONPATH:+:$PYTHONPATH}"
+fi
+exec "${python_exe:-python}" "$dir/../../Source/Python/$cmd/$cmd.py" "$@"

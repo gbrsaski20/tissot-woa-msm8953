@@ -1,0 +1,1641 @@
+EDK2 Path: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2
+EDK2_PLATFORMS Path: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2-platforms
+msgfmt not found: skipping SimpleInit locale compilation
+Loading previous configuration from /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/Conf/BuildEnv.sh
+Using EDK2 in-source Basetools
+WORKSPACE: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace
+EDK_TOOLS_PATH: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools
+CONF_PATH: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/Conf
++ '[' 1 '!=' 1 ']'
++ SPLIT_DSDT=false
++ EXT=
++ '[' -f configs/devices/tissot.conf ']'
++ source configs/devices/tissot.conf
+++ SOC_PLATFORM=MSM8953
+++ VENDOR_NAME=Xiaomi
+++ PLATFORM_NAME=tissot
+++ BOOTIMG_OS_PATCH_LEVEL=2025-07
+++ BOOTIMG_OS_VERSION=15.0.0
+++ BOOTIMG_HEADER_VERSION=0
++ typeset -l SOC_PLATFORM_L=MSM8953
++ '[' -f configs/msm8953.conf ']'
++ source configs/msm8953.conf
+++ FD_BASE=0xCE000000
+++ FD_SIZE=0x02000000
++ source configs/devices/tissot.conf
+++ SOC_PLATFORM=MSM8953
+++ VENDOR_NAME=Xiaomi
+++ PLATFORM_NAME=tissot
+++ BOOTIMG_OS_PATCH_LEVEL=2025-07
+++ BOOTIMG_OS_VERSION=15.0.0
+++ BOOTIMG_HEADER_VERSION=0
++ false
++ _load_platform_hooks Platform/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/platform.sh.inc ']'
++ _load_platform_hooks Silicon/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/platform.sh.inc ']'
++ source /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/platform.sh.inc
++ _load_platform_hooks Silicon/Qualcomm/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/Qualcomm/platform.sh.inc ']'
++ _load_platform_hooks Platform/Xiaomi/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/platform.sh.inc ']'
++ _load_platform_hooks Silicon/Qualcomm/msm8953/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/Qualcomm/msm8953/platform.sh.inc ']'
++ source /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/Qualcomm/msm8953/platform.sh.inc
++ _load_platform_hooks Platform/Xiaomi/msm8953/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/platform.sh.inc ']'
++ _load_platform_hooks Platform/Xiaomi/msm8953/tissot.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.sh.inc ']'
++ _load_platform_hooks Platform/Xiaomi/msm8953/tissot.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.sh.inc ']'
++ _call_hook platform_pre_acpi
++ local NAME=platform_pre_acpi
++ shift
++ declare -F platform_pre_acpi
++ return 0
++ false
++ rm -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/boot-tissot.img '/c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/uefi-tissot*'
++ 'C:\Users\Administrator\AppData\Local\Programs\WorkBuddyAI\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\safe-bin/rm' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/boot-tissot.img '/c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/uefi-tissot*'
++ case "${MODE}" in
++ _MODE=RELEASE
++ echo 'Building BootShim'
+Building BootShim
++ pushd /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/BootShim
+~/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/BootShim ~/Desktop/tissot-uefi-backup/full/work/edk2-msm
++ rm -f BootShim.bin BootShim.elf BootShim.Dualboot.bin BootShim.Dualboot.elf
++ 'C:\Users\Administrator\AppData\Local\Programs\WorkBuddyAI\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\safe-bin/rm' -f BootShim.bin BootShim.elf BootShim.Dualboot.bin BootShim.Dualboot.elf
++ make UEFI_BASE=0xCE000000 UEFI_SIZE=0x02000000
+aarch64-linux-gnu-gcc -c BootShim.S -o BootShim.elf -DUEFI_BASE=0xCE000000 -DUEFI_SIZE=0x02000000
+aarch64-linux-gnu-objcopy -O binary BootShim.elf BootShim.bin
+aarch64-linux-gnu-gcc -c BootShim.Dualboot.S -o BootShim.Dualboot.elf -DUEFI_BASE=0xCE000000 -DUEFI_SIZE=0x02000000
+aarch64-linux-gnu-objcopy -O binary BootShim.Dualboot.elf BootShim.Dualboot.bin
++ popd
+~/Desktop/tissot-uefi-backup/full/work/edk2-msm
++ _call_hook platform_pre_build
++ local NAME=platform_pre_build
++ shift
++ declare -F platform_pre_build
++ return 0
++ mkdir -p /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/Conf
++ cp /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/build_rule.txt /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/tools_def.txt /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/Conf/
++ build -s -n 1 -a AARCH64 -t CLANG38 -p /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.dsc -b RELEASE -D FIRMWARE_VER=e195262 -D USE_UART=0 -D FIX_CLANG=0 -D NO_EXCEPTION_DISPLAY=0 -D FD_BASE=0xCE000000 -D FD_SIZE=0x02000000 -D ENABLE_LINUX_UTILS=
+Build environment: Windows-10-10.0.19045-SP0
+Build start time: 22:32:29, Nov.28 2026
+
+WORKSPACE        = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace
+PACKAGES_PATH    = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\common\edk2;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\common\edk2-platforms;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\gpldrivers\library\simpleinit;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\gpldrivers
+EDK_TOOLS_PATH   = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\common\edk2\basetools
+CONF_PATH        = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\conf
+PYTHON_COMMAND   = python
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+
+Processing meta-data .
+Architecture(s)  = AARCH64
+Build target     = RELEASE
+Toolchain        = CLANG38
+
+Active Platform          = C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\tissot.dsc
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+...Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+..................... done!
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseStackCheckLib\BaseStackCheckLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\CompilerIntrinsicsLib\CompilerIntrinsicsLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeHobLib\DxeHobLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiDriverEntryPoint\UefiDriverEntryPoint.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiLib\UefiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiDevicePathLib\UefiDevicePathLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiRuntimeServicesTableLib\UefiRuntimeServicesTableLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiMemoryAllocationLib\UefiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiBootServicesTableLib\UefiBootServicesTableLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugLibSerialPort\BaseDebugLibSerialPort.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\Msm8953UartSerialPortLib\Msm8953UartSerialPortLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePrintLib\BasePrintLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugPrintErrorLevelLib\BaseDebugPrintErrorLevelLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseIoLibIntrinsic\BaseIoLibIntrinsic.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\RegisterFilterLibNull\RegisterFilterLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseMemoryLib\BaseMemoryLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseLib\BaseLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxePcdLib\DxePcdLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootMaintenanceManagerUiLib\BootMaintenanceManagerUiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootManagerUiLib\BootManagerUiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DeviceManagerUiLib\DeviceManagerUiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\FileExplorerLib\FileExplorerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugLibNull\BaseDebugLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmSmcPsciResetSystemLib\ArmSmcPsciResetSystemLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmSmcLib\ArmSmcLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\FrameBufferBltLib\FrameBufferBltLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\DxeDtPlatformDtbLoaderLibDefault\DxeDtPlatformDtbLoaderLibDefault.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmGicArchLib\ArmGicArchLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Drivers\ArmGic\ArmGicLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiScsiLib\UefiScsiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\GPLDrivers\Library\SimpleInit\libs\libufdt\UfdtLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\PlatformPrePiLib\PlatformPrePiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\MemoryInitPeiLib\PeiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\PlatformPeiLib\PlatformPeiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\MemoryMapHelperLib\MemoryMapHelperLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiMemoryAllocationLib\PrePiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\Library\tissot\PlatformMemoryMapLib\PlatformMemoryMapLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiLib\PrePiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiExtractGuidedSectionLib\PrePiExtractGuidedSectionLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiHobLib\PrePiHobLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePerformanceLibNull\BasePerformanceLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPlatformPkg\Library\PrePiHobListPointerLib\PrePiHobListPointerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeSecurityManagementLib\DxeSecurityManagementLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\VirtualRealTimeClockLib\VirtualRealTimeClockLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BaseBmpSupportLib\BaseBmpSupportLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\CustomizedDisplayLib\CustomizedDisplayLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellAcpiViewCommandLib\UefiShellAcpiViewCommandLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellNetwork1CommandsLib\UefiShellNetwork1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellInstall1CommandsLib\UefiShellInstall1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellDebug1CommandsLib\UefiShellDebug1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellDriver1CommandsLib\UefiShellDriver1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel3CommandsLib\UefiShellLevel3CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel1CommandsLib\UefiShellLevel1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel2CommandsLib\UefiShellLevel2CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiApplicationEntryPoint\UefiApplicationEntryPoint.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\NetworkPkg\Library\DxeNetLib\DxeNetLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellBcfgCommandLib\UefiShellBcfgCommandLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellCommandLib\UefiShellCommandLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiHandleParsingLib\UefiHandleParsingLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLib\UefiShellLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseOrderedCollectionRedBlackTreeLib\BaseOrderedCollectionRedBlackTreeLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiFileHandleLib\UefiFileHandleLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\LzmaCustomDecompressLib\LzmaCustomDecompressLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCrc32GuidedSectionExtractLib\DxeCrc32GuidedSectionExtractLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DebugAgentLibNull\DebugAgentLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffLib\BasePeCoffLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCorePerformanceLib\DxeCorePerformanceLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseUefiDecompressLib\BaseUefiDecompressLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeExtractGuidedSectionLib\DxeExtractGuidedSectionLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffExtraActionLibNull\BasePeCoffExtraActionLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeCoreHobLib\DxeCoreHobLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeCoreEntryPoint\DxeCoreEntryPoint.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCoreMemoryAllocationLib\DxeCoreMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\NonDiscoverableDeviceRegistrationLib\NonDiscoverableDeviceRegistrationLib.inf [AARCH64]
+
+
+build.py...
+ : error 000E: c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Library\NonDiscoverableDeviceRegistrationLib\NonDiscoverableDeviceRegistrationLib\OUTPUT\NonDiscoverableDeviceRegistrationLib.obj.deps doesn't exist
+	[Errno 2] No such file or directory: 'c:\\users\\administrator\\desktop\\tissot-uefi-backup\\full\\work\\edk2-msm\\workspace\\Build\\tissot\\RELEASE_CLANG38\\AARCH64\\MdeModulePkg\\Library\\NonDiscoverableDeviceRegistrationLib\\NonDiscoverableDeviceRegistrationLib\\OUTPUT\\NonDiscoverableDeviceRegistrationLib.obj.deps'
+
+
+build.py...
+ : error 000E: c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Library\NonDiscoverableDeviceRegistrationLib\NonDiscoverableDeviceRegistrationLib\OUTPUT\NonDiscoverableDeviceRegistrationLib.obj.deps doesn't exist
+	[Errno 2] No such file or directory: 'c:\\users\\administrator\\desktop\\tissot-uefi-backup\\full\\work\\edk2-msm\\workspace\\Build\\tissot\\RELEASE_CLANG38\\AARCH64\\MdeModulePkg\\Library\\NonDiscoverableDeviceRegistrationLib\\NonDiscoverableDeviceRegistrationLib\\OUTPUT\\NonDiscoverableDeviceRegistrationLib.obj.deps'
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiUsbLib\UefiUsbLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePcdLibNull\BasePcdLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VariablePolicyLib\VariablePolicyLibRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BaseVariableFlashInfoLib\BaseVariableFlashInfoLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VarCheckLib\VarCheckLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\AuthVariableLibNull\AuthVariableLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\TpmMeasurementLibNull\TpmMeasurementLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiRuntimeLib\UefiRuntimeLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseSynchronizationLib\BaseSynchronizationLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseSafeIntLib\BaseSafeIntLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\SOCSmbiosInfoLib\SOCSmbiosInfoLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\GPLDrivers\Library\SimpleInit\src\lib\SimpleInitLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\TimeBaseLib\TimeBaseLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\FdtLib\FdtLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\GPLDrivers\Library\SimpleInit\libs\compatible\SimpleInitCompatible.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\RenegadePkg\Library\PlatformBootManagerLib\PlatformBootManagerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiBootManagerLib\UefiBootManagerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootLogoLib\BootLogoLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCapsuleLibNull\DxeCapsuleLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\MsPlatformDevicesLib\MsPlatformDevicesLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeReportStatusCodeLib\DxeReportStatusCodeLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VariablePolicyHelperLib\VariablePolicyHelperLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeServicesLib\DxeServicesLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxePerformanceLib\DxePerformanceLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiHiiLib\UefiHiiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiSortLib\UefiSortLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiHiiServicesLib\UefiHiiServicesLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmArchTimerLib\ArmArchTimerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmGenericTimerPhyCounterLib\ArmGenericTimerPhyCounterLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeServicesTableLib\DxeServicesTableLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmExceptionLib\ArmExceptionLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseCpuLib\BaseCpuLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmMmuLib\ArmMmuBaseLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\DefaultExceptionHandlerLib\DefaultExceptionHandlerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmCacheMaintenanceLib\ArmCacheMaintenanceLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmDisassemblerLib\ArmDisassemblerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmLib\ArmBaseLib.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffGetEntryPointLib\BasePeCoffGetEntryPointLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe\DEBUG\SdMmcPciHcDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe\DEBUG\SdMmcPciHcDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe\DEBUG\SdMmcPciHcDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe\DEBUG\SdMmcPciHcDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Core\RuntimeDxe\RuntimeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\RuntimeDxe\RuntimeDxe\DEBUG\RuntimeDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\RuntimeDxe\RuntimeDxe\DEBUG\RuntimeDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\RuntimeDxe\RuntimeDxe\DEBUG\RuntimeDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\RuntimeDxe\RuntimeDxe\DEBUG\RuntimeDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\MetronomeDxe\MetronomeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\MetronomeDxe\MetronomeDxe\DEBUG\MetronomeDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\MetronomeDxe\MetronomeDxe\DEBUG\MetronomeDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\MetronomeDxe\MetronomeDxe\DEBUG\MetronomeDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\MetronomeDxe\MetronomeDxe\DEBUG\MetronomeDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe\DEBUG\AcpiPlatform.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe\DEBUG\AcpiPlatform.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe\DEBUG\AcpiPlatform.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe\DEBUG\AcpiPlatform.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe\DEBUG\GraphicsConsoleDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe\DEBUG\GraphicsConsoleDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe\DEBUG\GraphicsConsoleDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe\DEBUG\GraphicsConsoleDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe\DEBUG\SetupBrowser.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe\DEBUG\SetupBrowser.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe\DEBUG\SetupBrowser.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe\DEBUG\SetupBrowser.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe\DEBUG\UsbMouseDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe\DEBUG\UsbMouseDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe\DEBUG\UsbMouseDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe\DEBUG\UsbMouseDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe\DEBUG\PartitionDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe\DEBUG\PartitionDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe\DEBUG\PartitionDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe\DEBUG\PartitionDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Drivers\TimerDxe\TimerDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\TimerDxe\TimerDxe\DEBUG\ArmTimerDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\TimerDxe\TimerDxe\DEBUG\ArmTimerDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\TimerDxe\TimerDxe\DEBUG\ArmTimerDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\TimerDxe\TimerDxe\DEBUG\ArmTimerDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe\DEBUG\UsbMouseAbsolutePointerDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe\DEBUG\UsbMouseAbsolutePointerDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe\DEBUG\UsbMouseAbsolutePointerDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe\DEBUG\UsbMouseAbsolutePointerDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\PrintDxe\PrintDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PrintDxe\PrintDxe\DEBUG\PrintDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PrintDxe\PrintDxe\DEBUG\PrintDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PrintDxe\PrintDxe\DEBUG\PrintDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PrintDxe\PrintDxe\DEBUG\PrintDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe\DEBUG\ResetSystemRuntimeDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe\DEBUG\ResetSystemRuntimeDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe\DEBUG\ResetSystemRuntimeDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe\DEBUG\ResetSystemRuntimeDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\CapsuleRuntimeDxe\CapsuleRuntimeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\CapsuleRuntimeDxe\CapsuleRuntimeDxe\DEBUG\CapsuleRuntimeDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\CapsuleRuntimeDxe\CapsuleRuntimeDxe\DEBUG\CapsuleRuntimeDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\CapsuleRuntimeDxe\CapsuleRuntimeDxe\DEBUG\CapsuleRuntimeDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\CapsuleRuntimeDxe\CapsuleRuntimeDxe\DEBUG\CapsuleRuntimeDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\ReportStatusCodeRouter\RuntimeDxe\ReportStatusCodeRouterRuntimeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ReportStatusCodeRouter\RuntimeDxe\ReportStatusCodeRouterRuntimeDxe\DEBUG\ReportStatusCodeRouterRuntimeDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ReportStatusCodeRouter\RuntimeDxe\ReportStatusCodeRouterRuntimeDxe\DEBUG\ReportStatusCodeRouterRuntimeDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ReportStatusCodeRouter\RuntimeDxe\ReportStatusCodeRouterRuntimeDxe\DEBUG\ReportStatusCodeRouterRuntimeDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ReportStatusCodeRouter\RuntimeDxe\ReportStatusCodeRouterRuntimeDxe\DEBUG\ReportStatusCodeRouterRuntimeDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe\DEBUG\EmmcDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe\DEBUG\EmmcDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe\DEBUG\EmmcDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe\DEBUG\EmmcDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe\DEBUG\ScsiBus.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe\DEBUG\ScsiBus.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe\DEBUG\ScsiBus.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe\DEBUG\ScsiBus.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\RenegadePkg\Application\Reboot2PayloadApp\Reboot2PayloadApp.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Application\Reboot2PayloadApp\Reboot2PayloadApp\DEBUG\Reboot2PayloadApp.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Application\Reboot2PayloadApp\Reboot2PayloadApp\DEBUG\Reboot2PayloadApp.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Application\Reboot2PayloadApp\Reboot2PayloadApp\DEBUG\Reboot2PayloadApp.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Application\Reboot2PayloadApp\Reboot2PayloadApp\DEBUG\Reboot2PayloadApp.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\EsrtFmpDxe\EsrtFmpDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\EsrtFmpDxe\EsrtFmpDxe\DEBUG\EsrtFmpDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\EsrtFmpDxe\EsrtFmpDxe\DEBUG\EsrtFmpDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\EsrtFmpDxe\EsrtFmpDxe\DEBUG\EsrtFmpDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\EsrtFmpDxe\EsrtFmpDxe\DEBUG\EsrtFmpDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\SimpleTextInOutSerial\SimpleTextInOutSerial.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\SimpleTextInOutSerial\SimpleTextInOutSerial\DEBUG\SimpleTextInOutSerial.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\SimpleTextInOutSerial\SimpleTextInOutSerial\DEBUG\SimpleTextInOutSerial.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\SimpleTextInOutSerial\SimpleTextInOutSerial\DEBUG\SimpleTextInOutSerial.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\SimpleTextInOutSerial\SimpleTextInOutSerial\DEBUG\SimpleTextInOutSerial.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SimpleFbDxe\SimpleFbDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SimpleFbDxe\SimpleFbDxe\DEBUG\SimpleFbDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SimpleFbDxe\SimpleFbDxe\DEBUG\SimpleFbDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SimpleFbDxe\SimpleFbDxe\DEBUG\SimpleFbDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SimpleFbDxe\SimpleFbDxe\DEBUG\SimpleFbDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SmbiosDxe\SmbiosDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SmbiosDxe\SmbiosDxe\DEBUG\SmbiosDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SmbiosDxe\SmbiosDxe\DEBUG\SmbiosDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SmbiosDxe\SmbiosDxe\DEBUG\SmbiosDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SmbiosDxe\SmbiosDxe\DEBUG\SmbiosDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\TerminalDxe\TerminalDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\TerminalDxe\TerminalDxe\DEBUG\TerminalDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\TerminalDxe\TerminalDxe\DEBUG\TerminalDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\TerminalDxe\TerminalDxe\DEBUG\TerminalDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\TerminalDxe\TerminalDxe\DEBUG\TerminalDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Drivers\VirtualKeyboardDxe\VirtualKeyboardDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\VirtualKeyboardDxe\VirtualKeyboardDxe\DEBUG\VirtualKeyboardDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\VirtualKeyboardDxe\VirtualKeyboardDxe\DEBUG\VirtualKeyboardDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\VirtualKeyboardDxe\VirtualKeyboardDxe\DEBUG\VirtualKeyboardDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\VirtualKeyboardDxe\VirtualKeyboardDxe\DEBUG\VirtualKeyboardDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\RenegadePkg\Drivers\KernelErrataPatcher\KernelErrataPatcher.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\KernelErrataPatcher\KernelErrataPatcher\DEBUG\KernelErrataPatcher.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\KernelErrataPatcher\KernelErrataPatcher\DEBUG\KernelErrataPatcher.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\KernelErrataPatcher\KernelErrataPatcher\DEBUG\KernelErrataPatcher.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\KernelErrataPatcher\KernelErrataPatcher\DEBUG\KernelErrataPatcher.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Drivers\DtPlatformDxe\DtPlatformDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\DtPlatformDxe\DtPlatformDxe\DEBUG\DtPlatformDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\DtPlatformDxe\DtPlatformDxe\DEBUG\DtPlatformDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\DtPlatformDxe\DtPlatformDxe\DEBUG\DtPlatformDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\Drivers\DtPlatformDxe\DtPlatformDxe\DEBUG\DtPlatformDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\WatchdogTimerDxe\WatchdogTimer.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\WatchdogTimerDxe\WatchdogTimer\DEBUG\WatchdogTimer.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\WatchdogTimerDxe\WatchdogTimer\DEBUG\WatchdogTimer.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\WatchdogTimerDxe\WatchdogTimer\DEBUG\WatchdogTimer.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\WatchdogTimerDxe\WatchdogTimer\DEBUG\WatchdogTimer.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Drivers\ArmGic\ArmGicDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\ArmGic\ArmGicDxe\DEBUG\ArmGicDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\ArmGic\ArmGicDxe\DEBUG\ArmGicDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\ArmGic\ArmGicDxe\DEBUG\ArmGicDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\ArmGic\ArmGicDxe\DEBUG\ArmGicDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\PciBusDxe\PciBusDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\PciBusDxe\PciBusDxe\DEBUG\PciBusDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\PciBusDxe\PciBusDxe\DEBUG\PciBusDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\PciBusDxe\PciBusDxe\DEBUG\PciBusDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\PciBusDxe\PciBusDxe\DEBUG\PciBusDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\StatusCodeHandler\RuntimeDxe\StatusCodeHandlerRuntimeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\StatusCodeHandler\RuntimeDxe\StatusCodeHandlerRuntimeDxe\DEBUG\StatusCodeHandlerRuntimeDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\StatusCodeHandler\RuntimeDxe\StatusCodeHandlerRuntimeDxe\DEBUG\StatusCodeHandlerRuntimeDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\StatusCodeHandler\RuntimeDxe\StatusCodeHandlerRuntimeDxe\DEBUG\StatusCodeHandlerRuntimeDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\StatusCodeHandler\RuntimeDxe\StatusCodeHandlerRuntimeDxe\DEBUG\StatusCodeHandlerRuntimeDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\XhciDxe\XhciDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\XhciDxe\XhciDxe\DEBUG\XhciDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\XhciDxe\XhciDxe\DEBUG\XhciDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\XhciDxe\XhciDxe\DEBUG\XhciDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\XhciDxe\XhciDxe\DEBUG\XhciDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDevice.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDevice\DEBUG\SynapticsTouchDeviceDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDevice\DEBUG\SynapticsTouchDeviceDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDevice\DEBUG\SynapticsTouchDeviceDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDevice\DEBUG\SynapticsTouchDeviceDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Disk\UnicodeCollation\EnglishDxe\EnglishDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\UnicodeCollation\EnglishDxe\EnglishDxe\DEBUG\EnglishDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\UnicodeCollation\EnglishDxe\EnglishDxe\DEBUG\EnglishDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\UnicodeCollation\EnglishDxe\EnglishDxe\DEBUG\EnglishDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\UnicodeCollation\EnglishDxe\EnglishDxe\DEBUG\EnglishDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Scsi\ScsiDiskDxe\ScsiDiskDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiDiskDxe\ScsiDiskDxe\DEBUG\ScsiDisk.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiDiskDxe\ScsiDiskDxe\DEBUG\ScsiDisk.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiDiskDxe\ScsiDiskDxe\DEBUG\ScsiDisk.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiDiskDxe\ScsiDiskDxe\DEBUG\ScsiDisk.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\HiiDatabaseDxe\HiiDatabaseDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\HiiDatabaseDxe\HiiDatabaseDxe\DEBUG\HiiDatabase.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\HiiDatabaseDxe\HiiDatabaseDxe\DEBUG\HiiDatabase.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\HiiDatabaseDxe\HiiDatabaseDxe\DEBUG\HiiDatabase.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\HiiDatabaseDxe\HiiDatabaseDxe\DEBUG\HiiDatabase.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\RenegadePkg\Drivers\SetCPUFreqDxe\SetCPUFreqDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\SetCPUFreqDxe\SetCPUFreqDxe\DEBUG\SetCPUFreqDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\SetCPUFreqDxe\SetCPUFreqDxe\DEBUG\SetCPUFreqDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\SetCPUFreqDxe\SetCPUFreqDxe\DEBUG\SetCPUFreqDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\SetCPUFreqDxe\SetCPUFreqDxe\DEBUG\SetCPUFreqDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe\DEBUG\UsbBusDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe\DEBUG\UsbBusDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe\DEBUG\UsbBusDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe\DEBUG\UsbBusDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\FvSimpleFileSystemDxe\FvSimpleFileSystemDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\FvSimpleFileSystemDxe\FvSimpleFileSystemDxe\DEBUG\FvSimpleFileSystem.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\FvSimpleFileSystemDxe\FvSimpleFileSystemDxe\DEBUG\FvSimpleFileSystem.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\FvSimpleFileSystemDxe\FvSimpleFileSystemDxe\DEBUG\FvSimpleFileSystem.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\FvSimpleFileSystemDxe\FvSimpleFileSystemDxe\DEBUG\FvSimpleFileSystem.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\TissotUsbDxe\TissotUsbDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotUsbDxe\TissotUsbDxe\DEBUG\TissotUsbDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotUsbDxe\TissotUsbDxe\DEBUG\TissotUsbDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotUsbDxe\TissotUsbDxe\DEBUG\TissotUsbDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotUsbDxe\TissotUsbDxe\DEBUG\TissotUsbDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\PrePi\PrePi.inf [AARCH64]
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\PrePi\PrePi\DEBUG\Sec.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\PrePi\PrePi\DEBUG\Sec.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\PrePi\PrePi\DEBUG\Sec.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\PrePi\PrePi\DEBUG\Sec.map
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SecurityStubDxe\SecurityStubDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SecurityStubDxe\SecurityStubDxe\DEBUG\SecurityStubDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SecurityStubDxe\SecurityStubDxe\DEBUG\SecurityStubDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SecurityStubDxe\SecurityStubDxe\DEBUG\SecurityStubDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SecurityStubDxe\SecurityStubDxe\DEBUG\SecurityStubDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\RealTimeClockRuntimeDxe\RealTimeClockRuntimeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\RealTimeClockRuntimeDxe\RealTimeClockRuntimeDxe\DEBUG\RealTimeClock.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\RealTimeClockRuntimeDxe\RealTimeClockRuntimeDxe\DEBUG\RealTimeClock.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\RealTimeClockRuntimeDxe\RealTimeClockRuntimeDxe\DEBUG\RealTimeClock.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\RealTimeClockRuntimeDxe\RealTimeClockRuntimeDxe\DEBUG\RealTimeClock.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\BootGraphicsResourceTableDxe\BootGraphicsResourceTableDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\BootGraphicsResourceTableDxe\BootGraphicsResourceTableDxe\DEBUG\BootGraphicsResourceTableDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\BootGraphicsResourceTableDxe\BootGraphicsResourceTableDxe\DEBUG\BootGraphicsResourceTableDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\BootGraphicsResourceTableDxe\BootGraphicsResourceTableDxe\DEBUG\BootGraphicsResourceTableDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\BootGraphicsResourceTableDxe\BootGraphicsResourceTableDxe\DEBUG\BootGraphicsResourceTableDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\NonDiscoverablePciDeviceDxe\NonDiscoverablePciDeviceDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\NonDiscoverablePciDeviceDxe\NonDiscoverablePciDeviceDxe\DEBUG\NonDiscoverablePciDeviceDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\NonDiscoverablePciDeviceDxe\NonDiscoverablePciDeviceDxe\DEBUG\NonDiscoverablePciDeviceDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\NonDiscoverablePciDeviceDxe\NonDiscoverablePciDeviceDxe\DEBUG\NonDiscoverablePciDeviceDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\NonDiscoverablePciDeviceDxe\NonDiscoverablePciDeviceDxe\DEBUG\NonDiscoverablePciDeviceDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\DevicePathDxe\DevicePathDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DevicePathDxe\DevicePathDxe\DEBUG\DevicePathDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DevicePathDxe\DevicePathDxe\DEBUG\DevicePathDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DevicePathDxe\DevicePathDxe\DEBUG\DevicePathDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DevicePathDxe\DevicePathDxe\DEBUG\DevicePathDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\EmbeddedMonotonicCounter\EmbeddedMonotonicCounter.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\EmbeddedMonotonicCounter\EmbeddedMonotonicCounter\DEBUG\EmbeddedMonotonicCounter.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\EmbeddedMonotonicCounter\EmbeddedMonotonicCounter\DEBUG\EmbeddedMonotonicCounter.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\EmbeddedMonotonicCounter\EmbeddedMonotonicCounter\DEBUG\EmbeddedMonotonicCounter.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\EmbeddedPkg\EmbeddedMonotonicCounter\EmbeddedMonotonicCounter\DEBUG\EmbeddedMonotonicCounter.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\TissotEmmcDiagDxe\TissotEmmcDiagDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotEmmcDiagDxe\TissotEmmcDiagDxe\DEBUG\TissotEmmcDiagDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotEmmcDiagDxe\TissotEmmcDiagDxe\DEBUG\TissotEmmcDiagDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotEmmcDiagDxe\TissotEmmcDiagDxe\DEBUG\TissotEmmcDiagDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotEmmcDiagDxe\TissotEmmcDiagDxe\DEBUG\TissotEmmcDiagDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDevice.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDevice\DEBUG\SynapticsTCMDeviceDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDevice\DEBUG\SynapticsTCMDeviceDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDevice\DEBUG\SynapticsTCMDeviceDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDevice\DEBUG\SynapticsTCMDeviceDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\RenegadePkg\Drivers\LogoDxe\LogoDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\LogoDxe\LogoDxe\DEBUG\LogoDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\LogoDxe\LogoDxe\DEBUG\LogoDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\LogoDxe\LogoDxe\DEBUG\LogoDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\LogoDxe\LogoDxe\DEBUG\LogoDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Disk\DiskIoDxe\DiskIoDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\DiskIoDxe\DiskIoDxe\DEBUG\DiskIoDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\DiskIoDxe\DiskIoDxe\DEBUG\DiskIoDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\DiskIoDxe\DiskIoDxe\DEBUG\DiskIoDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\DiskIoDxe\DiskIoDxe\DEBUG\DiskIoDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\DisplayEngineDxe\DisplayEngineDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DisplayEngineDxe\DisplayEngineDxe\DEBUG\DisplayEngine.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DisplayEngineDxe\DisplayEngineDxe\DEBUG\DisplayEngine.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DisplayEngineDxe\DisplayEngineDxe\DEBUG\DisplayEngine.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DisplayEngineDxe\DisplayEngineDxe\DEBUG\DisplayEngine.map
+        1 file(s) copied.
+        1 file(s) copied.
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMassStorageDxe\UsbMassStorageDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMassStorageDxe\UsbMassStorageDxe\DEBUG\UsbMassStorageDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMassStorageDxe\UsbMassStorageDxe\DEBUG\UsbMassStorageDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMassStorageDxe\UsbMassStorageDxe\DEBUG\UsbMassStorageDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMassStorageDxe\UsbMassStorageDxe\DEBUG\UsbMassStorageDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\TissotSdccDxe\TissotSdccDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotSdccDxe\TissotSdccDxe\DEBUG\TissotSdccDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotSdccDxe\TissotSdccDxe\DEBUG\TissotSdccDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotSdccDxe\TissotSdccDxe\DEBUG\TissotSdccDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotSdccDxe\TissotSdccDxe\DEBUG\TissotSdccDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe\DEBUG\UsbKbDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe\DEBUG\UsbKbDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe\DEBUG\UsbKbDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe\DEBUG\UsbKbDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\PCD\Dxe\Pcd.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PCD\Dxe\Pcd\DEBUG\PcdDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PCD\Dxe\Pcd\DEBUG\PcdDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PCD\Dxe\Pcd\DEBUG\PcdDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PCD\Dxe\Pcd\DEBUG\PcdDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\ConSplitterDxe\ConSplitterDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConSplitterDxe\ConSplitterDxe\DEBUG\ConSplitterDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConSplitterDxe\ConSplitterDxe\DEBUG\ConSplitterDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConSplitterDxe\ConSplitterDxe\DEBUG\ConSplitterDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConSplitterDxe\ConSplitterDxe\DEBUG\ConSplitterDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Variable\RuntimeDxe\VariableRuntimeDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Variable\RuntimeDxe\VariableRuntimeDxe\DEBUG\VariableRuntimeDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Variable\RuntimeDxe\VariableRuntimeDxe\DEBUG\VariableRuntimeDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Variable\RuntimeDxe\VariableRuntimeDxe\DEBUG\VariableRuntimeDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Variable\RuntimeDxe\VariableRuntimeDxe\DEBUG\VariableRuntimeDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\RenegadePkg\Drivers\PlatformSmbiosDxe\PlatformSmbiosDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\PlatformSmbiosDxe\PlatformSmbiosDxe\DEBUG\PlatformSmbiosDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\PlatformSmbiosDxe\PlatformSmbiosDxe\DEBUG\PlatformSmbiosDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\PlatformSmbiosDxe\PlatformSmbiosDxe\DEBUG\PlatformSmbiosDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\RenegadePkg\Drivers\PlatformSmbiosDxe\PlatformSmbiosDxe\DEBUG\PlatformSmbiosDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDxe\DEBUG\SynapticsTCMDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDxe\DEBUG\SynapticsTCMDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDxe\DEBUG\SynapticsTCMDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDxe\DEBUG\SynapticsTCMDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDxe\DEBUG\SynapticsTouchDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDxe\DEBUG\SynapticsTouchDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDxe\DEBUG\SynapticsTouchDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDxe\DEBUG\SynapticsTouchDxe.map
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\FatPkg\EnhancedFatDxe\Fat.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\FatPkg\EnhancedFatDxe\Fat\DEBUG\Fat.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\FatPkg\EnhancedFatDxe\Fat\DEBUG\Fat.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\FatPkg\EnhancedFatDxe\Fat\DEBUG\Fat.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\FatPkg\EnhancedFatDxe\Fat\DEBUG\Fat.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\AcpiTableDxe\AcpiTableDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiTableDxe\AcpiTableDxe\DEBUG\AcpiTableDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiTableDxe\AcpiTableDxe\DEBUG\AcpiTableDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiTableDxe\AcpiTableDxe\DEBUG\AcpiTableDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiTableDxe\AcpiTableDxe\DEBUG\AcpiTableDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Application\UiApp\UiApp.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Application\UiApp\UiApp\DEBUG\UiApp.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Application\UiApp\UiApp\DEBUG\UiApp.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Application\UiApp\UiApp\DEBUG\UiApp.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Application\UiApp\UiApp\DEBUG\UiApp.map
+        1 file(s) copied.
+        1 file(s) copied.
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\DriverHealthManagerDxe\DriverHealthManagerDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DriverHealthManagerDxe\DriverHealthManagerDxe\DEBUG\DriverHealthManagerDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DriverHealthManagerDxe\DriverHealthManagerDxe\DEBUG\DriverHealthManagerDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DriverHealthManagerDxe\DriverHealthManagerDxe\DEBUG\DriverHealthManagerDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\DriverHealthManagerDxe\DriverHealthManagerDxe\DEBUG\DriverHealthManagerDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\ConPlatformDxe\ConPlatformDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConPlatformDxe\ConPlatformDxe\DEBUG\ConPlatformDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConPlatformDxe\ConPlatformDxe\DEBUG\ConPlatformDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConPlatformDxe\ConPlatformDxe\DEBUG\ConPlatformDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\ConPlatformDxe\ConPlatformDxe\DEBUG\ConPlatformDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Application\Shell\Shell.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ShellPkg\Application\Shell\Shell\DEBUG\Shell.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ShellPkg\Application\Shell\Shell\DEBUG\Shell.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ShellPkg\Application\Shell\Shell\DEBUG\Shell.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ShellPkg\Application\Shell\Shell\DEBUG\Shell.map
+        1 file(s) copied.
+        1 file(s) copied.
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\BinWrappers\PosixLike/../../Source/Python/Trim/Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Core\Dxe\DxeMain.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\Dxe\DxeMain\DEBUG\DxeCore.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\Dxe\DxeMain\DEBUG\DxeCore.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\Dxe\DxeMain\DEBUG\DxeCore.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Core\Dxe\DxeMain\DEBUG\DxeCore.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\BdsDxe\BdsDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\BdsDxe\BdsDxe\DEBUG\BdsDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\BdsDxe\BdsDxe\DEBUG\BdsDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\BdsDxe\BdsDxe\DEBUG\BdsDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\BdsDxe\BdsDxe\DEBUG\BdsDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Drivers\CpuDxe\CpuDxe.inf [AARCH64]
+objcopy not needed for c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\CpuDxe\CpuDxe\DEBUG\ArmCpuDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\CpuDxe\CpuDxe\DEBUG\ArmCpuDxe.dll
+ c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\CpuDxe\CpuDxe\DEBUG\ArmCpuDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\ArmPkg\Drivers\CpuDxe\CpuDxe\DEBUG\ArmCpuDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+
+Fd File Name:MSM8953_UEFI (c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\FV\MSM8953_UEFI.fd)
+
+Generate Region at Offset 0x0
+   Region Size = 0x2000000
+   Region Name = FV
+
+Generating FVMAIN_COMPACT FV
+
+Generating FVMAIN FV
+##########
+GUID cross reference file can be found at c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\FV\Guid.xref
+
+FV Space Information
+FVMAIN [99%Full] 6211136 (0x5ec640) total, 6211104 (0x5ec620) used, 32 (0x20) free
+FVMAIN_COMPACT [2%Full] 33554432 (0x2000000) total, 869704 (0xd4548) used, 32684728 (0x1f2bab8) free
+
+- Done -
+Build end time: 22:38:49, Nov.28 2026
+Build total time: 00:06:19
+
++ _call_hook platform_build_kernel
++ local NAME=platform_build_kernel
++ shift
++ declare -F platform_build_kernel
++ eval platform_build_kernel
+++ platform_build_kernel
+++ local KERNEL_OUT=/c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/uefi-tissot-kernel
+++ cat /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/BootShim/BootShim.bin /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/Build/tissot/RELEASE_CLANG38/FV/MSM8953_UEFI.fd
+++ gzip -c
+++ cat /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/uefi-tissot.img.gz /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/FdtBlob_compat/tissot.dtb
++ return 0
++ _call_hook platform_build_bootimg
++ local NAME=platform_build_bootimg
++ shift
++ declare -F platform_build_bootimg
++ eval platform_build_bootimg
+++ platform_build_bootimg
+++ python3 /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/mkbootimg.py --kernel /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/uefi-tissot-kernel --ramdisk ramdisk --base 0x80000000 --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --pagesize 2048 --os_version 15.0.0 --os_patch_level 2025-07 --header_version 0 -o /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/boot-tissot.img
++ return 0
++ echo 'Build done: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/boot-tissot.img'
+Build done: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/boot-tissot.img
++ false
++ set +x

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Plain `objcopy` shim. EDK2's HII build steps invoke `objcopy -I binary`
+# directly; Zig's objcopy rejects -I/-B/--rename-section, so redirect to the
+# real LLVM objcopy.
+exec "/c/Program Files/LLVM/bin/llvm-objcopy.exe" "$@"

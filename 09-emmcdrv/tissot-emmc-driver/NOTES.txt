@@ -1,0 +1,8 @@
+TissotEmmcDxe - standalone eMMC (SDCC1) driver for Xiaomi Mi A1 (tissot / MSM8953)
+Root cause (verified in LK / Linux / EDK2 source): LK target_uninit() sleeps the eMMC (CMD7+CMD5) and sets HC_MODE=0,
+SdMmcPciHcDxe skips the slot (PRESENT_STATE[16]=0, SlotType=Removable), no Qualcomm power-IRQ handshake.
+Build : ./build.sh            (clang --target=aarch64-unknown-windows-msvc + lld-link, EDK2 MdePkg/Include headers)
+Logic : gcc -DHOSTTEST ... sim.c  (model of SDCC+eMMC; 9 scenarios incl. LK state, ADMA broken, 8bit unusable, dead controller)
+Glue  : -DFAKE_DISK + run_qemu_glue_test.sh (real EDK2 PartitionDxe/Fat on a fake GPT+ESP image)
+Image : python3 build_keyfix50.py <base.img> <out.img> ; python3 verify_img.py <out.img> TissotEmmcDxe.efi
+The BlockIo is READ-ONLY on purpose.

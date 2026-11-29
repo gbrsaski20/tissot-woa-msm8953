@@ -1,0 +1,1029 @@
+EDK2 Path: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2
+EDK2_PLATFORMS Path: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2-platforms
+msgfmt not found: skipping SimpleInit locale compilation
+Loading previous configuration from /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/Conf/BuildEnv.sh
+Using EDK2 in-source Basetools
+WORKSPACE: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace
+EDK_TOOLS_PATH: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools
+CONF_PATH: /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/workspace/Conf
++ '[' 0 '!=' 1 ']'
++ make -C /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools
+mingw32-make: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C Source/C
+mingw32-make[1]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C'
+Attempting to detect HOST_ARCH from 'uname -m': x86_64
+Detected HOST_ARCH of X64 using uname.
+mkdir -p .
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C Common
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/Common'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/Common'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C BrotliCompress
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/BrotliCompress'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/BrotliCompress'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C VfrCompile
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/VfrCompile'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/VfrCompile'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C EfiRom
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/EfiRom'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/EfiRom'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C GenFfs
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenFfs'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenFfs'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C GenFv
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenFv'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenFv'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C GenFw
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenFw'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenFw'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C GenSec
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenSec'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenSec'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C GenCrc32
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenCrc32'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/GenCrc32'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C LzmaCompress
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/LzmaCompress'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/LzmaCompress'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C TianoCompress
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/TianoCompress'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/TianoCompress'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C VolInfo
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/VolInfo'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/VolInfo'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C DevicePath
+mingw32-make[2]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/DevicePath'
+mingw32-make[2]: Nothing to be done for 'all'.
+mingw32-make[2]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C/DevicePath'
+Finished building BaseTools C Tools with HOST_ARCH=X64
+mingw32-make[1]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/C'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C Source/Python
+mingw32-make[1]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/Python'
+mingw32-make[1]: Nothing to be done for 'all'.
+mingw32-make[1]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Source/Python'
+C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/mingw32-make.exe -C Tests
+mingw32-make[1]: Entering directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Tests'
+testHelp (TianoCompress.Tests.testHelp) ... FAIL
+testRandomDataCycles (TianoCompress.Tests.testRandomDataCycles) ... FAIL
+test_AmlToC_AmlToC (CheckPythonSyntax.Tests.test_AmlToC_AmlToC) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AmlToC\AmlToC.py:22: SyntaxWarning: invalid escape sequence '\D'
+  array. By default, Tables\Dsdt.aml will generate Tables\Dsdt.c.
+ok
+test_AutoGen_AutoGen (CheckPythonSyntax.Tests.test_AutoGen_AutoGen) ... ok
+test_AutoGen_AutoGenWorker (CheckPythonSyntax.Tests.test_AutoGen_AutoGenWorker) ... ok
+test_AutoGen_BuildEngine (CheckPythonSyntax.Tests.test_AutoGen_BuildEngine) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\BuildEngine.py:309: SyntaxWarning: invalid escape sequence '\-'
+  _FileTypePattern = re.compile("^[_a-zA-Z][_\-0-9a-zA-Z]*$")
+ok
+test_AutoGen_DataPipe (CheckPythonSyntax.Tests.test_AutoGen_DataPipe) ... ok
+test_AutoGen_GenC (CheckPythonSyntax.Tests.test_AutoGen_GenC) ... ok
+test_AutoGen_GenDepex (CheckPythonSyntax.Tests.test_AutoGen_GenDepex) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenDepex.py:129: SyntaxWarning: invalid escape sequence '\('
+  TokenPattern = re.compile("(\(|\)|\{[^{}]+\{?[^{}]+\}?[ ]*\}|\w+)")
+ok
+test_AutoGen_GenMake (CheckPythonSyntax.Tests.test_AutoGen_GenMake) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+ok
+test_AutoGen_GenPcdDb (CheckPythonSyntax.Tests.test_AutoGen_GenPcdDb) ... ok
+test_AutoGen_GenVar (CheckPythonSyntax.Tests.test_AutoGen_GenVar) ... ok
+test_AutoGen_IdfClassObject (CheckPythonSyntax.Tests.test_AutoGen_IdfClassObject) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\IdfClassObject.py:21: SyntaxWarning: invalid escape sequence '\('
+  IMAGE_TOKEN = re.compile('IMAGE_TOKEN *\(([A-Z0-9_]+) *\)', re.MULTILINE | re.UNICODE)
+ok
+test_AutoGen_IncludesAutoGen (CheckPythonSyntax.Tests.test_AutoGen_IncludesAutoGen) ... ok
+test_AutoGen_InfSectionParser (CheckPythonSyntax.Tests.test_AutoGen_InfSectionParser) ... ok
+test_AutoGen_ModuleAutoGen (CheckPythonSyntax.Tests.test_AutoGen_ModuleAutoGen) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\ModuleAutoGen.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gEfiVarStoreNamePattern = re.compile("\s*name\s*=\s*(\w+)")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\ModuleAutoGen.py:59: SyntaxWarning: invalid escape sequence '\s'
+  gEfiVarStoreGuidPattern = re.compile("\s*guid\s*=\s*({.*?{.*?}\s*})")
+ok
+test_AutoGen_ModuleAutoGenHelper (CheckPythonSyntax.Tests.test_AutoGen_ModuleAutoGenHelper) ... ok
+test_AutoGen_PlatformAutoGen (CheckPythonSyntax.Tests.test_AutoGen_PlatformAutoGen) ... ok
+test_AutoGen_StrGather (CheckPythonSyntax.Tests.test_AutoGen_StrGather) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\StrGather.py:57: SyntaxWarning: invalid escape sequence '\('
+  STRING_TOKEN = re.compile('STRING_TOKEN *\(([A-Z0-9_]+) *\)', re.MULTILINE | re.UNICODE)
+ok
+test_AutoGen_UniClassObject (CheckPythonSyntax.Tests.test_AutoGen_UniClassObject) ... ok
+test_AutoGen_ValidCheckingInfoObject (CheckPythonSyntax.Tests.test_AutoGen_ValidCheckingInfoObject) ... ok
+test_AutoGen_WorkspaceAutoGen (CheckPythonSyntax.Tests.test_AutoGen_WorkspaceAutoGen) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\WorkspaceAutoGen.py:29: SyntaxWarning: invalid escape sequence '\('
+  gDepexTokenPattern = re.compile("(\(|\)|\w+| \S+\.inf)")
+ok
+test_AutoGen___init__ (CheckPythonSyntax.Tests.test_AutoGen___init__) ... ok
+test_BPDG_BPDG (CheckPythonSyntax.Tests.test_BPDG_BPDG) ... ok
+test_BPDG_GenVpd (CheckPythonSyntax.Tests.test_BPDG_GenVpd) ... ok
+test_BPDG_StringTable (CheckPythonSyntax.Tests.test_BPDG_StringTable) ... ok
+test_BPDG___init__ (CheckPythonSyntax.Tests.test_BPDG___init__) ... ok
+test_Capsule_GenerateCapsule (CheckPythonSyntax.Tests.test_Capsule_GenerateCapsule) ... ok
+test_Capsule_GenerateWindowsDriver (CheckPythonSyntax.Tests.test_Capsule_GenerateWindowsDriver) ... ok
+test_Capsule_WindowsCapsuleSupportHelper (CheckPythonSyntax.Tests.test_Capsule_WindowsCapsuleSupportHelper) ... ok
+test_CommonDataClass_CommonClass (CheckPythonSyntax.Tests.test_CommonDataClass_CommonClass) ... ok
+test_CommonDataClass_DataClass (CheckPythonSyntax.Tests.test_CommonDataClass_DataClass) ... ok
+test_CommonDataClass_Exceptions (CheckPythonSyntax.Tests.test_CommonDataClass_Exceptions) ... ok
+test_CommonDataClass_FdfClass (CheckPythonSyntax.Tests.test_CommonDataClass_FdfClass) ... ok
+test_CommonDataClass___init__ (CheckPythonSyntax.Tests.test_CommonDataClass___init__) ... ok
+test_Common_BuildToolError (CheckPythonSyntax.Tests.test_Common_BuildToolError) ... ok
+test_Common_BuildVersion (CheckPythonSyntax.Tests.test_Common_BuildVersion) ... ok
+test_Common_DataType (CheckPythonSyntax.Tests.test_Common_DataType) ... ok
+test_Common_Edk2_Capsule_FmpPayloadHeader (CheckPythonSyntax.Tests.test_Common_Edk2_Capsule_FmpPayloadHeader) ... ok
+test_Common_Edk2_Capsule___init__ (CheckPythonSyntax.Tests.test_Common_Edk2_Capsule___init__) ... ok
+test_Common_Edk2___init__ (CheckPythonSyntax.Tests.test_Common_Edk2___init__) ... ok
+test_Common_EdkLogger (CheckPythonSyntax.Tests.test_Common_EdkLogger) ... ok
+test_Common_Expression (CheckPythonSyntax.Tests.test_Common_Expression) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:44: SyntaxWarning: invalid escape sequence '\('
+  _ReLabel = re.compile('LABEL\((\w+)\)')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:45: SyntaxWarning: invalid escape sequence '\('
+  _ReOffset = re.compile('OFFSET_OF\((\w+)\)')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:245: SyntaxWarning: invalid escape sequence '\$'
+  "\$\([A-Z][A-Z0-9_]*\)|\$\(\w+\.\w+\)|\w+\.\w+|"
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:246: SyntaxWarning: invalid escape sequence '\|'
+  "&&|\|\||!(?!=)|"
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:247: SyntaxWarning: invalid escape sequence '\W'
+  "(?<=\W)AND(?=\W)|(?<=\W)OR(?=\W)|(?<=\W)NOT(?=\W)|(?<=\W)XOR(?=\W)|"
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:248: SyntaxWarning: invalid escape sequence '\W'
+  "(?<=\W)EQ(?=\W)|(?<=\W)NE(?=\W)|(?<=\W)GT(?=\W)|(?<=\W)LT(?=\W)|(?<=\W)GE(?=\W)|(?<=\W)LE(?=\W)"
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:740: SyntaxWarning: invalid escape sequence '\('
+  Re = re.compile('(?:UINT8|UINT16|UINT32|UINT64)\((.+)\)')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Expression.py:978: SyntaxWarning: invalid escape sequence '\('
+  TokenSpaceGuidName = re.search('GUID\((\w+)\)', Item).group(1)
+ok
+test_Common_GlobalData (CheckPythonSyntax.Tests.test_Common_GlobalData) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\GlobalData.py:39: SyntaxWarning: invalid escape sequence '\$'
+  gMacroRefPattern = re.compile("\$\(({})\)".format(_MacroNamePattern), re.UNICODE)
+ok
+test_Common_LongFilePathOs (CheckPythonSyntax.Tests.test_Common_LongFilePathOs) ... ok
+test_Common_LongFilePathOsPath (CheckPythonSyntax.Tests.test_Common_LongFilePathOsPath) ... ok
+test_Common_LongFilePathSupport (CheckPythonSyntax.Tests.test_Common_LongFilePathSupport) ... ok
+test_Common_Misc (CheckPythonSyntax.Tests.test_Common_Misc) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:44: SyntaxWarning: invalid escape sequence '\['
+  ArrayIndex = re.compile("\[\s*[0-9a-fA-FxX]*\s*\]")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:46: SyntaxWarning: invalid escape sequence '\$'
+  gPlaceholderPattern = re.compile("\$\{([^$()\s]+)\}", re.MULTILINE | re.UNICODE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:50: SyntaxWarning: invalid escape sequence '\+'
+  addressPatternGeneral = re.compile("^Address[' ']+Publics by Value[' ']+Rva\+Base")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:51: SyntaxWarning: invalid escape sequence '\w'
+  valuePatternGcc = re.compile('^([\w_\.]+) +([\da-fA-Fx]+) +([\da-fA-Fx]+)$')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:52: SyntaxWarning: invalid escape sequence '\d'
+  pcdPatternGcc = re.compile('^([\da-fA-Fx]+) +([\da-fA-Fx]+)')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:53: SyntaxWarning: invalid escape sequence '\d'
+  secReGeneral = re.compile('^([\da-fA-F]+):([\da-fA-F]+) +([\da-fA-F]+)[Hh]? +([.\w\$]+) +(\w+)', re.UNICODE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:85: SyntaxWarning: invalid escape sequence '\s'
+  if re.match('^\s*Address\s*Size\s*Align\s*Out\s*In\s*Symbol\s*$', firstline):
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:99: SyntaxWarning: invalid escape sequence '\s'
+  if status == 0 and (re.match('^\s*Address\s*Size\s*Align\s*Out\s*In\s*Symbol\s*$', line) \
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:107: SyntaxWarning: invalid escape sequence '\d'
+  m = re.match('^([\da-fA-FxX]+)([\s\S]*)([_]*%s)$' % varname, line)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:173: SyntaxWarning: invalid escape sequence '\d'
+  symRe = re.compile('^([\da-fA-F]+):([\da-fA-F]+) +([\.:\\\\\w\?@\$-]+) +([\da-fA-F]+)', re.UNICODE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\Misc.py:1929: SyntaxWarning: invalid escape sequence '\*'
+  return re.sub('//.*?\n|/\*.*?\*/', '\n', ctext, flags=re.S)
+ok
+test_Common_MultipleWorkspace (CheckPythonSyntax.Tests.test_Common_MultipleWorkspace) ... ok
+test_Common_Parsing (CheckPythonSyntax.Tests.test_Common_Parsing) ... ok
+test_Common_RangeExpression (CheckPythonSyntax.Tests.test_Common_RangeExpression) ... ok
+test_Common_StringUtils (CheckPythonSyntax.Tests.test_Common_StringUtils) ... ok
+test_Common_TargetTxtClassObject (CheckPythonSyntax.Tests.test_Common_TargetTxtClassObject) ... ok
+test_Common_ToolDefClassObject (CheckPythonSyntax.Tests.test_Common_ToolDefClassObject) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\ToolDefClassObject.py:33: SyntaxWarning: invalid escape sequence '\('
+  gMacroRefPattern = re.compile('(DEF\([^\(\)]+\))')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\ToolDefClassObject.py:34: SyntaxWarning: invalid escape sequence '\('
+  gEnvRefPattern = re.compile('(ENV\([^\(\)]+\))')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Common\ToolDefClassObject.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gMacroDefPattern = re.compile("DEFINE\s+([^\s]+)")
+ok
+test_Common_Uefi_Capsule_CapsuleDependency (CheckPythonSyntax.Tests.test_Common_Uefi_Capsule_CapsuleDependency) ... ok
+test_Common_Uefi_Capsule_FmpAuthHeader (CheckPythonSyntax.Tests.test_Common_Uefi_Capsule_FmpAuthHeader) ... ok
+test_Common_Uefi_Capsule_FmpCapsuleHeader (CheckPythonSyntax.Tests.test_Common_Uefi_Capsule_FmpCapsuleHeader) ... ok
+test_Common_Uefi_Capsule_UefiCapsuleHeader (CheckPythonSyntax.Tests.test_Common_Uefi_Capsule_UefiCapsuleHeader) ... ok
+test_Common_Uefi_Capsule___init__ (CheckPythonSyntax.Tests.test_Common_Uefi_Capsule___init__) ... ok
+test_Common_Uefi___init__ (CheckPythonSyntax.Tests.test_Common_Uefi___init__) ... ok
+test_Common_VariableAttributes (CheckPythonSyntax.Tests.test_Common_VariableAttributes) ... ok
+test_Common_VpdInfoFile (CheckPythonSyntax.Tests.test_Common_VpdInfoFile) ... ok
+test_Common___init__ (CheckPythonSyntax.Tests.test_Common___init__) ... ok
+test_Common_caching (CheckPythonSyntax.Tests.test_Common_caching) ... ok
+test_Ecc_CParser3_CLexer (CheckPythonSyntax.Tests.test_Ecc_CParser3_CLexer) ... ok
+test_Ecc_CParser3_CParser (CheckPythonSyntax.Tests.test_Ecc_CParser3_CParser) ... ok
+test_Ecc_CParser3___init__ (CheckPythonSyntax.Tests.test_Ecc_CParser3___init__) ... ok
+test_Ecc_CParser4_CLexer (CheckPythonSyntax.Tests.test_Ecc_CParser4_CLexer) ... ok
+test_Ecc_CParser4_CListener (CheckPythonSyntax.Tests.test_Ecc_CParser4_CListener) ... ok
+test_Ecc_CParser4_CParser (CheckPythonSyntax.Tests.test_Ecc_CParser4_CParser) ... ok
+test_Ecc_CParser4___init__ (CheckPythonSyntax.Tests.test_Ecc_CParser4___init__) ... ok
+test_Ecc_Check (CheckPythonSyntax.Tests.test_Ecc_Check) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\Check.py:1115: SyntaxWarning: invalid escape sequence '\X'
+  Path = Path.upper().replace('\X64', '').replace('\IA32', '').replace('\EBC', '').replace('\IPF', '').replace('\ARM', '')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\Check.py:1115: SyntaxWarning: invalid escape sequence '\I'
+  Path = Path.upper().replace('\X64', '').replace('\IA32', '').replace('\EBC', '').replace('\IPF', '').replace('\ARM', '')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\Check.py:1115: SyntaxWarning: invalid escape sequence '\E'
+  Path = Path.upper().replace('\X64', '').replace('\IA32', '').replace('\EBC', '').replace('\IPF', '').replace('\ARM', '')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\Check.py:1115: SyntaxWarning: invalid escape sequence '\I'
+  Path = Path.upper().replace('\X64', '').replace('\IA32', '').replace('\EBC', '').replace('\IPF', '').replace('\ARM', '')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\Check.py:1115: SyntaxWarning: invalid escape sequence '\A'
+  Path = Path.upper().replace('\X64', '').replace('\IA32', '').replace('\EBC', '').replace('\IPF', '').replace('\ARM', '')
+ok
+test_Ecc_CodeFragment (CheckPythonSyntax.Tests.test_Ecc_CodeFragment) ... ok
+test_Ecc_CodeFragmentCollector (CheckPythonSyntax.Tests.test_Ecc_CodeFragmentCollector) ... ok
+test_Ecc_Configuration (CheckPythonSyntax.Tests.test_Ecc_Configuration) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\Configuration.py:438: SyntaxWarning: invalid escape sequence '\S'
+  myconfig = Configuration("BaseTools\Source\Python\Ecc\config.ini")
+ok
+test_Ecc_Database (CheckPythonSyntax.Tests.test_Ecc_Database) ... ok
+test_Ecc_EccGlobalData (CheckPythonSyntax.Tests.test_Ecc_EccGlobalData) ... ok
+test_Ecc_EccMain (CheckPythonSyntax.Tests.test_Ecc_EccMain) ... ok
+test_Ecc_EccToolError (CheckPythonSyntax.Tests.test_Ecc_EccToolError) ... ok
+test_Ecc_Exception (CheckPythonSyntax.Tests.test_Ecc_Exception) ... ok
+test_Ecc_FileProfile (CheckPythonSyntax.Tests.test_Ecc_FileProfile) ... ok
+test_Ecc_MetaDataParser (CheckPythonSyntax.Tests.test_Ecc_MetaDataParser) ... ok
+test_Ecc_MetaFileWorkspace_MetaDataTable (CheckPythonSyntax.Tests.test_Ecc_MetaFileWorkspace_MetaDataTable) ... ok
+test_Ecc_MetaFileWorkspace_MetaFileParser (CheckPythonSyntax.Tests.test_Ecc_MetaFileWorkspace_MetaFileParser) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\MetaFileWorkspace\MetaFileParser.py:1844: SyntaxWarning: invalid escape sequence '\s'
+  PatternDesc = re.compile('##\s*([\x21-\x7E\s]*)', re.S)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\MetaFileWorkspace\MetaFileParser.py:1845: SyntaxWarning: invalid escape sequence '\s'
+  PatternPrompt = re.compile('#\s+@Prompt\s+([\x21-\x7E\s]*)', re.S)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\MetaFileWorkspace\MetaFileParser.py:1850: SyntaxWarning: invalid escape sequence '\s'
+  PatternValidRangeIn = '(NOT)?\s*(\d+\s*-\s*\d+|0[xX][a-fA-F0-9]+\s*-\s*0[xX][a-fA-F0-9]+|LT\s*\d+|LT\s*0[xX][a-fA-F0-9]+|GT\s*\d+|GT\s*0[xX][a-fA-F0-9]+|LE\s*\d+|LE\s*0[xX][a-fA-F0-9]+|GE\s*\d+|GE\s*0[xX][a-fA-F0-9]+|XOR\s*\d+|XOR\s*0[xX][a-fA-F0-9]+|EQ\s*\d+|EQ\s*0[xX][a-fA-F0-9]+)'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\MetaFileWorkspace\MetaFileParser.py:1851: SyntaxWarning: invalid escape sequence '\s'
+  PatternValidRng = re.compile('^' + '(NOT)?\s*' + PatternValidRangeIn + '$')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\MetaFileWorkspace\MetaFileParser.py:2074: SyntaxWarning: invalid escape sequence '\s'
+  KeyPattern = re.compile('#string\s+%s\s+.*?#language.*?".*?"' % Key, re.S)
+ok
+test_Ecc_MetaFileWorkspace_MetaFileTable (CheckPythonSyntax.Tests.test_Ecc_MetaFileWorkspace_MetaFileTable) ... ok
+test_Ecc_MetaFileWorkspace___init__ (CheckPythonSyntax.Tests.test_Ecc_MetaFileWorkspace___init__) ... ok
+test_Ecc_ParserWarning (CheckPythonSyntax.Tests.test_Ecc_ParserWarning) ... ok
+test_Ecc_Xml_XmlRoutines (CheckPythonSyntax.Tests.test_Ecc_Xml_XmlRoutines) ... ok
+test_Ecc_Xml___init__ (CheckPythonSyntax.Tests.test_Ecc_Xml___init__) ... ok
+test_Ecc___init__ (CheckPythonSyntax.Tests.test_Ecc___init__) ... ok
+test_Ecc_c (CheckPythonSyntax.Tests.test_Ecc_c) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Ecc\c.py:46: SyntaxWarning: invalid escape sequence '\w'
+  p = re.compile('[_\w\s]*\([\w\s]*\*+\s*[_\w]+\s*\)\s*\(.*\)', re.DOTALL)
+ok
+test_Eot_CParser3_CLexer (CheckPythonSyntax.Tests.test_Eot_CParser3_CLexer) ... ok
+test_Eot_CParser3_CParser (CheckPythonSyntax.Tests.test_Eot_CParser3_CParser) ... ok
+test_Eot_CParser3___init__ (CheckPythonSyntax.Tests.test_Eot_CParser3___init__) ... ok
+test_Eot_CParser4_CLexer (CheckPythonSyntax.Tests.test_Eot_CParser4_CLexer) ... ok
+test_Eot_CParser4_CListener (CheckPythonSyntax.Tests.test_Eot_CParser4_CListener) ... ok
+test_Eot_CParser4_CParser (CheckPythonSyntax.Tests.test_Eot_CParser4_CParser) ... ok
+test_Eot_CParser4___init__ (CheckPythonSyntax.Tests.test_Eot_CParser4___init__) ... ok
+test_Eot_CodeFragment (CheckPythonSyntax.Tests.test_Eot_CodeFragment) ... ok
+test_Eot_CodeFragmentCollector (CheckPythonSyntax.Tests.test_Eot_CodeFragmentCollector) ... ok
+test_Eot_Database (CheckPythonSyntax.Tests.test_Eot_Database) ... ok
+test_Eot_EotGlobalData (CheckPythonSyntax.Tests.test_Eot_EotGlobalData) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Eot\EotGlobalData.py:14: SyntaxWarning: invalid escape sequence '\S'
+  gSHELL_INF = 'Application\Shell'
+ok
+test_Eot_EotMain (CheckPythonSyntax.Tests.test_Eot_EotMain) ... ok
+test_Eot_EotToolError (CheckPythonSyntax.Tests.test_Eot_EotToolError) ... ok
+test_Eot_FileProfile (CheckPythonSyntax.Tests.test_Eot_FileProfile) ... ok
+test_Eot_Identification (CheckPythonSyntax.Tests.test_Eot_Identification) ... ok
+test_Eot_InfParserLite (CheckPythonSyntax.Tests.test_Eot_InfParserLite) ... ok
+test_Eot_Parser (CheckPythonSyntax.Tests.test_Eot_Parser) ... ok
+test_Eot_ParserWarning (CheckPythonSyntax.Tests.test_Eot_ParserWarning) ... ok
+test_Eot_Report (CheckPythonSyntax.Tests.test_Eot_Report) ... ok
+test_Eot___init__ (CheckPythonSyntax.Tests.test_Eot___init__) ... ok
+test_Eot_c (CheckPythonSyntax.Tests.test_Eot_c) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Eot\c.py:57: SyntaxWarning: invalid escape sequence '\w'
+  p = re.compile('[_\w\s]*\([\w\s]*\*+\s*[_\w]+\s*\)\s*\(.*\)', re.DOTALL)
+ok
+test_FMMT_FMMT (CheckPythonSyntax.Tests.test_FMMT_FMMT) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\FMMT\FMMT.py:40: SyntaxWarning: invalid escape sequence '\C'
+  help="Provide the target FmmtConf.ini file path: '-c C:\Code\FmmtConf.ini' \
+ok
+test_FMMT___init__ (CheckPythonSyntax.Tests.test_FMMT___init__) ... ok
+test_FMMT_core_BinaryFactoryProduct (CheckPythonSyntax.Tests.test_FMMT_core_BinaryFactoryProduct) ... ok
+test_FMMT_core_BiosTree (CheckPythonSyntax.Tests.test_FMMT_core_BiosTree) ... ok
+test_FMMT_core_BiosTreeNode (CheckPythonSyntax.Tests.test_FMMT_core_BiosTreeNode) ... ok
+test_FMMT_core_FMMTOperation (CheckPythonSyntax.Tests.test_FMMT_core_FMMTOperation) ... ok
+test_FMMT_core_FMMTParser (CheckPythonSyntax.Tests.test_FMMT_core_FMMTParser) ... ok
+test_FMMT_core_FvHandler (CheckPythonSyntax.Tests.test_FMMT_core_FvHandler) ... ok
+test_FMMT_core_GuidTools (CheckPythonSyntax.Tests.test_FMMT_core_GuidTools) ... ok
+test_FMMT_utils_FmmtLogger (CheckPythonSyntax.Tests.test_FMMT_utils_FmmtLogger) ... ok
+test_FMMT_utils_FvLayoutPrint (CheckPythonSyntax.Tests.test_FMMT_utils_FvLayoutPrint) ... ok
+test_FirmwareStorageFormat_Common (CheckPythonSyntax.Tests.test_FirmwareStorageFormat_Common) ... ok
+test_FirmwareStorageFormat_FfsFileHeader (CheckPythonSyntax.Tests.test_FirmwareStorageFormat_FfsFileHeader) ... ok
+test_FirmwareStorageFormat_FvHeader (CheckPythonSyntax.Tests.test_FirmwareStorageFormat_FvHeader) ... ok
+test_FirmwareStorageFormat_SectionHeader (CheckPythonSyntax.Tests.test_FirmwareStorageFormat_SectionHeader) ... ok
+test_FirmwareStorageFormat___init__ (CheckPythonSyntax.Tests.test_FirmwareStorageFormat___init__) ... ok
+test_GenFds_AprioriSection (CheckPythonSyntax.Tests.test_GenFds_AprioriSection) ... ok
+test_GenFds_Capsule (CheckPythonSyntax.Tests.test_GenFds_Capsule) ... ok
+test_GenFds_CapsuleData (CheckPythonSyntax.Tests.test_GenFds_CapsuleData) ... ok
+test_GenFds_CompressSection (CheckPythonSyntax.Tests.test_GenFds_CompressSection) ... ok
+test_GenFds_DataSection (CheckPythonSyntax.Tests.test_GenFds_DataSection) ... ok
+test_GenFds_DepexSection (CheckPythonSyntax.Tests.test_GenFds_DepexSection) ... ok
+test_GenFds_EfiSection (CheckPythonSyntax.Tests.test_GenFds_EfiSection) ... ok
+test_GenFds_Fd (CheckPythonSyntax.Tests.test_GenFds_Fd) ... ok
+test_GenFds_FdfParser (CheckPythonSyntax.Tests.test_GenFds_FdfParser) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenFds\FdfParser.py:68: SyntaxWarning: invalid escape sequence '\s'
+  RegionSizePattern = compile("\s*(?P<base>(?:0x|0X)?[a-fA-F0-9]+)\s*\|\s*(?P<size>(?:0x|0X)?[a-fA-F0-9]+)\s*")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenFds\FdfParser.py:69: SyntaxWarning: invalid escape sequence '\s'
+  RegionSizeGuidPattern = compile("\s*(?P<base>\w+\.\w+[\.\w\[\]]*)\s*\|\s*(?P<size>\w+\.\w+[\.\w\[\]]*)\s*")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenFds\FdfParser.py:70: SyntaxWarning: invalid escape sequence '\s'
+  RegionOffsetPcdPattern = compile("\s*(?P<base>\w+\.\w+[\.\w\[\]]*)\s*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenFds\FdfParser.py:71: SyntaxWarning: invalid escape sequence '\s'
+  ShortcutPcdPattern = compile("\s*\w+\s*=\s*(?P<value>(?:0x|0X)?[a-fA-F0-9]+)\s*\|\s*(?P<name>\w+\.\w+)\s*")
+ok
+test_GenFds_Ffs (CheckPythonSyntax.Tests.test_GenFds_Ffs) ... ok
+test_GenFds_FfsFileStatement (CheckPythonSyntax.Tests.test_GenFds_FfsFileStatement) ... ok
+test_GenFds_FfsInfStatement (CheckPythonSyntax.Tests.test_GenFds_FfsInfStatement) ... ok
+test_GenFds_Fv (CheckPythonSyntax.Tests.test_GenFds_Fv) ... ok
+test_GenFds_FvImageSection (CheckPythonSyntax.Tests.test_GenFds_FvImageSection) ... ok
+test_GenFds_GenFds (CheckPythonSyntax.Tests.test_GenFds_GenFds) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenFds\GenFds.py:736: SyntaxWarning: invalid escape sequence '\S'
+  ReFileEnds = compile('\S+(.ui)$|\S+(fv.sec.txt)$|\S+(.pe32.txt)$|\S+(.te.txt)$|\S+(.pic.txt)$|\S+(.raw.txt)$|\S+(.ffs.txt)$')
+ok
+test_GenFds_GenFdsGlobalVariable (CheckPythonSyntax.Tests.test_GenFds_GenFdsGlobalVariable) ... ok
+test_GenFds_GuidSection (CheckPythonSyntax.Tests.test_GenFds_GuidSection) ... ok
+test_GenFds_OptRomFileStatement (CheckPythonSyntax.Tests.test_GenFds_OptRomFileStatement) ... ok
+test_GenFds_OptRomInfStatement (CheckPythonSyntax.Tests.test_GenFds_OptRomInfStatement) ... ok
+test_GenFds_OptionRom (CheckPythonSyntax.Tests.test_GenFds_OptionRom) ... ok
+test_GenFds_Region (CheckPythonSyntax.Tests.test_GenFds_Region) ... ok
+test_GenFds_Rule (CheckPythonSyntax.Tests.test_GenFds_Rule) ... ok
+test_GenFds_RuleComplexFile (CheckPythonSyntax.Tests.test_GenFds_RuleComplexFile) ... ok
+test_GenFds_RuleSimpleFile (CheckPythonSyntax.Tests.test_GenFds_RuleSimpleFile) ... ok
+test_GenFds_Section (CheckPythonSyntax.Tests.test_GenFds_Section) ... ok
+test_GenFds_SubTypeGuidSection (CheckPythonSyntax.Tests.test_GenFds_SubTypeGuidSection) ... ok
+test_GenFds_UiSection (CheckPythonSyntax.Tests.test_GenFds_UiSection) ... ok
+test_GenFds_VerSection (CheckPythonSyntax.Tests.test_GenFds_VerSection) ... ok
+test_GenFds___init__ (CheckPythonSyntax.Tests.test_GenFds___init__) ... ok
+test_GenPatchPcdTable_GenPatchPcdTable (CheckPythonSyntax.Tests.test_GenPatchPcdTable_GenPatchPcdTable) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenPatchPcdTable\GenPatchPcdTable.py:34: SyntaxWarning: invalid escape sequence '\d'
+  symRe = re.compile('^([\da-fA-F]+):([\da-fA-F]+) +([\.\-:\\\\\w\?@\$<>]+) +([\da-fA-F]+)', re.UNICODE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenPatchPcdTable\GenPatchPcdTable.py:52: SyntaxWarning: invalid escape sequence '\s'
+  if re.match('^\s*Address\s*Size\s*Align\s*Out\s*In\s*Symbol\s*$', firstline):
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenPatchPcdTable\GenPatchPcdTable.py:62: SyntaxWarning: invalid escape sequence '\d'
+  valuePattern = re.compile('^([\da-fA-FxX]+)([\s\S]*)([_]*_gPcd_BinaryPatch_([\w]+))')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenPatchPcdTable\GenPatchPcdTable.py:67: SyntaxWarning: invalid escape sequence '\s'
+  if status == 0 and (re.match('^\s*Address\s*Size\s*Align\s*Out\s*In\s*Symbol\s*$', line) \
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenPatchPcdTable\GenPatchPcdTable.py:80: SyntaxWarning: invalid escape sequence '\w'
+  dataPattern = re.compile('^.data._gPcd_BinaryPatch_([\w_\d]+)$')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\GenPatchPcdTable\GenPatchPcdTable.py:139: SyntaxWarning: invalid escape sequence '\w'
+  symPattern = re.compile('^[_]+gPcd_BinaryPatch_([\w]+)')
+ok
+test_GenPatchPcdTable___init__ (CheckPythonSyntax.Tests.test_GenPatchPcdTable___init__) ... ok
+test_PatchPcdValue_PatchPcdValue (CheckPythonSyntax.Tests.test_PatchPcdValue_PatchPcdValue) ... ok
+test_PatchPcdValue___init__ (CheckPythonSyntax.Tests.test_PatchPcdValue___init__) ... ok
+test_Pkcs7Sign_Pkcs7Sign (CheckPythonSyntax.Tests.test_Pkcs7Sign_Pkcs7Sign) ... ok
+test_Rsa2048Sha256Sign_Rsa2048Sha256GenerateKeys (CheckPythonSyntax.Tests.test_Rsa2048Sha256Sign_Rsa2048Sha256GenerateKeys) ... ok
+test_Rsa2048Sha256Sign_Rsa2048Sha256Sign (CheckPythonSyntax.Tests.test_Rsa2048Sha256Sign_Rsa2048Sha256Sign) ... ok
+test_Split_Split (CheckPythonSyntax.Tests.test_Split_Split) ... ok
+test_Split___init__ (CheckPythonSyntax.Tests.test_Split___init__) ... ok
+test_Table_Table (CheckPythonSyntax.Tests.test_Table_Table) ... ok
+test_Table_TableDataModel (CheckPythonSyntax.Tests.test_Table_TableDataModel) ... ok
+test_Table_TableDec (CheckPythonSyntax.Tests.test_Table_TableDec) ... ok
+test_Table_TableDsc (CheckPythonSyntax.Tests.test_Table_TableDsc) ... ok
+test_Table_TableEotReport (CheckPythonSyntax.Tests.test_Table_TableEotReport) ... ok
+test_Table_TableFdf (CheckPythonSyntax.Tests.test_Table_TableFdf) ... ok
+test_Table_TableFile (CheckPythonSyntax.Tests.test_Table_TableFile) ... ok
+test_Table_TableFunction (CheckPythonSyntax.Tests.test_Table_TableFunction) ... ok
+test_Table_TableIdentifier (CheckPythonSyntax.Tests.test_Table_TableIdentifier) ... ok
+test_Table_TableInf (CheckPythonSyntax.Tests.test_Table_TableInf) ... ok
+test_Table_TablePcd (CheckPythonSyntax.Tests.test_Table_TablePcd) ... ok
+test_Table_TableQuery (CheckPythonSyntax.Tests.test_Table_TableQuery) ... ok
+test_Table_TableReport (CheckPythonSyntax.Tests.test_Table_TableReport) ... ok
+test_Table___init__ (CheckPythonSyntax.Tests.test_Table___init__) ... ok
+test_TargetTool_TargetTool (CheckPythonSyntax.Tests.test_TargetTool_TargetTool) ... ok
+test_TargetTool___init__ (CheckPythonSyntax.Tests.test_TargetTool___init__) ... ok
+test_Trim_Trim (CheckPythonSyntax.Tests.test_Trim_Trim) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+ok
+test_UPT_BuildVersion (CheckPythonSyntax.Tests.test_UPT_BuildVersion) ... ok
+test_UPT_Core_DependencyRules (CheckPythonSyntax.Tests.test_UPT_Core_DependencyRules) ... ok
+test_UPT_Core_DistributionPackageClass (CheckPythonSyntax.Tests.test_UPT_Core_DistributionPackageClass) ... ok
+test_UPT_Core_FileHook (CheckPythonSyntax.Tests.test_UPT_Core_FileHook) ... ok
+test_UPT_Core_IpiDb (CheckPythonSyntax.Tests.test_UPT_Core_IpiDb) ... ok
+test_UPT_Core_PackageFile (CheckPythonSyntax.Tests.test_UPT_Core_PackageFile) ... ok
+test_UPT_Core___init__ (CheckPythonSyntax.Tests.test_UPT_Core___init__) ... ok
+test_UPT_GenMetaFile_GenDecFile (CheckPythonSyntax.Tests.test_UPT_GenMetaFile_GenDecFile) ... ok
+test_UPT_GenMetaFile_GenInfFile (CheckPythonSyntax.Tests.test_UPT_GenMetaFile_GenInfFile) ... ok
+test_UPT_GenMetaFile_GenMetaFileMisc (CheckPythonSyntax.Tests.test_UPT_GenMetaFile_GenMetaFileMisc) ... ok
+test_UPT_GenMetaFile_GenXmlFile (CheckPythonSyntax.Tests.test_UPT_GenMetaFile_GenXmlFile) ... ok
+test_UPT_GenMetaFile___init__ (CheckPythonSyntax.Tests.test_UPT_GenMetaFile___init__) ... ok
+test_UPT_InstallPkg (CheckPythonSyntax.Tests.test_UPT_InstallPkg) ... ok
+test_UPT_InventoryWs (CheckPythonSyntax.Tests.test_UPT_InventoryWs) ... ok
+test_UPT_Library_CommentGenerating (CheckPythonSyntax.Tests.test_UPT_Library_CommentGenerating) ... ok
+test_UPT_Library_CommentParsing (CheckPythonSyntax.Tests.test_UPT_Library_CommentParsing) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\CommentParsing.py:241: SyntaxWarning: invalid escape sequence '\s'
+  MACRO_PATTERN = '[\t\s]*\$\([A-Z][_A-Z0-9]*\)'
+ok
+test_UPT_Library_DataType (CheckPythonSyntax.Tests.test_UPT_Library_DataType) ... ok
+test_UPT_Library_ExpressionValidate (CheckPythonSyntax.Tests.test_UPT_Library_ExpressionValidate) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:69: SyntaxWarning: invalid escape sequence '\s'
+  HEX_PATTERN = '[\t\s]*0[xX][a-fA-F0-9]+'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:70: SyntaxWarning: invalid escape sequence '\s'
+  INT_PATTERN = '[\t\s]*[0-9]+'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:71: SyntaxWarning: invalid escape sequence '\s'
+  MACRO_PATTERN = '[\t\s]*\$\(([A-Z][_A-Z0-9]*)\)'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:73: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*[_a-zA-Z][a-zA-Z0-9_]*[\t\s]*\.[\t\s]*[_a-zA-Z][a-zA-Z0-9_]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:74: SyntaxWarning: invalid escape sequence '\s'
+  QUOTED_PATTERN = '[\t\s]*L?"[^"]*"'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:75: SyntaxWarning: invalid escape sequence '\s'
+  BOOL_PATTERN = '[\t\s]*(true|True|TRUE|false|False|FALSE)'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:306: SyntaxWarning: invalid escape sequence '\s'
+  INT_RANGE_PATTERN = '[\t\s]*[0-9]+[\t\s]*-[\t\s]*[0-9]+'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:308: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*0[xX][a-fA-F0-9]+[\t\s]*-[\t\s]*0[xX][a-fA-F0-9]+'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\ExpressionValidate.py:410: SyntaxWarning: invalid escape sequence '\s'
+  VALID_LIST_PATTERN = '(0[xX][0-9a-fA-F]+|[0-9]+)([\t\s]*,[\t\s]*(0[xX][0-9a-fA-F]+|[0-9]+))*'
+ok
+test_UPT_Library_GlobalData (CheckPythonSyntax.Tests.test_UPT_Library_GlobalData) ... ok
+test_UPT_Library_Misc (CheckPythonSyntax.Tests.test_UPT_Library_Misc) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\Misc.py:72: SyntaxWarning: invalid escape sequence '\s'
+  RegFormatGuidPattern = re.compile("^\s*([0-9a-fA-F]){8}-"
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\Misc.py:76: SyntaxWarning: invalid escape sequence '\s'
+  "([0-9a-fA-F]){12}\s*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\Misc.py:840: SyntaxWarning: invalid escape sequence '\s'
+  ReFileGuidPattern = re.compile("^\s*FILE_GUID\s*=.*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\Misc.py:841: SyntaxWarning: invalid escape sequence '\s'
+  ReVerStringPattern = re.compile("^\s*VERSION_STRING\s*=.*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\Misc.py:981: SyntaxWarning: invalid escape sequence '\-'
+  Pattern = '[a-zA-Z0-9_][a-zA-Z0-9_\-\.]*'
+ok
+test_UPT_Library_ParserValidate (CheckPythonSyntax.Tests.test_UPT_Library_ParserValidate) ... ok
+test_UPT_Library_Parsing (CheckPythonSyntax.Tests.test_UPT_Library_Parsing) ... ok
+test_UPT_Library_StringUtils (CheckPythonSyntax.Tests.test_UPT_Library_StringUtils) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Library\StringUtils.py:26: SyntaxWarning: invalid escape sequence '\$'
+  gMACRO_PATTERN = re.compile("\$\(([_A-Z][_A-Z0-9]*)\)", re.UNICODE)
+ok
+test_UPT_Library_UniClassObject (CheckPythonSyntax.Tests.test_UPT_Library_UniClassObject) ... ok
+test_UPT_Library_Xml_XmlRoutines (CheckPythonSyntax.Tests.test_UPT_Library_Xml_XmlRoutines) ... ok
+test_UPT_Library_Xml___init__ (CheckPythonSyntax.Tests.test_UPT_Library_Xml___init__) ... ok
+test_UPT_Library___init__ (CheckPythonSyntax.Tests.test_UPT_Library___init__) ... ok
+test_UPT_Logger_Log (CheckPythonSyntax.Tests.test_UPT_Logger_Log) ... ok
+test_UPT_Logger_StringTable (CheckPythonSyntax.Tests.test_UPT_Logger_StringTable) ... ok
+test_UPT_Logger_ToolError (CheckPythonSyntax.Tests.test_UPT_Logger_ToolError) ... ok
+test_UPT_Logger___init__ (CheckPythonSyntax.Tests.test_UPT_Logger___init__) ... ok
+test_UPT_MkPkg (CheckPythonSyntax.Tests.test_UPT_MkPkg) ... ok
+test_UPT_Object_POM_CommonObject (CheckPythonSyntax.Tests.test_UPT_Object_POM_CommonObject) ... ok
+test_UPT_Object_POM_ModuleObject (CheckPythonSyntax.Tests.test_UPT_Object_POM_ModuleObject) ... ok
+test_UPT_Object_POM_PackageObject (CheckPythonSyntax.Tests.test_UPT_Object_POM_PackageObject) ... ok
+test_UPT_Object_POM___init__ (CheckPythonSyntax.Tests.test_UPT_Object_POM___init__) ... ok
+test_UPT_Object_Parser_DecObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_DecObject) ... ok
+test_UPT_Object_Parser_InfBinaryObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfBinaryObject) ... ok
+test_UPT_Object_Parser_InfBuildOptionObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfBuildOptionObject) ... ok
+test_UPT_Object_Parser_InfCommonObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfCommonObject) ... ok
+test_UPT_Object_Parser_InfDefineCommonObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfDefineCommonObject) ... ok
+test_UPT_Object_Parser_InfDefineObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfDefineObject) ... ok
+test_UPT_Object_Parser_InfDepexObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfDepexObject) ... ok
+test_UPT_Object_Parser_InfGuidObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfGuidObject) ... ok
+test_UPT_Object_Parser_InfHeaderObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfHeaderObject) ... ok
+test_UPT_Object_Parser_InfLibraryClassesObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfLibraryClassesObject) ... ok
+test_UPT_Object_Parser_InfMisc (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfMisc) ... ok
+test_UPT_Object_Parser_InfPackagesObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfPackagesObject) ... ok
+test_UPT_Object_Parser_InfPcdObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfPcdObject) ... ok
+test_UPT_Object_Parser_InfPpiObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfPpiObject) ... ok
+test_UPT_Object_Parser_InfProtocolObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfProtocolObject) ... ok
+test_UPT_Object_Parser_InfSoucesObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfSoucesObject) ... ok
+test_UPT_Object_Parser_InfUserExtensionObject (CheckPythonSyntax.Tests.test_UPT_Object_Parser_InfUserExtensionObject) ... ok
+test_UPT_Object_Parser___init__ (CheckPythonSyntax.Tests.test_UPT_Object_Parser___init__) ... ok
+test_UPT_Object___init__ (CheckPythonSyntax.Tests.test_UPT_Object___init__) ... ok
+test_UPT_Parser_DecParser (CheckPythonSyntax.Tests.test_UPT_Parser_DecParser) ... ok
+test_UPT_Parser_DecParserMisc (CheckPythonSyntax.Tests.test_UPT_Parser_DecParserMisc) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\DecParserMisc.py:28: SyntaxWarning: invalid escape sequence '\.'
+  VERSION_PATTERN = '[0-9]+(\.[0-9]+)?'
+ok
+test_UPT_Parser_InfAsBuiltProcess (CheckPythonSyntax.Tests.test_UPT_Parser_InfAsBuiltProcess) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:56: SyntaxWarning: invalid escape sequence '\s'
+  RegFormatGuidPattern = re.compile("\s*([0-9a-fA-F]){8}-"
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:60: SyntaxWarning: invalid escape sequence '\s'
+  "([0-9a-fA-F]){12}\s*")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:61: SyntaxWarning: invalid escape sequence '\s'
+  VersionPattern = re.compile('[\t\s]*\d+(\.\d+)?[\t\s]*')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:78: SyntaxWarning: invalid escape sequence '\s'
+  ReFindFileGuidPattern = re.compile("^\s*FILE_GUID\s*=.*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:79: SyntaxWarning: invalid escape sequence '\s'
+  ReFindVerStringPattern = re.compile("^\s*VERSION_STRING\s*=.*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:109: SyntaxWarning: invalid escape sequence '\s'
+  RePackageHeader = re.compile('^\s*\[Packages.*\].*$')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:110: SyntaxWarning: invalid escape sequence '\s'
+  ReDefineHeader = re.compile('^\s*\[Defines].*$')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:258: SyntaxWarning: invalid escape sequence '\s'
+  ReFindFileGuidPattern = re.compile("^\s*FILE_GUID\s*=.*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfAsBuiltProcess.py:259: SyntaxWarning: invalid escape sequence '\s'
+  ReFindVerStringPattern = re.compile("^\s*VERSION_STRING\s*=.*$")
+ok
+test_UPT_Parser_InfBinarySectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfBinarySectionParser) ... ok
+test_UPT_Parser_InfBuildOptionSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfBuildOptionSectionParser) ... ok
+test_UPT_Parser_InfDefineSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfDefineSectionParser) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfDefineSectionParser.py:43: SyntaxWarning: invalid escape sequence '\s'
+  ArchList = re.split('\s+', TempArch)
+ok
+test_UPT_Parser_InfDepexSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfDepexSectionParser) ... ok
+test_UPT_Parser_InfGuidPpiProtocolSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfGuidPpiProtocolSectionParser) ... ok
+test_UPT_Parser_InfLibrarySectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfLibrarySectionParser) ... ok
+test_UPT_Parser_InfPackageSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfPackageSectionParser) ... ok
+test_UPT_Parser_InfParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfParser) ... ok
+test_UPT_Parser_InfParserMisc (CheckPythonSyntax.Tests.test_UPT_Parser_InfParserMisc) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfParserMisc.py:112: SyntaxWarning: invalid escape sequence '\$'
+  gQuotedMacro = re.compile(".*\".*\$\(%s\).*\".*"%(Macro))
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfParserMisc.py:133: SyntaxWarning: invalid escape sequence '\s'
+  ReIsSourcesSection = re.compile("^\s*\[Sources.*\]\s.*$", re.IGNORECASE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfParserMisc.py:134: SyntaxWarning: invalid escape sequence '\s'
+  ReIsBinarySection = re.compile("^\s*\[Binaries.*\]\s.*$", re.IGNORECASE)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfParserMisc.py:158: SyntaxWarning: invalid escape sequence '\s'
+  ReIsLibInstance = re.compile("^\s*##\s*@LIB_INSTANCES\s*$")
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Parser\InfParserMisc.py:174: SyntaxWarning: invalid escape sequence '\s'
+  ReIsAsBuildInstance = re.compile("^\s*##\s*@AsBuilt\s*$")
+ok
+test_UPT_Parser_InfPcdSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfPcdSectionParser) ... ok
+test_UPT_Parser_InfSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfSectionParser) ... ok
+test_UPT_Parser_InfSourceSectionParser (CheckPythonSyntax.Tests.test_UPT_Parser_InfSourceSectionParser) ... ok
+test_UPT_Parser___init__ (CheckPythonSyntax.Tests.test_UPT_Parser___init__) ... ok
+test_UPT_PomAdapter_DecPomAlignment (CheckPythonSyntax.Tests.test_UPT_PomAdapter_DecPomAlignment) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:750: SyntaxWarning: invalid escape sequence '\s'
+  NOTNOT_Pattern = '[\t\s]*NOT[\t\s]+NOT[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:751: SyntaxWarning: invalid escape sequence '\s'
+  NOTGE_Pattern = '[\t\s]*NOT[\t\s]+GE[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:752: SyntaxWarning: invalid escape sequence '\s'
+  NOTLE_Pattern = '[\t\s]*NOT[\t\s]+LE[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:753: SyntaxWarning: invalid escape sequence '\s'
+  NOTGT_Pattern = '[\t\s]*NOT[\t\s]+GT[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:754: SyntaxWarning: invalid escape sequence '\s'
+  NOTLT_Pattern = '[\t\s]*NOT[\t\s]+LT[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:755: SyntaxWarning: invalid escape sequence '\s'
+  NOTEQ_Pattern = '[\t\s]*NOT[\t\s]+EQ[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:788: SyntaxWarning: invalid escape sequence '\.'
+  Pattern = '[a-zA-Z0-9]{1,}\.[a-zA-Z0-9]{1,}'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:817: SyntaxWarning: invalid escape sequence '\s'
+  QUOTED_PATTERN = '[\t\s]*L?"[^"]*"'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\PomAdapter\DecPomAlignment.py:850: SyntaxWarning: invalid escape sequence '\s'
+  QUOTED_PATTERN = '[\t\s]*L?"[^"]*"'
+ok
+test_UPT_PomAdapter_InfPomAlignment (CheckPythonSyntax.Tests.test_UPT_PomAdapter_InfPomAlignment) ... ok
+test_UPT_PomAdapter_InfPomAlignmentMisc (CheckPythonSyntax.Tests.test_UPT_PomAdapter_InfPomAlignmentMisc) ... ok
+test_UPT_PomAdapter___init__ (CheckPythonSyntax.Tests.test_UPT_PomAdapter___init__) ... ok
+test_UPT_ReplacePkg (CheckPythonSyntax.Tests.test_UPT_ReplacePkg) ... ok
+test_UPT_RmPkg (CheckPythonSyntax.Tests.test_UPT_RmPkg) ... ok
+test_UPT_TestInstall (CheckPythonSyntax.Tests.test_UPT_TestInstall) ... ok
+test_UPT_UPT (CheckPythonSyntax.Tests.test_UPT_UPT) ... ok
+test_UPT_UnitTest_CommentGeneratingUnitTest (CheckPythonSyntax.Tests.test_UPT_UnitTest_CommentGeneratingUnitTest) ... ok
+test_UPT_UnitTest_CommentParsingUnitTest (CheckPythonSyntax.Tests.test_UPT_UnitTest_CommentParsingUnitTest) ... ok
+test_UPT_UnitTest_DecParserTest (CheckPythonSyntax.Tests.test_UPT_UnitTest_DecParserTest) ... ok
+test_UPT_UnitTest_DecParserUnitTest (CheckPythonSyntax.Tests.test_UPT_UnitTest_DecParserUnitTest) ... ok
+test_UPT_UnitTest_InfBinarySectionTest (CheckPythonSyntax.Tests.test_UPT_UnitTest_InfBinarySectionTest) ... ok
+test_UPT_Xml_CommonXml (CheckPythonSyntax.Tests.test_UPT_Xml_CommonXml) ... ok
+test_UPT_Xml_GuidProtocolPpiXml (CheckPythonSyntax.Tests.test_UPT_Xml_GuidProtocolPpiXml) ... ok
+test_UPT_Xml_IniToXml (CheckPythonSyntax.Tests.test_UPT_Xml_IniToXml) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\IniToXml.py:203: SyntaxWarning: invalid escape sequence '\.'
+  'Version'   :   ('[0-9]+(\.[0-9]+)?', ST.ERR_VERSION_VALUE % \
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\IniToXml.py:205: SyntaxWarning: invalid escape sequence '\.'
+  'XmlSpecification' : ('1\.1', ST.ERR_VERSION_XMLSPEC % Value)
+ok
+test_UPT_Xml_ModuleSurfaceAreaXml (CheckPythonSyntax.Tests.test_UPT_Xml_ModuleSurfaceAreaXml) ... ok
+test_UPT_Xml_PackageSurfaceAreaXml (CheckPythonSyntax.Tests.test_UPT_Xml_PackageSurfaceAreaXml) ... ok
+test_UPT_Xml_PcdXml (CheckPythonSyntax.Tests.test_UPT_Xml_PcdXml) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:103: SyntaxWarning: invalid escape sequence '\s'
+  INT_RANGE_PATTERN1 = '[\t\s]*[0-9]+[\t\s]*-[\t\s]*[0-9]+'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:104: SyntaxWarning: invalid escape sequence '\s'
+  INT_RANGE_PATTERN2 = '[\t\s]*(LT|GT|LE|GE|XOR|EQ)[\t\s]+\d+[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:106: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*0[xX][a-fA-F0-9]+[\t\s]*-[\t\s]*0[xX][a-fA-F0-9]+'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:107: SyntaxWarning: invalid escape sequence '\s'
+  HEX_RANGE_PATTERN2 = '[\t\s]*(LT|GT|LE|GE|XOR|EQ)[\t\s]+0[xX][a-fA-F0-9]+[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:161: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*[_a-zA-Z][a-zA-Z0-9_]*[\t\s]*\.[\t\s]*[_a-zA-Z][a-zA-Z0-9_]*[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:163: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*\([\t\s]*'+PCD_PATTERN+'[\t\s]+GE[\t\s]+\d+[\t\s]*\)[\t\s]+AND[\t\s]+\([\t\s]*'+\
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:163: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*\([\t\s]*'+PCD_PATTERN+'[\t\s]+GE[\t\s]+\d+[\t\s]*\)[\t\s]+AND[\t\s]+\([\t\s]*'+\
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:164: SyntaxWarning: invalid escape sequence '\s'
+  PCD_PATTERN+'[\t\s]+LE[\t\s]+\d+[\t\s]*\)'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:166: SyntaxWarning: invalid escape sequence '\s'
+  IntPattern2 = '[\t\s]*'+PCD_PATTERN+'[\t\s]+(LT|GT|LE|GE|XOR|EQ)[\t\s]+\d+[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:166: SyntaxWarning: invalid escape sequence '\s'
+  IntPattern2 = '[\t\s]*'+PCD_PATTERN+'[\t\s]+(LT|GT|LE|GE|XOR|EQ)[\t\s]+\d+[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:169: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*\([\t\s]*'+PCD_PATTERN+'[\t\s]+GE[\t\s]+0[xX][0-9a-fA-F]+[\t\s]*\)[\t\s]+AND[\t\s]+\([\t\s]*'+\
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:169: SyntaxWarning: invalid escape sequence '\s'
+  '[\t\s]*\([\t\s]*'+PCD_PATTERN+'[\t\s]+GE[\t\s]+0[xX][0-9a-fA-F]+[\t\s]*\)[\t\s]+AND[\t\s]+\([\t\s]*'+\
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:170: SyntaxWarning: invalid escape sequence '\s'
+  PCD_PATTERN+'[\t\s]+LE[\t\s]+0[xX][0-9a-fA-F]+[\t\s]*\)'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:172: SyntaxWarning: invalid escape sequence '\s'
+  HexPattern2 = '[\t\s]*'+PCD_PATTERN+'[\t\s]+(LT|GT|LE|GE|XOR|EQ)[\t\s]+0[xX][0-9a-zA-Z]+[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:172: SyntaxWarning: invalid escape sequence '\s'
+  HexPattern2 = '[\t\s]*'+PCD_PATTERN+'[\t\s]+(LT|GT|LE|GE|XOR|EQ)[\t\s]+0[xX][0-9a-zA-Z]+[\t\s]*'
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:183: SyntaxWarning: invalid escape sequence '\s'
+  RangeItemList = re.compile('[\t\s]*0[xX][0-9a-fA-F]+[\t\s]*').findall(HexMatchedItem)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\PcdXml.py:207: SyntaxWarning: invalid escape sequence '\s'
+  RangeItemList = re.compile('[\t\s]*\d+[\t\s]*').findall(MatchedItem)
+ok
+test_UPT_Xml_XmlParser (CheckPythonSyntax.Tests.test_UPT_Xml_XmlParser) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\XmlParser.py:284: SyntaxWarning: invalid escape sequence '\s'
+  '[\s\r\n]*"', '', XmlContent)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\XmlParser.py:287: SyntaxWarning: invalid escape sequence '\s'
+  '[\s\r\n]*"', '', XmlContent)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\XmlParser.py:293: SyntaxWarning: invalid escape sequence '\s'
+  '</SupArchList>[\s\r\n]*', '', XmlContent)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\XmlParser.py:300: SyntaxWarning: invalid escape sequence '\s'
+  'common[\s\r\n]*</SupArchList>[\s\r\n]*', '', XmlContent)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\XmlParser.py:307: SyntaxWarning: invalid escape sequence '\s'
+  '[\s\r\n]*"', '', XmlContent)
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\UPT\Xml\XmlParser.py:310: SyntaxWarning: invalid escape sequence '\s'
+  '[\s\r\n]*"', '', XmlContent)
+ok
+test_UPT_Xml_XmlParserMisc (CheckPythonSyntax.Tests.test_UPT_Xml_XmlParserMisc) ... ok
+test_UPT_Xml___init__ (CheckPythonSyntax.Tests.test_UPT_Xml___init__) ... ok
+test_Workspace_BuildClassObject (CheckPythonSyntax.Tests.test_Workspace_BuildClassObject) ... ok
+test_Workspace_DecBuildData (CheckPythonSyntax.Tests.test_Workspace_DecBuildData) ... ok
+test_Workspace_DscBuildData (CheckPythonSyntax.Tests.test_Workspace_DscBuildData) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Workspace\DscBuildData.py:94: SyntaxWarning: invalid escape sequence '\S'
+  !INCLUDE $(BASE_TOOLS_PATH)\Source\C\Makefiles\ms.common
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Workspace\DscBuildData.py:113: SyntaxWarning: invalid escape sequence '\d'
+  Pattern = re.compile('^[1-9]\d*|0$')
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Workspace\DscBuildData.py:2843: SyntaxWarning: invalid escape sequence '\%'
+  MakeApp = MakeApp + 'APPFILE = %s\%s.exe\n' % (self.OutputPath, PcdValueInitName) + 'APPNAME = %s\n' % (PcdValueInitName) + 'OBJECTS = %s\%s.obj %s.obj\n' % (self.OutputPath, PcdValueInitName, os.path.join(self.OutputPath, PcdValueCommonName)) + 'INC = '
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Workspace\DscBuildData.py:2843: SyntaxWarning: invalid escape sequence '\%'
+  MakeApp = MakeApp + 'APPFILE = %s\%s.exe\n' % (self.OutputPath, PcdValueInitName) + 'APPNAME = %s\n' % (PcdValueInitName) + 'OBJECTS = %s\%s.obj %s.obj\n' % (self.OutputPath, PcdValueInitName, os.path.join(self.OutputPath, PcdValueCommonName)) + 'INC = '
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Workspace\DscBuildData.py:2952: SyntaxWarning: invalid escape sequence '\C'
+  PcdValueCommonPath = os.path.normpath(mws.join(GlobalData.gGlobalDefines["EDK_TOOLS_PATH"], "Source\C\Common\PcdValueCommon.c"))
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Workspace\DscBuildData.py:2953: SyntaxWarning: invalid escape sequence '\P'
+  MakeApp = MakeApp + '%s\PcdValueCommon.c : %s\n' % (self.OutputPath, PcdValueCommonPath)
+ok
+test_Workspace_InfBuildData (CheckPythonSyntax.Tests.test_Workspace_InfBuildData) ... ok
+test_Workspace_MetaDataTable (CheckPythonSyntax.Tests.test_Workspace_MetaDataTable) ... ok
+test_Workspace_MetaFileCommentParser (CheckPythonSyntax.Tests.test_Workspace_MetaFileCommentParser) ... ok
+test_Workspace_MetaFileParser (CheckPythonSyntax.Tests.test_Workspace_MetaFileParser) ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Workspace\MetaFileParser.py:1900: SyntaxWarning: invalid escape sequence '\s'
+  Line = re.sub(',[\s]*', TAB_COMMA_SPLIT, self._CurrentLine)
+ok
+test_Workspace_MetaFileTable (CheckPythonSyntax.Tests.test_Workspace_MetaFileTable) ... ok
+test_Workspace_WorkspaceCommon (CheckPythonSyntax.Tests.test_Workspace_WorkspaceCommon) ... ok
+test_Workspace_WorkspaceDatabase (CheckPythonSyntax.Tests.test_Workspace_WorkspaceDatabase) ... ok
+test_Workspace___init__ (CheckPythonSyntax.Tests.test_Workspace___init__) ... ok
+test_build_BuildReport (CheckPythonSyntax.Tests.test_build_BuildReport) ... ok
+test_build___init__ (CheckPythonSyntax.Tests.test_build___init__) ... ok
+test_build_build (CheckPythonSyntax.Tests.test_build_build) ... ok
+test_build_buildoptions (CheckPythonSyntax.Tests.test_build_buildoptions) ... ok
+test_sitecustomize (CheckPythonSyntax.Tests.test_sitecustomize) ... ok
+test_tests_Split_test_split (CheckPythonSyntax.Tests.test_tests_Split_test_split) ... ok
+test32bitUnicodeCharInUtf8Comment (CheckUnicodeSourceFiles.Tests.test32bitUnicodeCharInUtf8Comment) ... ok
+test32bitUnicodeCharInUtf8File (CheckUnicodeSourceFiles.Tests.test32bitUnicodeCharInUtf8File) ... ok
+testSupplementaryPlaneUnicodeCharInUtf16File (CheckUnicodeSourceFiles.Tests.testSupplementaryPlaneUnicodeCharInUtf16File) ... ok
+testSurrogatePairUnicodeCharInUtf16File (CheckUnicodeSourceFiles.Tests.testSurrogatePairUnicodeCharInUtf16File) ... ok
+testSurrogatePairUnicodeCharInUtf8File (CheckUnicodeSourceFiles.Tests.testSurrogatePairUnicodeCharInUtf8File) ... ok
+testSurrogatePairUnicodeCharInUtf8FileWithBom (CheckUnicodeSourceFiles.Tests.testSurrogatePairUnicodeCharInUtf8FileWithBom) ... ok
+testUtf16InUniFile (CheckUnicodeSourceFiles.Tests.testUtf16InUniFile) ... ok
+testValidUtf8File (CheckUnicodeSourceFiles.Tests.testValidUtf8File) ... ok
+testValidUtf8FileWithBom (CheckUnicodeSourceFiles.Tests.testValidUtf8FileWithBom) ... ok
+
+======================================================================
+FAIL: testHelp (TianoCompress.Tests.testHelp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Tests\TianoCompress.py", line 27, in testHelp
+    result = self.RunTool('--help', logFile='help')
+  File "C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Tests\TestTools.py", line 112, in RunTool
+    bin = self.FindToolBin(toolName)
+  File "C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Tests\TestTools.py", line 102, in FindToolBin
+    assert os.path.exists(bin)
+           ~~~~~~~~~~~~~~^^^^^
+AssertionError
+
+======================================================================
+FAIL: testRandomDataCycles (TianoCompress.Tests.testRandomDataCycles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Tests\TianoCompress.py", line 60, in testRandomDataCycles
+    self.compressionTestCycle(data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Tests\TianoCompress.py", line 34, in compressionTestCycle
+    result = self.RunTool(
+        '-e',
+        '-o', self.GetTmpFilePath('output1'),
+        self.GetTmpFilePath('input')
+        )
+  File "C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Tests\TestTools.py", line 112, in RunTool
+    bin = self.FindToolBin(toolName)
+  File "C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\BaseTools\Tests\TestTools.py", line 102, in FindToolBin
+    assert os.path.exists(bin)
+           ~~~~~~~~~~~~~~^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 302 tests in 4.185s
+
+FAILED (failures=2)
+mingw32-make[1]: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools/Tests'
+mingw32-make: Leaving directory 'C:/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/BaseTools'
++ SPLIT_DSDT=false
++ EXT=
++ '[' -f configs/devices/tissot.conf ']'
++ source configs/devices/tissot.conf
+++ SOC_PLATFORM=MSM8953
+++ VENDOR_NAME=Xiaomi
+++ PLATFORM_NAME=tissot
+++ BOOTIMG_OS_PATCH_LEVEL=2025-07
+++ BOOTIMG_OS_VERSION=15.0.0
+++ BOOTIMG_HEADER_VERSION=0
++ typeset -l SOC_PLATFORM_L=MSM8953
++ '[' -f configs/msm8953.conf ']'
++ source configs/msm8953.conf
+++ FD_BASE=0xCE000000
+++ FD_SIZE=0x02000000
++ source configs/devices/tissot.conf
+++ SOC_PLATFORM=MSM8953
+++ VENDOR_NAME=Xiaomi
+++ PLATFORM_NAME=tissot
+++ BOOTIMG_OS_PATCH_LEVEL=2025-07
+++ BOOTIMG_OS_VERSION=15.0.0
+++ BOOTIMG_HEADER_VERSION=0
++ false
++ _load_platform_hooks Platform/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/platform.sh.inc ']'
++ _load_platform_hooks Silicon/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/platform.sh.inc ']'
++ source /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/platform.sh.inc
++ _load_platform_hooks Silicon/Qualcomm/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/Qualcomm/platform.sh.inc ']'
++ _load_platform_hooks Platform/Xiaomi/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/platform.sh.inc ']'
++ _load_platform_hooks Silicon/Qualcomm/msm8953/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/Qualcomm/msm8953/platform.sh.inc ']'
++ source /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Silicon/Qualcomm/msm8953/platform.sh.inc
++ _load_platform_hooks Platform/Xiaomi/msm8953/platform.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/platform.sh.inc ']'
++ _load_platform_hooks Platform/Xiaomi/msm8953/tissot.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.sh.inc ']'
++ _load_platform_hooks Platform/Xiaomi/msm8953/tissot.sh.inc
++ '[' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.sh.inc ']'
++ _call_hook platform_pre_acpi
++ local NAME=platform_pre_acpi
++ shift
++ declare -F platform_pre_acpi
++ return 0
++ false
++ rm -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/boot-tissot.img '/c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/uefi-tissot*'
++ 'C:\Users\Administrator\AppData\Local\Programs\WorkBuddyAI\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\safe-bin/rm' -f /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/boot-tissot.img '/c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/uefi-tissot*'
++ case "${MODE}" in
++ _MODE=RELEASE
++ echo 'Building BootShim'
+Building BootShim
++ pushd /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/BootShim
+~/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/BootShim ~/Desktop/tissot-uefi-backup/full/work/edk2-msm
++ rm -f BootShim.bin BootShim.elf BootShim.Dualboot.bin BootShim.Dualboot.elf
++ 'C:\Users\Administrator\AppData\Local\Programs\WorkBuddyAI\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\safe-bin/rm' -f BootShim.bin BootShim.elf BootShim.Dualboot.bin BootShim.Dualboot.elf
++ make UEFI_BASE=0xCE000000 UEFI_SIZE=0x02000000
+aarch64-linux-gnu-gcc -c BootShim.S -o BootShim.elf -DUEFI_BASE=0xCE000000 -DUEFI_SIZE=0x02000000
+aarch64-linux-gnu-objcopy -O binary BootShim.elf BootShim.bin
+aarch64-linux-gnu-gcc -c BootShim.Dualboot.S -o BootShim.Dualboot.elf -DUEFI_BASE=0xCE000000 -DUEFI_SIZE=0x02000000
+aarch64-linux-gnu-objcopy -O binary BootShim.Dualboot.elf BootShim.Dualboot.bin
++ popd
+~/Desktop/tissot-uefi-backup/full/work/edk2-msm
++ _call_hook platform_pre_build
++ local NAME=platform_pre_build
++ shift
++ declare -F platform_pre_build
++ return 0
++ mkdir -p /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/Conf
++ cp /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/build_rule.txt /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/tools/tools_def.txt /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Common/edk2/Conf/
++ build -s -n 0 -a AARCH64 -t CLANG38 -p /c/Users/Administrator/Desktop/tissot-uefi-backup/full/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.dsc -b RELEASE -D FIRMWARE_VER=e195262 -D USE_UART=0 -D FIX_CLANG=0 -D NO_EXCEPTION_DISPLAY=0 -D FD_BASE=0xCE000000 -D FD_SIZE=0x02000000 -D ENABLE_LINUX_UTILS=
+Build environment: Windows-10-10.0.19045-SP0
+Build start time: 19:41:32, Nov.28 2026
+
+WORKSPACE        = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace
+PACKAGES_PATH    = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\common\edk2;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\common\edk2-platforms;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\gpldrivers\library\simpleinit;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm;c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\gpldrivers
+EDK_TOOLS_PATH   = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\common\edk2\basetools
+CONF_PATH        = c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\conf
+PYTHON_COMMAND   = python-ek
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+
+Processing meta-data .
+Architecture(s)  = AARCH64
+Build target     = RELEASE
+Toolchain        = CLANG38
+
+Active Platform          = C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\tissot.dsc
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+..Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.......... done!
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseStackCheckLib\BaseStackCheckLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\CompilerIntrinsicsLib\CompilerIntrinsicsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeHobLib\DxeHobLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiDriverEntryPoint\UefiDriverEntryPoint.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiLib\UefiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiDevicePathLib\UefiDevicePathLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiRuntimeServicesTableLib\UefiRuntimeServicesTableLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiMemoryAllocationLib\UefiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiBootServicesTableLib\UefiBootServicesTableLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugLibSerialPort\BaseDebugLibSerialPort.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\Msm8953UartSerialPortLib\Msm8953UartSerialPortLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePrintLib\BasePrintLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugPrintErrorLevelLib\BaseDebugPrintErrorLevelLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseIoLibIntrinsic\BaseIoLibIntrinsic.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\RegisterFilterLibNull\RegisterFilterLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseMemoryLib\BaseMemoryLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseLib\BaseLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxePcdLib\DxePcdLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootMaintenanceManagerUiLib\BootMaintenanceManagerUiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootManagerUiLib\BootManagerUiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DeviceManagerUiLib\DeviceManagerUiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\FileExplorerLib\FileExplorerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugLibNull\BaseDebugLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmSmcPsciResetSystemLib\ArmSmcPsciResetSystemLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmSmcLib\ArmSmcLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\FrameBufferBltLib\FrameBufferBltLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\DxeDtPlatformDtbLoaderLibDefault\DxeDtPlatformDtbLoaderLibDefault.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmGicArchLib\ArmGicArchLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Drivers\ArmGic\ArmGicLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiScsiLib\UefiScsiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\GPLDrivers\Library\SimpleInit\libs\libufdt\UfdtLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\PlatformPrePiLib\PlatformPrePiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\MemoryInitPeiLib\PeiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\PlatformPeiLib\PlatformPeiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\MemoryMapHelperLib\MemoryMapHelperLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiMemoryAllocationLib\PrePiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\Xiaomi\msm8953\Library\tissot\PlatformMemoryMapLib\PlatformMemoryMapLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiLib\PrePiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiExtractGuidedSectionLib\PrePiExtractGuidedSectionLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiHobLib\PrePiHobLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePerformanceLibNull\BasePerformanceLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPlatformPkg\Library\PrePiHobListPointerLib\PrePiHobListPointerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeSecurityManagementLib\DxeSecurityManagementLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\VirtualRealTimeClockLib\VirtualRealTimeClockLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BaseBmpSupportLib\BaseBmpSupportLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\CustomizedDisplayLib\CustomizedDisplayLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellAcpiViewCommandLib\UefiShellAcpiViewCommandLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellNetwork1CommandsLib\UefiShellNetwork1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellInstall1CommandsLib\UefiShellInstall1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellDebug1CommandsLib\UefiShellDebug1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellDriver1CommandsLib\UefiShellDriver1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel3CommandsLib\UefiShellLevel3CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel1CommandsLib\UefiShellLevel1CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel2CommandsLib\UefiShellLevel2CommandsLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiApplicationEntryPoint\UefiApplicationEntryPoint.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\NetworkPkg\Library\DxeNetLib\DxeNetLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellBcfgCommandLib\UefiShellBcfgCommandLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellCommandLib\UefiShellCommandLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiHandleParsingLib\UefiHandleParsingLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLib\UefiShellLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseOrderedCollectionRedBlackTreeLib\BaseOrderedCollectionRedBlackTreeLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiFileHandleLib\UefiFileHandleLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\LzmaCustomDecompressLib\LzmaCustomDecompressLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCrc32GuidedSectionExtractLib\DxeCrc32GuidedSectionExtractLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DebugAgentLibNull\DebugAgentLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffLib\BasePeCoffLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCorePerformanceLib\DxeCorePerformanceLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseUefiDecompressLib\BaseUefiDecompressLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeExtractGuidedSectionLib\DxeExtractGuidedSectionLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffExtraActionLibNull\BasePeCoffExtraActionLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeCoreHobLib\DxeCoreHobLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeCoreEntryPoint\DxeCoreEntryPoint.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCoreMemoryAllocationLib\DxeCoreMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\NonDiscoverableDeviceRegistrationLib\NonDiscoverableDeviceRegistrationLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiUsbLib\UefiUsbLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePcdLibNull\BasePcdLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VariablePolicyLib\VariablePolicyLibRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BaseVariableFlashInfoLib\BaseVariableFlashInfoLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VarCheckLib\VarCheckLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\AuthVariableLibNull\AuthVariableLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\TpmMeasurementLibNull\TpmMeasurementLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\UefiRuntimeLib\UefiRuntimeLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseSynchronizationLib\BaseSynchronizationLib.inf [AARCH64]
+
+
+build.py...
+ : error 000E: c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Library\NonDiscoverableDeviceRegistrationLib\NonDiscoverableDeviceRegistrationLib\OUTPUT\NonDiscoverableDeviceRegistrationLib.obj.deps doesn't exist
+	[Errno 2] No such file or directory: 'c:\\users\\administrator\\desktop\\tissot-uefi-backup\\full\\work\\edk2-msm\\workspace\\Build\\tissot\\RELEASE_CLANG38\\AARCH64\\MdeModulePkg\\Library\\NonDiscoverableDeviceRegistrationLib\\NonDiscoverableDeviceRegistrationLib\\OUTPUT\\NonDiscoverableDeviceRegistrationLib.obj.deps'
+
+
+build.py...
+ : error 000E: c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Library\NonDiscoverableDeviceRegistrationLib\NonDiscoverableDeviceRegistrationLib\OUTPUT\NonDiscoverableDeviceRegistrationLib.obj.deps doesn't exist
+	[Errno 2] No such file or directory: 'c:\\users\\administrator\\desktop\\tissot-uefi-backup\\full\\work\\edk2-msm\\workspace\\Build\\tissot\\RELEASE_CLANG38\\AARCH64\\MdeModulePkg\\Library\\NonDiscoverableDeviceRegistrationLib\\NonDiscoverableDeviceRegistrationLib\\OUTPUT\\NonDiscoverableDeviceRegistrationLib.obj.deps'
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseSafeIntLib\BaseSafeIntLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\SOCSmbiosInfoLib\SOCSmbiosInfoLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\GPLDrivers\Library\SimpleInit\src\lib\SimpleInitLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\TimeBaseLib\TimeBaseLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\FdtLib\FdtLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\GPLDrivers\Library\SimpleInit\libs\compatible\SimpleInitCompatible.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Platform\RenegadePkg\Library\PlatformBootManagerLib\PlatformBootManagerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiBootManagerLib\UefiBootManagerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootLogoLib\BootLogoLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCapsuleLibNull\DxeCapsuleLibNull.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\MsPlatformDevicesLib\MsPlatformDevicesLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeReportStatusCodeLib\DxeReportStatusCodeLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VariablePolicyHelperLib\VariablePolicyHelperLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeServicesLib\DxeServicesLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxePerformanceLib\DxePerformanceLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiHiiLib\UefiHiiLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiSortLib\UefiSortLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiHiiServicesLib\UefiHiiServicesLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmArchTimerLib\ArmArchTimerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmGenericTimerPhyCounterLib\ArmGenericTimerPhyCounterLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\DxeServicesTableLib\DxeServicesTableLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmExceptionLib\ArmExceptionLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BaseCpuLib\BaseCpuLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmMmuLib\ArmMmuBaseLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\DefaultExceptionHandlerLib\DefaultExceptionHandlerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmCacheMaintenanceLib\ArmCacheMaintenanceLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmDisassemblerLib\ArmDisassemblerLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmLib\ArmBaseLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffGetEntryPointLib\BasePeCoffGetEntryPointLib.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\PrintDxe\PrintDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe.inf [AARCH64]
+Building ... C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe.inf [AARCH64]
+clang-23: error: unable to execute command: Couldn't execute program 'C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/ld': Unknown error (0xC1)
+clang-23: error: linker command failed with exit code 1 (use -v to see invocation)
+clang-23: error: unable to execute command: Couldn't execute program 'C:/Users/Administrator/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261117-ucrt-x86_64/bin/ld': Unknown error (0xC1)
+clang-23: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [GNUmakefile:350: c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe\DEBUG\AcpiPlatform.dll] Error 1
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\PrintDxe\PrintDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Universal\EsrtFmpDxe\EsrtFmpDxe]
+
+
+build.py...
+ : error 7000: Failed to execute command
+	make -s tbuild [c:\users\administrator\desktop\tissot-uefi-backup\full\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe]
+
+
+build.py...
+ : error F002: Failed to build module
+	C:\Users\Administrator\Desktop\tissot-uefi-backup\full\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe.inf [AARCH64, CLANG38, RELEASE]
+
+- Failed -
+Build end time: 19:41:51, Nov.28 2026
+Build total time: 00:00:19
+
++ return 1

@@ -1,0 +1,418 @@
+{
+  "sha": "280ec1d2a0c687cb6407d4042aadf90330d40b6a",
+  "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/trees/280ec1d2a0c687cb6407d4042aadf90330d40b6a",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "52c9d2b2bf6c354ec809c39db4818a9ebfa0d61c",
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/trees/52c9d2b2bf6c354ec809c39db4818a9ebfa0d61c"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b927acdfd8eabadd146c5429139d0f57bbd9419a",
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/trees/b927acdfd8eabadd146c5429139d0f57bbd9419a"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec0d859f7df69df78114b1dc7d8673228a0252fc",
+      "size": 1194,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/ec0d859f7df69df78114b1dc7d8673228a0252fc"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ba13e0cec6cbbfd462e9ebf529dd2093148cd69",
+      "size": 28,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/3ba13e0cec6cbbfd462e9ebf529dd2093148cd69"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/question.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87445b8917556581d7e74e067715a12f7022b202",
+      "size": 652,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/87445b8917556581d7e74e067715a12f7022b202"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6217461ff8ed3c825550f0fc8a32adb44fc23c76",
+      "size": 6967,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/6217461ff8ed3c825550f0fc8a32adb44fc23c76"
+    },
+    {
+      "path": "beryllium.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6f9657479b1d45c8c8e67b40c5dbd4a2cfee786",
+      "size": 777278,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/e6f9657479b1d45c8c8e67b40c5dbd4a2cfee786"
+    },
+    {
+      "path": "guide",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a89b95834f7337de34857ba9fbce8f4ed500d723",
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/trees/a89b95834f7337de34857ba9fbce8f4ed500d723"
+    },
+    {
+      "path": "guide/1-partition.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "feaee99c4bb3d2b6de9e0357b32cc77af1126006",
+      "size": 5136,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/feaee99c4bb3d2b6de9e0357b32cc77af1126006"
+    },
+    {
+      "path": "guide/2-root.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91ececcdf39fa46560ea0d0238011d5950477353",
+      "size": 2026,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/91ececcdf39fa46560ea0d0238011d5950477353"
+    },
+    {
+      "path": "guide/3-install.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ceb4132418a77f465c64b398f9305865c300955",
+      "size": 4134,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/0ceb4132418a77f465c64b398f9305865c300955"
+    },
+    {
+      "path": "guide/4-dualboot.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3ca4f5e34907af15dfc9d6dd667f7b677cd9f8",
+      "size": 1781,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/2a3ca4f5e34907af15dfc9d6dd667f7b677cd9f8"
+    },
+    {
+      "path": "guide/Polski",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8774547afc57b4960b652f9b1a17bbb7d1d724b1",
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/trees/8774547afc57b4960b652f9b1a17bbb7d1d724b1"
+    },
+    {
+      "path": "guide/Polski/1-partition.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e260d6f9fe1333c29696115d6b38276513cd7df7",
+      "size": 5585,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/e260d6f9fe1333c29696115d6b38276513cd7df7"
+    },
+    {
+      "path": "guide/Polski/2-root.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "196ed562c6e69c6569cdb84aaca84bd46b7dc74f",
+      "size": 2202,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/196ed562c6e69c6569cdb84aaca84bd46b7dc74f"
+    },
+    {
+      "path": "guide/Polski/3-install.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39f5d1146994e7e950b11ecf464c8ba266c22413",
+      "size": 4389,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/39f5d1146994e7e950b11ecf464c8ba266c22413"
+    },
+    {
+      "path": "guide/Polski/4-dualboot.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e34234a17e1bf396a4e2827e4b43b3b8eac4936",
+      "size": 1900,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/5e34234a17e1bf396a4e2827e4b43b3b8eac4936"
+    },
+    {
+      "path": "guide/Polski/README-pl.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c801a79dea286fb387df44de03410a808110175",
+      "size": 7110,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/8c801a79dea286fb387df44de03410a808110175"
+    },
+    {
+      "path": "guide/Polski/dualboot.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffbf3b5546c6b274c5a26f5a3b55e431aac729cb",
+      "size": 2550,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/ffbf3b5546c6b274c5a26f5a3b55e431aac729cb"
+    },
+    {
+      "path": "guide/Polski/edl.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b20c6cde330890604c16821d225cc035c43b9e5d",
+      "size": 2282,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/b20c6cde330890604c16821d225cc035c43b9e5d"
+    },
+    {
+      "path": "guide/Polski/materials.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82efb53eff3951ff3366cefb4039e594fb804f86",
+      "size": 2049,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/82efb53eff3951ff3366cefb4039e594fb804f86"
+    },
+    {
+      "path": "guide/Polski/reinstall.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75c5095be5e71d992e43f6120c9dffbfb615aa56",
+      "size": 723,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/75c5095be5e71d992e43f6120c9dffbfb615aa56"
+    },
+    {
+      "path": "guide/Polski/root.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddd59aa12c94a447e59445c7a40c0e8f9325506f",
+      "size": 1779,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/ddd59aa12c94a447e59445c7a40c0e8f9325506f"
+    },
+    {
+      "path": "guide/Polski/status.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c8d90fa8ef66f6e45c1f08c7cd012664ceb911e",
+      "size": 1033,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/9c8d90fa8ef66f6e45c1f08c7cd012664ceb911e"
+    },
+    {
+      "path": "guide/Polski/troubleshooting.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bb4d98889d7efbc80e0b596bff2f56b30589c5f",
+      "size": 4782,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/8bb4d98889d7efbc80e0b596bff2f56b30589c5f"
+    },
+    {
+      "path": "guide/Polski/uninstall.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57bcbeaa27d3ff8f59fe6dd1c91d1106ef2d4526",
+      "size": 1957,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/57bcbeaa27d3ff8f59fe6dd1c91d1106ef2d4526"
+    },
+    {
+      "path": "guide/Polski/update.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf171f5634d89c3539a6cb4e1bb4990df24a79a8",
+      "size": 1817,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/bf171f5634d89c3539a6cb4e1bb4990df24a79a8"
+    },
+    {
+      "path": "guide/Russian",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f4717d8421248d7d75c24a068df0d7321c8d53c0",
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/trees/f4717d8421248d7d75c24a068df0d7321c8d53c0"
+    },
+    {
+      "path": "guide/Russian/1-partition-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76c75e31881c4bd89b133f0663a4684106c32d1f",
+      "size": 7880,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/76c75e31881c4bd89b133f0663a4684106c32d1f"
+    },
+    {
+      "path": "guide/Russian/2-root-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "923a884de69b5621b30463deafd8c8933f1778d3",
+      "size": 2998,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/923a884de69b5621b30463deafd8c8933f1778d3"
+    },
+    {
+      "path": "guide/Russian/3-install-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6204876b007f9837f0a95922daa62593ab532a12",
+      "size": 5783,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/6204876b007f9837f0a95922daa62593ab532a12"
+    },
+    {
+      "path": "guide/Russian/4-dualboot-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a3f67e1538e61202d685c3ee5e8b7f0c35e29e8",
+      "size": 2981,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/7a3f67e1538e61202d685c3ee5e8b7f0c35e29e8"
+    },
+    {
+      "path": "guide/Russian/README-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bccb341403f40d5b61424a5e7a25f382999232a",
+      "size": 8109,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/8bccb341403f40d5b61424a5e7a25f382999232a"
+    },
+    {
+      "path": "guide/Russian/dualboot-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "750b7f9c6ad4cf71d1d88ce40ef1f1bfaabad511",
+      "size": 3841,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/750b7f9c6ad4cf71d1d88ce40ef1f1bfaabad511"
+    },
+    {
+      "path": "guide/Russian/edl-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ec722741276819fa7cb0555e6982f508129ca43",
+      "size": 3470,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/6ec722741276819fa7cb0555e6982f508129ca43"
+    },
+    {
+      "path": "guide/Russian/materials-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75990160eb43086f749da60269608800f426c9f1",
+      "size": 2139,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/75990160eb43086f749da60269608800f426c9f1"
+    },
+    {
+      "path": "guide/Russian/reinstall-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf7f21b969a1b4cf0d97c1510637135b2b625b1",
+      "size": 851,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/3bf7f21b969a1b4cf0d97c1510637135b2b625b1"
+    },
+    {
+      "path": "guide/Russian/root-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cb9a2d765a33a80094087635939899fa7ddeb91",
+      "size": 2463,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/3cb9a2d765a33a80094087635939899fa7ddeb91"
+    },
+    {
+      "path": "guide/Russian/status-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00dc91469306442327f22d5d4ce8591f81c198f2",
+      "size": 1074,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/00dc91469306442327f22d5d4ce8591f81c198f2"
+    },
+    {
+      "path": "guide/Russian/troubleshooting-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e21b98cde6ed17b1a9f0b30e496b92373ea54f8d",
+      "size": 5537,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/e21b98cde6ed17b1a9f0b30e496b92373ea54f8d"
+    },
+    {
+      "path": "guide/Russian/uninstall-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e165b105331e0d372639b74d94c261257fea1dad",
+      "size": 1880,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/e165b105331e0d372639b74d94c261257fea1dad"
+    },
+    {
+      "path": "guide/Russian/update-ru.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7870860abcdf39b057aa72c2d57ebb5fdff0de1b",
+      "size": 2228,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/7870860abcdf39b057aa72c2d57ebb5fdff0de1b"
+    },
+    {
+      "path": "guide/dualboot.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d28142599a59fb15c382dde2efecf31b6c688ad",
+      "size": 2363,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/6d28142599a59fb15c382dde2efecf31b6c688ad"
+    },
+    {
+      "path": "guide/edl.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2473d92cf93f06fcfee66c5e25925020f6e676c",
+      "size": 1998,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/c2473d92cf93f06fcfee66c5e25925020f6e676c"
+    },
+    {
+      "path": "guide/materials.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "123995476f3841cf963e5322152b6909840a8fb7",
+      "size": 2659,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/123995476f3841cf963e5322152b6909840a8fb7"
+    },
+    {
+      "path": "guide/reinstall.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5accf32cf9f437a2999d30add967cb51fd307276",
+      "size": 681,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/5accf32cf9f437a2999d30add967cb51fd307276"
+    },
+    {
+      "path": "guide/root.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8311393dfd3e791be5d21c1e081493e330c38bd9",
+      "size": 1568,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/8311393dfd3e791be5d21c1e081493e330c38bd9"
+    },
+    {
+      "path": "guide/status.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fec63f98c8ae3fa7dd0a39c393ee4720bef7aba3",
+      "size": 824,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/fec63f98c8ae3fa7dd0a39c393ee4720bef7aba3"
+    },
+    {
+      "path": "guide/troubleshooting.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "079a4918bc9aa788784bb0e45d8b964c70c4089a",
+      "size": 4466,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/079a4918bc9aa788784bb0e45d8b964c70c4089a"
+    },
+    {
+      "path": "guide/uninstall.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "febe217bb7be56662fd0a86ec9ff803e0bd92989",
+      "size": 1215,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/febe217bb7be56662fd0a86ec9ff803e0bd92989"
+    },
+    {
+      "path": "guide/update.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e55d4da7839ecd734c5b59ed93433613a1146cc",
+      "size": 1582,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/4e55d4da7839ecd734c5b59ed93433613a1146cc"
+    },
+    {
+      "path": "guide/winpe-1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e22fc887d1cc5f4611c4bbbe8c7c2871c992dc",
+      "size": 321,
+      "url": "https://api.github.com/repos/n00b69/woa-beryllium/git/blobs/98e22fc887d1cc5f4611c4bbbe8c7c2871c992dc"
+    }
+  ],
+  "truncated": false
+}

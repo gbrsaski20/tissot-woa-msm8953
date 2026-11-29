@@ -1,0 +1,2918 @@
+=== PROMPT UNTUK CLAUDE ===
+
+Lanjutkan proyek TISSOT UEFI / Windows on ARM untuk Xiaomi Mi A1 (tissot, MSM8953 / Snapdragon 625, ARM64). Baca seluruh bundle ini dari atas ke bawah SEBELUM menyentuh HP. Jangan mengulang eksperimen yang sudah tercatat gagal.
+
+STATUS TERAKHIR (2026-11-27 22:18 GMT+7)
+----------------------------------------
+- HP terakhir di-boot dengan keyfix47. User lapor: "menu diag47-emmc prob g muncul di boot menu" — entry config baru TIDAK muncul di menu SimpleInit.
+- Saya sudah build keyfix48 dan sudah diserahkan ke user, BELUM ada hasilnya. keyfix48 memakai config BARU `boot.configs.diag47` + `boot.default = "diag47"` supaya diagnostic jalan otomatis lewat auto-boot (boot.timeout 10 detik), tanpa perlu mencari menu.
+- Tanya user dulu hasil keyfix48 sebelum mengambil keputusan. Kalau masih masuk `Shell>` tanpa diagnostic, minta DUA screenshot: (1) menu SimpleInit, (2) Logger Viewer. Itu akan menentukan apakah config statis terbaca sama sekali.
+
+TEMBUAN PALING PENTING — AKAR MASALAH SUDAH BERUBAH
+---------------------------------------------------
+Kesimpulan lama (keyfix42/43: "tinggal perbaiki nama config") SUDAH TERBUKTI SALAH. Jangan mengejar jalur itu lagi.
+
+Bukti dari screenshot keyfix45 (Logger Viewer, isinya identik dengan keyfix43):
+
+    conf: no logfs or esp found
+    conf: no default config save path
+    prober: found UEFI Shell at /shell.efi from part 1
+    prober: 1 items found
+    bootmenu: run config simple-init
+
+Analisis kode `GPLDrivers/Library/SimpleInit/src/confd/uefi.c`:
+- baris 63-65: `load_default()` mencetak "no logfs or esp found" hanya kalau `fsvol_lookup_by_part_label("logfs")` DAN `("esp")` dua-duanya NULL.
+- baris 115-117: `for(i=0;vs[i];i++)if(try_default(vs[i]))break;` — `try_default()` menolak `FSVOL_READONLY` dan volume tanpa `FSVOL_FILES`. "no default config save path" berarti TIDAK ADA SATU PUN volume writable+ber-FAT.
+- `prober.c:131` memanggil `boot_scan_part((int)i, ...)` dengan i = index 0-based. Satu-satunya item adalah shell di `part 1`.
+
+`boot/prober.c` + `boot/efi_path.c`: Shell FFS di FvMain adalah `7c04a583-9e3e-4f1c-ad65-e05268d0b4d1` dengan UI "Shell" → `FvSimpleFileSystemDxe` mengeksposnya sebagai `Shell.efi`, cocok case-insensitive dengan `/shell.efi`. Maka:
+
+    index 0 = FVMAIN_COMPACT
+    index 1 = FvMain
+
+KESIMPULAN: Hanya dua firmware volume yang pernah muncul. ESP (p52) TIDAK PERNAH menjadi volume UEFI. Semua percobaan keyfix42..47 (simpleinit.uefi.cfg, simpleinit.static.uefi.cfg, efi_file, by_file, by_gpt_guid, override `continue`) menargetkan partisi yang sama sekali tidak terlihat firmware. Itu sebabnya hasilnya selalu sama.
+
+BUKTI KEYFIX46 (screenshot shell):
+    Mapping table
+      FS1: Alias(s):F1;  MemoryMapped (0xB,0xCE000000,0xCFFFFFFF)
+      FS0: Alias(s):F0;  MemoryMapped (0xB,0xC8000000,0xCC3FFFFF)
+    Press ESC in 1 seconds to skip startup.nsh ...
+    Shell>
+Hanya FS0/FS1, keduanya firmware volume. Tidak ada volume eMMC/SDMMC/GPT. startup.nsh tidak jalan karena shell di-load BDS dari device path `FvFile(...)`: `Shell.c:LocateStartupScript()` → `GetMapFromDevicePath(ImageDevPath)`返回 NULL, env `path` kosong.
+
+RANTAI DRIVER LENGKAP — ini kegagalan RUNTIME, bukan driver hilang
+----------------------------------------------------------------
+FvMain keyfix45/46/47/48 punya 60 FFS. Tool `02-scripts/ffs_names.py` membaca UI section dan mengonfirmasi semuanya ada:
+
+    TissotSdccDxe               9f2c1b6d-4a85-4e31-9d77-0c1f2a3b4e55
+    NonDiscoverablePciDeviceDxe 71fd84cd-353b-464d-b7a4-6ea7b96995cb
+    SdMmcPciHcDxe               8e325979-3fe1-4927-aae2-8f5c4bd2af0d
+    EmmcDxe                     2145f72f-e6f1-4440-a828-59dc9aab5f89
+    DiskIoDxe                   6b38f7b4-ad98-40e9-9093-aca2b5a253c4
+    PartitionDxe                1fa1f39e-feff-4aae-bd7b-38a070a3b609
+    Fat                         961578fe-b6b7-44c3-af35-6bc705cd2b1f
+    FvSimpleFileSystem          907125c0-a5f1-11e3-a3fe-a3198b49350c
+
+Dua hipotesis yang masih terbuka:
+- H1: `SdMmcPciHcDxe` tidak pernah bind / tidak pernah membuat BlockIo (reset gagal, clock tidak stabil, `PRESENT_STATE` BIT16 card-detect = 0, atau slot ditolak). Perlu dicatat `SdMmcPciHcDxe.c:726-750`: SlotType berasal dari CAP bits 30:28; kalau RemovableSlot, `SdMmcHcCardDetect()` membaca PRESENT_STATE BIT16 dan `continue` kalau 0.
+- H2: BlockIo whole-disk ADA tapi `PartitionDxe` tidak menemukan GPT → tidak ada FAT.
+
+GPT sudah divalidasi offline dari `04-woa/gpt-current.bin`: protective MBR (bukan hybrid), header CRC `0x53149b1b` cocok, entry array CRC `0xf07570e9` cocok, 128 entri × 128 B, first usable 34, last usable 122142686, altLBA 122142719. Jadi bukan masalah tabel partisi.
+
+ALAT YANG SUDAH DIBUAT (pakai ini, jangan tulis ulang)
+------------------------------------------------------
+- `02-scripts/ffs_names.py <boot.img>` — dump 60 FFS + UI section name.
+- `02-scripts/check_emmc_chain.py <boot.img>` — cek rantai driver eMMC; hasil terakhir `missing=0`.
+- `02-scripts/inject_diag_ffs.py` — builder keyfix46/47/48 dari base keyfix41. Environment: `TISSOT_STATIC_CFG`, `TISSOT_STARTUP_NSH`, `TISSOT_OUT`. Menanam FFS FREEFORM RAW+UI dengan checksum EDK2 valid ke FvMain DAN FVMAIN_COMPACT, lalu re-LZMA + repack boot.img.
+
+JEBakan yang sudah diketahui (jangan diulang):
+- `mm -mmio` TIDAK bisa dipakai: FvMain tidak punya `ArmPciCpuIo2Dxe`, jadi `EFI_CPU_IO2_PROTOCOL` tidak ada. Pakai `dmem <addr> <len>` (load langsung dari alamat identity-mapped).
+- `;` BUKAN pemisah perintah di EDK2 Shell: `Shell.c:ContainsSplit()` hanya mencari `|`. Satu path `.nsh` saja di LoadOptions.
+- `dh -p` pakai GUID mentah, bukan nama protokol (nama lewat `GetGuidFromStringName()` butuh tabel HII).
+  BlockIo = 964E5B21-6459-11D2-8E39-00A0C969723B
+  DiskIo  = CE345171-BA0B-11D2-8E4F-00A0C969723B
+- Register SDHCI1: hc_mem `0x07824900`, size `0x500`.
+  `dmem 0x07824924 0x10` → PRESENT_STATE(4) HOSTCTL(1) POWER(1) GAP(1) WAKE(1) CLOCK(2) TIMEOUT(1) SWRST(1) NORINT(2) ERRINT(2)
+  `dmem 0x07824940 0x08` → CAPABILITIES low+high
+  `dmem 0x078249FC 0x04` → SLOTINT(2) VERSION(2)
+- FFS state `0xF8`, file checksum `0xAA`, header checksum dihitung dengan `(sum(header) - State - FileChecksum) & 0xFF` — ini SUDAH sesuai pola upstream di image.
+- `logger.min_level` default sudah `0xAE01` (DEBUG), jadi "verbose" tidak mengubah log yang terlihat. Selain itu `confd_init()` jalan SEBELUM `logger_init()` (`uefimain.c:38-39`), jadi log confd tidak bisa dinaikkan dari config.
+
+RIWAYAT IMAGE (sha256 terverifikasi)
+------------------------------------
+- keyfix41 (base, menu OK, 58 FFS)     6bc371caa7c323cfc992c379b65b34b7d04183072f3b780e455cd9a3825f527c
+- keyfix42 (ASSERT, FFS type 0x07)     f9af8377613c491071ea2ae114177f87415d645c488dba4ba8a5c6209c94b08e
+- keyfix43 (type diperbaiki, shell)    c11815419a91b9733a36fccff3e5f451af4cb2b71cbc5ede6074e4962f55e06f
+- keyfix44 (static cfg+startup.nsh)    5351e02cb629d1d5dbf42ba7b5200d144db70685a621e247ca267ac98e4119f0
+- keyfix45 (verbose diag, shell)       ad9cd9edbbb8eeb210519bef97b3a18664e207b28cc3263e310ec07e7bd50b10
+- keyfix46 (dmem script, shell)        352f9ec7b11e21e275004f9de84997282980d6ef7beb5f3adc713e60ed3b1ea1
+- keyfix47 (LoadOptions, menu tak berubah) 437508eef2b0f9003c11e0b8b3fe3aeef0b56d98d361840e981d7a33ea5cd90c
+- keyfix48 (auto-default, BELUM DITES) bfc390e531a9d63681119038625b88960b91107b40aa5e10a443ccaf17dc3803
+
+Semua file ada di `C:\Users\Administrator\Downloads\boot-tissot-debug-keyfixNN-*.img`.
+
+PARTISI — JANGAN DIUBAH LAGI
+----------------------------
+- p49 userdata ext4
+- p51 `pe` FAT32 PETISSOT, GUID d8cdfe38-a6e7-4517-8207-d6d3ff0a4329
+- p52 `esp` FAT32 ESPTISSOT, GUID 4a99d0a3-1782-49d8-a62a-d73d366d2db2, LBA 58593281-59596799 — berisi WinPE + `EFI/Microsoft/Boot/bootmgfw.efi` + `sources/boot.wim` 431 MiB + `startnet.cmd` auto-installer
+- p53 `win` NTFS WINTISSOT, GUID 2b4b8bb8-2f44-4f82-824f-db40c8adc565, LBA 63692800-122142686 — berisi `install.esd` index 6 + `Drivers/`
+
+KONSTRAIN (mutlak)
+------------------
+- JANGAN ubah GPT / partisi lagi.
+- JANGAN hapus `04-woa/backup-tissot-20261127/` (berisi boot.img, fsc.bin, fsg.bin, modemst1/2, gpt backup).
+- JANGAN ulang OrangeFox `adb shell msc` — sudah gagal 3x (configfs symlink basi + script menghentikan adbd).
+- JANGAN flash permanen. Semua percobaan lewat `fastboot boot <img>`.
+- Touch mati. ConIn hanya VOL_UP (GPIO85), VOL_DOWN (PMIC RESIN), POWER (PON → Enter). Tidak bisa mengetik perintah panjang di shell.
+- Tidak ada compiler di mesin ini: clang/zig/gcc tidak ada di PATH. `full/work/edk2-msm/workspace/Build/tissot/DEBUG_CLANG38/AARCH64/` hanya ~21 `.efi` sisa build lama (tanpa SdMmcPciHcDxe / EmmcDxe / TissotSdccDxe). Jadi untuk sekarang hanya bisa menambal FFS / menambah file teks ke FV, belum bisa mengubah kode driver. Kalau konklusinya butuh driver baru, itu harus disiapkan toolchain dulu.
+
+HAL YANG PERLU KAMU LAKUKAN
+---------------------------
+1. Tanya hasil keyfix48. Kalau diagnostic jalan, baca `dh -p BlockIo`, `dh -p DiskIo`, dan tiga baris `dmem`; tentukan H1 vs H2; baru usulkan perbaikan.
+2. Kalau keyfix48 masih gagal dan menu tetap "Continue Boot" tanpa "ZZ DIAG47 eMMC PROBE", minta screenshot menu + Logger Viewer. Itu berarti config statis tidak terbaca sama sekali → selidiki kenapa `confd_init()` tidak menemukan `\simpleinit.static.uefi.cfg` di FV, misalnya `FvSimpleFileSystemDxe` tidak mengekspos FFS kita (cek UI section, `GetNextFile`, `ReadSection(EFI_SECTION_USER_INTERFACE)`), atau `fsvol_get_volumes()` kosong pada saat `confd_init()`.
+3. Jangan lagi mengusulkan perubahan config/efi_file/by_file sebelum ESP benar-benar muncul sebagai volume UEFI. Itu sudah dibuktikan mustahil 7 kali berturut-turut.
+4. Kalau H1 terkonfirmasi, arah perbaikan yang masuk akal: init GCC clock/TLMM/regulator SDCC1 sebelum `SdMmcPciHcDxe`, atau implementasi `EdkiiSdMmcOverrideProtocol` untuk menangani card-detect/slot-type eMMC. Ini butuh build driver — koordinasikan toolchain dengan user.
+5. Kalau H2 terkonfirmasi, arahnya ke `PartitionDxe`/GPT binding, bukan ke config.
+
+FILE PENDUKUNG DI BUNDLE INI
+---------------------------
+- `=== MEMORY.md ===` — sumber kebenaran proyek, baca §21-§25 untuk kronologi terbaru.
+- `=== LOG HARIAN ===` — `.workbuddy-ai/memory/2026-11-27.md`.
+- `=== simpleinit.diag48.cfg ===` — config statis keyfix48.
+- `=== startup-diag46.nsh ===` — script diagnostic yang ditanam di kedua FV.
+- `=== inject_diag_ffs.py ===` — builder image.
+- `=== ffs_names.py ===` dan `=== check_emmc_chain.py ===` — validator.
+
+=== MEMORY.md ===
+# aTISSOT UEFI PROJECT — HANDOFF / MEMORY
+
+> **Satu-satunya sumber kebenaran proyek.** Kalau ganti AI, ganti akun, atau ganti  
+> komputer: baca file ini sampai habis sebelum menyentuh apa pun.  
+> Semua path, angka, dan sha256 di bawah sudah diverifikasi.
+>
+> Terakhir diperbarui: 2026-11-27 16:00 (GMT+7)  
+> **Fokus sekarang:** HANDOFF ke asisten berikutnya — baca §21 dulu sebelum  
+> menyentuh HP. `keyfix41` sudah masuk menu, WinPE + Windows sudah ada di eMMC,  
+> tapi "Continue Boot" masih masuk EFI Shell. Akar masalah terakhir DITEMUKAN:  
+> nama file config SimpleInit salah. Lihat §21.
+
+---
+
+## 21. HANDOFF 2026-11-27 16:00 — tinggal satu langkah config
+
+### 21.1 Kondisi HP saat ini
+
+- HP terakhir di-boot dengan `keyfix41` dan **masuk EFI Shell** (auto-continue).
+- Partisi sudah final (JANGAN ubah GPT lagi):
+  - p49 userdata 12 GiB ext4
+  - p51 `pe` FAT32 PETISSOT (berisi WinPE lama, sekarang tidak dipakai)
+  - p52 `esp` FAT32 ESPTISSOT 490 MB — **berisi WinPE bootable + config**
+  - p53 `win` NTFS WINTISSOT 27,9 GiB — berisi `install.esd`, `Drivers/`
+- GPT GUID: esp `4a99d0a3-1782-49d8-a62a-d73d366d2db2`,  
+  win `2b4b8bb8-2f44-4f82-824f-db40c8adc565`,  
+  pe `d8cdfe38-a6e7-4517-8207-d6d3ff0a4329`.
+- File di ESP (sudah diverifikasi ada):
+  - `sources/boot.wim` = `boot-auto-max.wim` 431 MiB, WinPE ARM64 + `startnet.cmd`  
+    auto-installer dari `04-woa/winpe/auto_install.cmd`
+  - `efi/microsoft/boot/bootmgfw.efi`, `bcd`, `boot/boot.sdi`, 2 font
+  - `simple-init.cfg` — **NAMA INI SALAH**, lihat §21.2
+- File di `win`: `install.esd` (3,6 GB, index 6 = Win11 Pro 22000.318 arm64),  
+  `Drivers/` (378 MB), `OfflineUpdater.cmd`, `tissot-minimal-INTERNAL.xml`.
+
+### 21.2 PENYAKIT TERAKHIR & FIX PERTAMA (lakukan ini duluan)
+
+- **Penyebab sebenarnya (dari Logger Viewer, screenshot user 20:00):**
+  `conf: no logfs or esp found` + `main: no default config path`. Jadi ESP
+  tidak pernah masuk `fsvol_get_volumes()`; **config di ESP diabaikan apa pun
+  namanya**. `prober: found UEFI Shell at /shell.efi from part 1` + `1 items
+  found` → hanya volume FV yang terlihat. Solusinya: tanam config ke FV.
+- Image baru `boot-tissot-debug-keyfix42-config-fv.img` (sha256
+  `f9af8377613c491071ea2ae114177f87415d645c488dba4ba8a5c6209c94b08e`)
+  = keyfix41 + 1 FFS berisi `simpleinit.uefi.cfg` (GUID
+  `a1b2c3d4-1111-2222-3333-444455556666`, 0x1a0 byte), 59 FFS, LZMA
+  0x56a65e < 0x56be38. Dibuat `02-scripts/inject_config_ffs.py`.
+- **keyfix42 ASSERT** (`Boot Services / Real Time Clock Arch Protocol not
+  present`): `GenFfs.exe` mengabaikan `-t FREEFORM` dan menulis Type=0x07
+  (DXE_DRIVER), jadi file teks config dieksekusi sebagai driver. **Jangan
+  pakai keyfix42.**
+- **keyfix43** = perbaikan: FFS di-patch jadi Type=0x02 FREEFORM,
+  Attributes=0x00, State=0xF8, byte17=0xAA (File checksum), byte16 Header
+  checksum dihitung ulang. sha256
+  `c11815419a91b9733a36fccff3e5f451af4cb2b71cbc5ede6074e4962f55e06f`.
+  Verifikasi checksum FFS = 0, 59 FFS, LZMA 0x56a65e. Sudah di-boot.
+- Config yang ditanam: `locates.winpe.by_esp = true`, override `continue`
+  jadi `mode=efi`, `efi_file=@winpe:/EFI/Microsoft/Boot/bootmgfw.efi`.
+- Catatan lama (nama file / backslash) tetap benar secara teori, tapi tidak
+  relevan sampai config bisa terbaca. Saya override `boot.configs.continue` lewat `04-woa/simple-init.cfg`, tapi  
+  file itu **tidak pernah terbaca** karena nama default PCD bukan `simple-init`.
+- Bukti dari `SimpleInit.dec:45-46`:
+  ```
+  PcdConfDefaultPrefix       | "\simpleinit.uefi"
+  PcdConfDefaultStaticPrefix | "\simpleinit.static.uefi"
+  ```
+  dan `confd/file.c:245` ext = `conf`, `cfg`, `txt`.  
+  Jadi nama yang benar: **`simpleinit.uefi.cfg`** di root volume.
+- **Dua kesalahan lagi ketemu setelah reviewer Claude memeriksa source:**
+  1. `by_file` dengan `/` tidak pernah cocok — `locate/fs.c` meneruskan string  
+     mentah ke `EFI_FILE_PROTOCOL.Open`, dan EDK2 FAT hanya memecah `\`  
+     (`FatGetNextNameComponent`). Harus `"\\EFI\\Microsoft\\Boot\\bootmgfw.efi"`.
+  2. Config lama saya sudah benar untuk dua hal lain: `efi_file` sudah di  
+     dalam blok `extra` (`boot.configs.continue.extra.efi_file`) dan `show`/  
+     `enabled` sudah `true`. Jadi hanya `by_file` yang perlu diperbaiki.
+- File **sudah diperbarui** dari versi koreksi Claude (823 byte) di  
+  `04-woa/simpleinit.uefi.cfg`, dan **sudah di-push** ke  
+  `/mnt/esp/simpleinit.uefi.cfg` pukul 16:17. `keyfix41` sudah di-boot ulang.  
+  File lama `simple-init.cfg` masih ada di ESP tapi diabaikan (nama salah).
+- Isi config sekarang (sintaks dotted, escape `\\`):
+  ```
+  locates.winpe.by_gpt_name = "esp"
+  locates.winpe.by_file = "\\EFI\\Microsoft\\Boot\\bootmgfw.efi"
+  boot.configs.continue.mode = "efi"
+  boot.configs.continue.desc = "Continue Boot (WinPE)"
+  boot.configs.continue.show = true
+  boot.configs.continue.enabled = true
+  boot.configs.continue.extra.efi_file = "@winpe:/EFI/Microsoft/Boot/bootmgfw.efi"
+  ```
+- `@winpe:/EFI/...` boleh pakai `/` karena `filesystem/layer/uefi.c:278`  
+  mengubah `/` jadi `\` sebelum `Open`. Hanya `by_file` yang tidak.
+- Kenapa `@winpe:/...` benar: `filesystem/layer/uefi.c:602` `fsdrv_uri_parse`  
+  menerima `@<tag>:/path` → scheme `locate`, username `file`, host `<tag>`;  
+  `locate.c` resolusi tag dari config `locates.<tag>`; `gpt.c`/`disk.c` punya  
+  `by_gpt_name`, `by_gpt_guid`, `by_esp`, `by_fs_label`, `by_file`.
+- Kalau masih gagal dengan nama benar, urutan debug:
+  1. Cek Logger Viewer SimpleInit untuk baris `loaded ...simpleinit.uefi.cfg`  
+     dan `use ... as default config path` (dari `confd/uefi.c:37,92,108`).
+  2. Coba `by_esp = true` menggantikan `by_gpt_name`.
+  3. Coba `efi_file = "locate://winpe/EFI/Microsoft/Boot/bootmgfw.efi"`.
+  4. Fallback: rebuild `keyfix41` dengan config statis  
+     `tools/simpleinit.static.uefi.cfg` yang sudah berisi override `continue`  
+     (file itu di-include dari FV, jadi pasti terbaca).
+
+### 21.3 Yang sudah dicoba dan GAGAL (jangan ulang)
+
+- `msc` OrangeFox: 5 iterasi, `/data/msc.log` hanya `+ stop adbd` — script mati  
+  saat adbd disetop. Jalur mass storage ditinggalkan.
+- `bootmgfw.efi` hanya di partisi `pe` → SimpleInit prober **tidak** melihatnya.
+- `bootmgfw.efi` di ESP → prober juga tetap tidak menampilkan entri Windows  
+  (screenshot submenu: UiApp, Simple Init, 2x UEFI Non-Block, UEFI Shell).
+- `fastboot boot keyfix41` + pilih "Continue Boot" → selalu EFI Shell.
+- `dism /Mount-Image` di host gagal 0x80070005. Workaround yang dipakai:  
+  `/Apply-Image` → edit `startnet.cmd` → `/Capture-Image /Bootable`.
+- WIM `/Compress:max` hasil export ESD error 13 di DISM 19041; `/Compress:fast`  
+  bisa dibaca. Untuk WIM hasil capture, `/Compress:max` justru OK (431 MiB).
+
+### 21.4 Setelah WinPE masuk, yang harus terjadi otomatis
+
+`startnet.cmd` (`04-woa/winpe/auto_install.cmd`) melakukan:  
+`mountvol` by GUID → `dism /Apply-Image /ImageFile:W:\install.esd /Index:6
+/ApplyDir:W:\` → `dism /Image:W:\ /Add-Driver /Driver:W:\Drivers\components\QCOM
+/Recurse` → `bcdboot W:\Windows /s S: /f UEFI` → 4x `bcdedit` → salin BCD  
+ke PE → `wpeutil shutdown`. Log: `W:\install.log` (baca dari recovery setelah  
+HP mati). Perkiraan 5–15 menit. Kalau `wpeutil shutdown` gagal, HP tetap di  
+WinPE — user bisa matikan paksa.
+
+### 21.5 Catatan penting lain
+
+- keyfix41 **tidak punya driver USB**, jadi tidak ada keyboard/mouse di UEFI  
+  maupun WinPE. Semua harus otomatis. Jangan mengandalkan user mengetik.
+- Tombol fisik: Power=Enter, Volume=atas/bawah. Menu auto-continue 10 detik.
+- Image keyfix41:  
+  `C:\Users\Administrator\Downloads\boot-tissot-debug-keyfix41-bootmenu.img`,  
+  sha256 `6bc371caa7c323cfc992c379b65b34b7d04183072f3b780e455cd9a3825f527c`.
+- Recovery mod: `04-woa/OrangeFox-R12.0-Enchanted-tissot-msc.img`, sha256  
+  `951b3d78bebe802305b6ddd19f89cbf415d89c2bb96d2ce8b03281105c4ad36f`.
+- adb/fastboot: `/f/Tool RedmiNote14/platform-tools/{adb,fastboot}`.
+- Di Git Bash wajib `MSYS2_ARG_CONV_EXCL='*'` dan target `//mnt/esp/...`.
+- `adb push` ke FAT32 gagal `secure_mkdirs(): Operation not permitted` kalau  
+  direktori belum ada → pre-create dengan `adb shell mkdir -p`.
+- Backup modem/boot/GPT ada di `04-woa/backup-tissot-20261127/` — JANGAN dihapus.
+
+---
+
+## 1. Ringkasan proyek
+
+| Item             | Nilai                                                          |
+| ---------------- | -------------------------------------------------------------- |
+| Perangkat        | Xiaomi Mi A1                                                   |
+| Codename         | **tissot**                                                     |
+| SoC              | Qualcomm **MSM8953** (Snapdragon 625), 8x Cortex-A53, ARM64    |
+| RAM              | 3/4 GB                                                         |
+| Target akhir     | Windows on ARM64 di tissot                                     |
+| Target antara    | UEFI fungsional: input, storage, ACPI, driver hardware         |
+| Android sekarang | EvolutionX Android 17, kernel 4.19                             |
+| Recovery         | OrangeFox R12.0 Enchanted (image **boot-partition**)           |
+| Bootloader       | Unlocked. UEFI dijalankan via `fastboot boot <img>` (dari RAM) |
+
+### Status per komponen
+
+| Komponen                                 | Status                                                                                                                  |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Boot UEFI sampai boot menu + shell       | ✅ JALAN                                                                                                                 |
+| Layar (SimpleFbDxe / GOP, 24bpp)         | ✅ JALAN                                                                                                                 |
+| Tombol power (Enter) + volume atas/bawah | ✅ JALAN                                                                                                                 |
+| **Touchscreen (FT5435)**                 | ⏸️ **I2C HIDUP** (keyfix25: kotak MERAH+hitam = ACK 0x38). `keyfix26` tambah init mode + diagnostik status, belum dites |
+| `reboot system`                          | ✅ JALAN                                                                                                                 |
+| `reboot recovery` / `reboot bootloader`  | ⏸️ **DITUNDA** (reason diabaikan LK)                                                                                    |
+| Driver storage / eMMC                    | ❌ TIDAK ADA                                                                                                             |
+| Driver USB (host & device)               | ❌ TIDAK ADA                                                                                                             |
+| ACPI tables                              | ❌ TIDAK ADA                                                                                                             |
+| Driver PMIC / SPMI / GPIO / clock / I2C  | ❌ TIDAK ADA (SPMI hanya dipakai ad-hoc di driver kita)                                                                  |
+
+---
+
+## 2. KEPUTUSAN TERBARU (paling penting untuk AI berikutnya)
+
+1. **Semua driver akan ditulis sendiri.** Tidak menunggu binary Qualcomm, karena  
+   binary untuk MSM8953 **tidak pernah ada** (lihat §12).
+2. **Reboot reason ditunda.** Jangan buang waktu di sini. `reboot system` sudah cukup.
+3. **Touch belum berfungsi dan itu masalah nyata.** User secara eksplisit menyebut  
+   "touchscreen nya masih ga berfungsi sampai sekarang". Ini harus diperbaiki karena  
+   tanpa touch, tidak ada cara mengetik di UEFI (tidak ada keyboard USB, lihat §12.3).  
+   Perbaikan sudah masuk `keyfix21` (§6) — **tinggal dites di device**.
+4. **Backup full sudah dibuat di Desktop** sebelum sesi berakhir (§3).
+5. **Jangan install SimplePointer** di TissotKeyDxe. `uefi_pointer.c` di SimpleInit  
+   men-set `continue_reading=true` setiap read → LVGL loop tanpa henti. Jalur yang  
+   benar adalah `uefi_touch.c` (AbsolutePointer), yang sudah kita pakai.
+6. **User: `keyfix21` gagal; `keyfix22` hanya kotak HITAM + BIRU.** Biru = tidak  
+   ada ACK di 0x38/0x40, hitam = tidak ada touch terbaca. Jadi I2C bit-bang  
+   kemungkinan gagal total, bukan register map. `keyfix23` melakukan full scan  
+   0x08..0x77 (§6). Keyboard virtual EDK2 BUKAN keyboard on-screen (§12.3).
+
+
+
+---
+
+## 3. Peta file & LOKASI BACKUP
+
+### 3.1 Backup (Desktop) — 1.65 GB
+
+```
+C:\Users\Administrator\Desktop\tissot-uefi-backup\
+├── MEMORY.md            <- dokumen ini
+├── README.txt           <- ringkasan + cara restore
+├── 01-source\           <- 5 file sumber yang dimodifikasi (akses cepat)
+├── 02-scripts\          <- build15.py, build16.py, script build, dtb.py, a64dis.py
+├── 03-images\
+│     ├── keyfix2-24bpp.img          (BOOT, base)
+│     ├── keyfix19-reason-fix.img    (BOOT, reboot system work)
+│     ├── keyfix20-diag.img          (diagnostik, belum dites)
+│     ├── keyfix21-touch.img         (GAGAL di device)
+│     ├── keyfix22-touchdiag.img     (HANYA hitam+biru, no ACK)
+│     ├── keyfix23-i2cscan.img       (BOOT, full I2C scan grid, belum dites)
+│     ├── SHA256SUMS.txt
+│     └── all\                       <- SEMUA 31 image + SHA256SUMS-all.txt (170 MB)
+├── 04-woa\              <- tissot-minimal INTERNAL/PE xml + Offline/OnlineUpdater.cmd
+├── 05-logs\             <- log build
+└── full\                <- SALINAN LENGKAP WORKSPACE (1.48 GB, 68.754 file)
+      ├── work\          (738 MB, 47.936 file) — source edk2 + build output
+      ├── tools\         (742 MB, 20.802 file) — toolchain + woa-tissot pack
+      ├── scripts\       (10 file)
+      ├── .workbuddy-ai\ (memory)
+      └── file root: .gitignore, CHECKLIST.md, README.md, tissot.dtb
+```
+
+Verifikasi sudah dilakukan: 6 file kunci hash-nya identik, jumlah file `work`  
+sama persis (47.936 vs 47.936).
+
+### 3.2 Workspace asli
+
+```
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\
+├── work\edk2-msm\           <- edk2 + edk2-platforms + SimpleInit
+│   ├── Common\edk2\ArmPkg\Library\ArmSmcPsciResetSystemLib\
+│   │     ArmSmcPsciResetSystemLib.c    (reset + reboot reason)
+│   ├── Common\edk2\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystem.c  (dipatch)
+│   ├── Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe.c   (driver input, buatan sendiri)
+│   ├── Platform\Qualcomm\msm8953\msm8953.dsc / .fdf
+│   └── GPLDrivers\Library\SimpleInit\  (boot menu + shell)
+├── scripts\build-key-windows.sh       <- build 1 module
+├── tools\woa-tissot\                  <- staging pack WOA (379 MB)
+└── .workbuddy-ai\memory\
+```
+
+
+### 3.3 Folder kerja builder
+```
+C:\Users\Administrator\WorkBuddyAI\tissot\
+├── build15.py     <- BUILDER IMAGE (mode: patch/source/reset/reason/reasonfix/diag)
+├── dtb.py, tissot.dtb
+├── qpnp-power-on.c, spmi-pmic-arb.c   <- referensi downstream
+└── a64dis.py
+```
+Output image: `C:\Users\Administrator\Downloads\boot-tissot-debug-*.img`
+
+---
+
+## 4. Layout boot image
+
+Image `fastboot boot` = Android boot image berisi gzip → UEFI FD → FVMAIN (LZMA) → DTB.
+
+Header `ANDROID!`: `kernel_size` di **0x08** (harus di-update tiap ganti kernel),
+page size di **0x24 (36)** = **0x800**.
+
+```python
+LZ      = 0xCEE0
+SEC     = fd[0xCEC8] | fd[0xCEC9]<<8 | fd[0xCECA]<<16
+BUDGET  = SEC - 0x18
+len(fv) = 28780488        # FVMAIN setelah dekompresi — HARUS tepat
+len(fd) = 33554576        # FD setelah gunzip — HARUS tepat
+```
+
+Slot driver di FVMAIN:
+
+| Slot | Offset | Ukuran | GUID |
+|---|---|---|---|
+| TissotKeyDxe | `0xC46288` | `28752` | `412d6b8f-7e0c-354a-9d18-5f2a6b1c0e77` |
+| ResetSystemRuntimeDxe | `0x108580` | `0x40068` | `c7e4284b-36ff-104e-93cf-a82159e777c5` |
+
+Guard DTB: `KERNELFDT_P = 0x1B6D794 + 0x12E8`, isi `f4031faa` — jangan berubah.
+
+**Catatan penting:** menambah driver **baru** butuh slot FFS kosong di FVMAIN.
+Sampai sekarang kita hanya bisa **mengganti** isi slot yang sudah ada. Ini akan
+jadi kendala saat mulai menambah driver (§13) — perlu strategi (lihat §13.2).
+
+---
+
+## 5. ATURAN FFS CHECKSUM — sumber 2 kelas crash
+
+`MdeModulePkg/Core/Dxe/FwVol/Ffs.c`:
+- `IsValidFfsHeader()` selalu cek `VerifyHeaderChecksum()`
+- `IsValidFfsFile()`: `FFS_ATTRIB_CHECKSUM (0x40)` set → byte 17 = checksum body;
+  **clear → byte 17 HARUS `0xAA`**, bukan checksum data
+
+```python
+def fix_ffs_checksums(ffs):
+    body = ffs[24:]
+    if ffs[19] & 0x40:
+        ffs[17] = (0x100 - (sum(body) & 0xFF)) & 0xFF
+    else:
+        ffs[17] = 0xAA
+    t = bytearray(ffs[:24]); t[16]=0; t[17]=0; t[23]=0
+    ffs[16] = (0x100 - (sum(t) & 0xFF)) & 0xFF
+    assert (sum(ffs[:24]) - ffs[23] - ffs[17]) & 0xFF == 0
+    return ffs
+```
+Urutan: hitung → `ffs[23]=0xF8` → hitung lagi.
+
+Header valid yang terbukti: key `attrs=0x40 hdr=0x39 size=16442`;
+reset `attrs=0x00 hdr=0x39 file=0xAA total=0x40064`.
+
+**Kalau salah** → crash `Reset Arch Protocol not present`,
+`Real Time Clock Arch Protocol not present`, `DxeMain.c(562) Status = Not Found`,
+`Synchronous Exception at 0xCAB73798` (DxeCore+0x3798).
+
+---
+
+## 6. Driver input (`TissotKeyDxe`) — status & touch
+
+| Tombol | Sumber | Emit |
+|---|---|---|
+| Power | PON KPDPWR, bit0 `RT_STS` (`0x10`) | `CHAR_CARRIAGE_RETURN` |
+| Volume DOWN | PON RESIN, bit1 `RT_STS` | `SCAN_VOLUME_DOWN` |
+| Volume UP | TLMM GPIO85 | `SCAN_VOLUME_UP` |
+
+TLMM: `TLMM_BASE = 0x01000000`, `GPIO_CFG(n) = base + 0x1000*n`,
+`GPIO_IN_OUT(n) = +0x4`. Untuk GPIO85 → `0x01055000`.
+Bit: mux=2, pull=0, oe=9. **Wajib function 0 + pull-up (`0x3`)**; `0x1` (pull-down) = mati.
+
+### Touch FT5435 — 3 bug ditemukan 2026-11-26, fix di `keyfix21`
+- Bit-bang: SDA GPIO10, SCL GPIO11, reset GPIO64 (active low), IRQ GPIO65.
+- DTB Verify: `/soc/i2c@78b7000/focaltech@38` = `focaltech,5435`, reg `0x38`,
+  display-coords `1080x1920` (0x438 x 0x780), hard-reset-delay 200 ms.
+  Jadi alamat & pin sudah benar sejak awal.
+- **Consumer ada**: `GPLDrivers/Library/SimpleInit/src/gui/drivers/uefi_touch.c`
+  memakai `EFI_ABSOLUTE_POINTER_PROTOCOL` (bukan SimplePointer). `__func__`:
+  `touch_read()` hanya update saat koordinat berubah; `_lv_indev_read()` dari
+  LVGL **men-zero data tiap read**, jadi REL otomatis di titik terakhir → klik
+  terjadi normal. Jangan install SimplePointer: `uefi_pointer.c` men-set
+  `continue_reading=true` tiap read → loop LVGL tak berhenti.
+- **Bug 1 (fatals):** `TissotAbsReset()`/`TissotAbsGetState()` melakukan
+  `(TISSOT_KEY_PRIVATE *)This`. `AbsolutePointer` bukan field pertama di struct
+  → `Priv->TouchReady` & `TouchState` dibaca dari alamat salah. Fixed pakai
+  `CR(This, TISSOT_KEY_PRIVATE, AbsolutePointer, SIGNATURE)`.
+- **Bug 2 (fatals):** register map FT5435 mulai `0x02` = TD_STATUS, `0x03/0x04`
+  = XH/XL, `0x05/0x06` = YH/YL. Kode lama baca `Buf[2..5]` → koordinat geser
+|  |  |  |
+| --- | --- | --- |
+  1 register. Fixed: `X=((Buf[1]&0x0F)<<8)|Buf[2]`, `Y=((Buf[3]&0x0F)<<8)|Buf[4]`.
+  Event flag = `Buf[1]>>6` (0=DOWN,1=UP,2=CONTACT,3=NONE); press = 0 atau 2.
+- **Bug 3:** saat release kode lama mengirim `(0,0)` → semua tap klik di pojok
+  kiri atas. Fixed: release mempertahankan koordinat terakhir + ActiveButtons=0.
+- Reset delay dinaikkan ke 20 ms low + 100 ms high (DTB: 200 ms).
+- **Hasil device test:** `keyfix21` MASIH mati (user lapor 19:00). Jadi bug
+  koordinat/cast bukan satu-satunya masalah — kemungkinan besar I2C tidak ACK
+  sama sekali atau IC-nya di alamat lain.
+- **`keyfix22` (diagnostic):** auto-probe `0x38` lalu `0x40` (DTB punya
+  `focaltech@38`/`focaltech,5435` DAN `focaltech@40`/`focaltech,fts`). Ditambah
+  2 kotak di pojok kiri atas selama ~10 detik:
+  - kotak (0,0): **MERAH** = ACK `0x38`, **HIJAU** = ACK `0x40`, **BIRU** = tidak ada ACK
+  - kotak (36,0): **PUTIH** kalau driver membaca jari menekan, hitam kalau tidak.
+  Pakai GOP `Blt(EfiBltVideoFill)`; EFI masih tepat `0x4000`.
+- **Langkah setelah lihat indikator:**
+  - BIRU → I2C bit-bang gagal. Cek pin mux/pull-up, atau pindah ke I2C hardware
+    BLSP1 QUP3 base `0x078B7000` (perlu driver i2c-msm-v2 kecil).
+  - MERAH/HIJAU tapi kotak 2 tetap hitam saat disentuh → register map beda.
+    Baca chip ID reg `0xA3` (FT5435 `0x54`) & coba register layout FTS.
+  - Kotak 2 putih tapi menu tidak merespons → masalah di consumer LVGL, bukan HW.
+
+- **Hasil `keyfix22`:** user melaporkan "hitam sama biru doang yang muncul" →
+  ProbeResult = 0 (no ACK 0x38/0x40) dan TouchPressed = FALSE.
+- **`keyfix23` (full I2C scan):** `TissotI2cScanAll()` scan semua alamat
+  `0x08..0x77`, hasilnya digambar sbg grid **16 kolom x 8 baris** di pojok kiri
+  atas (cell 8x8 + gap 1). **Putih = ACK, abu gelap = no ACK.**
+  Rumus: `address = 0x08 + row*16 + col` (0-based).
+  Contoh: `0x38` = baris 3 kolom 0; `0x40` = baris 3 kolom 8.
+  Dua kotak lama pindah ke y=80. Delay bit-bang dinaikkan 5 µs → 20 µs (~25 kHz).
+- **Efek samping:** EFI jadi `0x5000` (dulu `0x4000`). Slot FV `0x7050` masih
+  cukup; `build16.py` sudah dilonggarkan (`0x4000` atau `0x5000`, FFS size
+  dihitung dinamis). Verifikasi struktur lulus.
+- **Interpretasi grid:**
+  - Semua abu → bit-bang/pinmux/power rusak. Lanjut ke I2C hardware
+    `0x078B7000` (BLSP1 QUP3) atau nyalakan regulator L10/L6 via RPM.
+  - Ada putih di alamat lain → pakai alamat itu; kemungkinan IC bukan FocalTech.
+
+- **Catatan log user (19:19):** Logger Viewer SimpleInit menunjukkan
+  `uefitouch: found new uefi absolute ...` dan `uefipointer: found new uefi pointer ...`
+  → protocol DXE terpasang & consumer GUI aktif. Masalah murni di I2C/hardware.
+  Error `lv_inv_area: detected modifying dirty areas in render` di pointer-test
+  berasal dari app itu sendiri (gambar canvas dari timer) + Blt grid kita yang
+  terus-menerus. `keyfix24` membatasi Blt hanya ~1 detik awal.
+
+- **PENYEBAB PALING MUNGKIN (ketemu 19:29):** polaritas reset salah. DTB:
+  `focaltech,reset-gpio = <&tlmm 64 0>` → flags `0` = **GPIO_ACTIVE_HIGH**.
+  Kode lama mengira active LOW dan akhirnya membiarkan GPIO64 **HIGH terus**
+  = IC ditahan dalam reset permanen → tidak ada ACK di seluruh bus I2C.
+  `keyfix25`: assert HIGH 20 ms → de-assert LOW 100 ms (polaritas DTB),
+  probe 0x38/0x40; kalau gagal, coba polaritas sebaliknya, lalu scan.
+  `TissotTouchProbeAddresses()` diekstrak jadi helper.
+- **Hasil keyfix25:** user lapor kotak **MERAH + HITAM** → I2C ACK di `0x38`
+  sukses, tapi laporan touch masih tidak terbaca sebagai pressed.
+- **`keyfix26`:** baca chip ID reg `0xA3` (`Priv->TouchChipId`, harapan `0x54`),
+  paksa mode kerja normal reg `0x00 = 0x00` + delay 100 ms. `TissotTouchRead`
+  sekarang menyimpan `TouchStatus` (TD_STATUS) & `TouchEvent`. Diagnostik:
+  4 kotak di y=80 → (0,80) probe, (36,80) pressed, (72,80) TD_STATUS>0,
+  (108,80) chip ID==0x54. Calon bug berikutnya: event flag decode atau
+  register layout berbeda kalau chip ID bukan 0x54.
+
+
+- **Hasil keyfix26:** user lapor "merah item putih" → box1 MERAH (ACK 0x38),
+  box2 HITAM (tidak pressed), box3 PUTIH (**TD_STATUS > 0**). Jadi controller
+  mengirim laporan touch, tapi event-bit decode FT5x06 (`0=DOWN/1=UP/2=CONTACT`)
+  tidak cocok dengan firmware ini.
+- **`keyfix27`:** `*Pressed = (TD_STATUS > 0)`, abaikan event flag untuk deteksi
+  tekan. Event tetap disimpan di `TouchEvent` untuk debug. Kalau masih gagal,
+  berarti koordinat `Buf[1..4]` yang salah (box3 putih tapi posisi diluar layar).
+
+- **Hasil keyfix27:** user lapor masih "merah hitam putih" dan touch tetap mati.
+  Kotak 2 (TouchPressed) hitam sementara kotak 3 (TD_STATUS) putih → state yang
+  dipublish ke LVGL tidak ikut berubah. **Kemungkinan user masih boot keyfix26**,
+  atau `TissotTouchRead` kadang return FALSE sehingga `TouchPressed` tidak update.
+- **`keyfix28`:** kotak 2 diubah jadi `TouchState.ActiveButtons != 0` (state yang
+  benar-benar dikirim ke LVGL). Ditambah fallback **tap → Enter** pada rising
+  edge sentuhan, supaya menu bisa dipilih walau klik pointer belum jalan.
+  sha256 `6a50f7cd66455612b20bb0d66cbbf3630066f2c4236fde6911e563f0072aeb53`.
+
+## 18. LANJUT KE WINDOWS — skip touch (20:28+)
+- User memutuskan **skip touch**, lanjut ke booting Windows. Touch bukan syarat
+  boot Windows; blocker nyata = **eMMC/BlockIo** + **ACPI**.
+- Scan FVMAIN: **53 FFS valid, tidak ada slot kosong/padding besar**. Opsi A
+  (pakai FFS kosong) TIDAK bisa. File terbesar: nested FV 0x88d040, file 6 MB,
+  sisanya sudah penuh. Harus rebuild penuh (opsi C).
+- Driver yang diperlukan sudah ada di tree: `NonDiscoverablePciDeviceDxe`,
+  `SdMmcPciHcDxe` (di `Bus/Pci/`), `EmmcDxe` (di `Bus/Sd/`, konsumsi
+  `SD_MMC_PASS_THRU`). Tidak ada platform producer `NON_DISCOVERABLE_DEVICE`.
+- **Driver baru dibuat:** `Platform/Xiaomi/msm8953/TissotSdccDxe/` (.c/.inf).
+  Install `NON_DISCOVERABLE_DEVICE` bertype `gEdkiiNonDiscoverableSdhciDeviceGuid`,
+  BAR MMIO `0x07824900` size `0x1000`, DMA non-coherent, Initialize=NULL
+  (mengandalkan LK yang sudah clock/power eMMC saat fastboot boot).
+- `tissot.fdf.inc` + `tissot.dsc` sudah ditambah 4 INF (TissotSdccDxe,
+  NonDiscoverablePciDeviceDxe, SdMmcPciHcDxe, EmmcDxe). Salinan di `07-sdcc/`.
+- `TissotSdccDxe.inf` **kompilasi sukses** via build-key-windows.sh, EFI `0x4000`.
+
+
+### Build penuh BERHASIL (2026-11-26 21:46) — 3 bug build system diperbaiki
+Salinan semua file yang diubah ada di `08-buildfix/`.
+
+1. **`GenFw ERROR 3000 ... requires 4 KB section alignment` (PrePi/Sec).**
+   `SECTION_ALIGNMENT` di `[Defines]` INF **tidak didukung** BaseTools di tree ini
+   (tidak ada di `BaseTools/Source/Python`), jadi edit itu no-op dan sudah dibuang.
+   Akar masalah sebenarnya: `tools_def.txt` punya
+   `*_CLANG38_AARCH64_DLINK_XIPFLAGS = -z common-page-size=0x20`, dan GNUmakefile
+   menaruh `DLINK_XIPFLAGS` **setelah** `DLINK_FLAGS`. Jadi `-z common-page-size=0x1000`
+   dari DLINK_FLAGS selalu ditimpa 0x20 → `.text` align 32 → GenFw tidak bisa
+   mengubah ADRP jadi ADR pada modul besar.
+   **Fix:** di `PrePi.inf` `[BuildOptions.AARCH64]`:
+   `GCC:*_*_AARCH64_DLINK_XIPFLAGS == -z common-page-size=0x1000`
+   (jadi 0x1000 adalah argumen `-z` terakhir). Terbukti: `.text` align 4096.
+
+2. **`error: unrecognized argument: '-I'` (LogoDxe HII resource).**
+   `CLANG38_AARCH64_PREFIX = <bin>\llvm-` → RC_PATH jadi `llvm-objcopy`, dan
+   `tools/win/bin/llvm-objcopy{,.bat}` meneruskan ke `zig objcopy` yang tidak
+   mendukung `-I binary / -B aarch64 / --rename-section`.
+   **Fix:** `llvm-objcopy`, `llvm-objcopy.bat`, `objcopy`,
+   `aarch64-linux-gnu-objcopy` sekarang memanggil
+   `C:\Program Files\LLVM\bin\llvm-objcopy.exe` (asli), plus
+   `tools/win/bin/{objcopy.exe,llvm-objcopy.exe}` disalin dari LLVM supaya
+   cmd.exe tidak menemukan versi Zig lebih dulu. Output `.hii` =
+|  |  |
+| --- | --- |
+   SHF_ALLOC|SHF_WRITE, sama seperti GNU objcopy.
+
+3. **`error: expansion of date or time macro is not reproducible [-Werror,-Wdate-time]`**
+   (`PlatformSmbiosDxe.c:110` → `CHAR8 mBiosDate[12] = __DATE__;`).
+   Zig clang menyalakan `-Wdate-time`, EDK2 memasang `-Werror`.
+   **Fix:** `tissot.dsc` dapat section baru:
+   ```
+   [BuildOptions.common]
+     GCC:*_*_AARCH64_CC_FLAGS = -Wno-date-time
+   ```
+
+4. **Build menggantung tanpa error (bukan error compile).**
+   Pada build paralel, satu proses Zig kadang wedge: CPU 0, tanpa child, tidak
+   pernah keluar, make menunggu selamanya. File yang sama kalau dikompilasi
+   sendiri selesai dalam hitungan detik, jadi ini masalah konkurensi/lock,
+   bukan file-nya.
+   **Fix:** `tools/win/bin/zig-tool.py` sekarang memakai `run_zig()` —
+   `Popen` + `wait(timeout=300)`, kalau lewat `taskkill /F /T` lalu retry
+   (3x). Env: `ZIG_TOOL_TIMEOUT`, `ZIG_TOOL_RETRIES`.
+   `build.sh` juga diubah `-n 0` → `-n "${BUILD_JOBS:-0}"` supaya paralelisme
+   bisa diturunkan (`BUILD_JOBS=1`). Build yang berhasil dijalankan **seri**.
+
+### Hasil build & verifikasi `emmc1`
+```
+boot-tissot.img   1.011.712 B   e6e6869f68a31b07...e1f93f46
+MSM8953_UEFI.fd   8.388.608 B   78f5fbb512a1601e...136f5a4
+```
+Verifikasi berlapis (semua lolos):
+- header bootimg: v0, page 2048, kernel `0x80008000`, tags `0x80000100`,
+  os 15.0.0 / patch 2025-07 — cocok `configs/devices/tissot.conf`
+- kernel = gzip → `0x800090` = BootShim header `0x90` + FD 8 MB, dan
+  **FD di dalam image identik byte-per-byte** dengan `MSM8953_UEFI.fd`
+- FD → FVMAIN_COMPACT → GUIDed LZMA `EE4E5898-...` → FvMain
+  (`0x4dac48` byte, sama dengan `FVMAIN.Fv` pada offset +8)
+- FvMain berisi 49 FFS; 5 GUID driver dicek ada di dalam volume nyata:
+  `TissotKeyDxe`, `TissotSdccDxe`, `NonDiscoverablePciDeviceDxe`,
+  `SdMmcPciHcDxe`, `EmmcDxe`
+
+Catatan: FvMain **auto-size**. `[FV.FvMain] BlockSize=0x40, NumBlocks=0` →
+GenFv membesarkan FV mengikuti isi (0x4dac40 → 0x4decc0 setelah driver
+diagnostik ditambah). Jadi **build penuh tidak pernah kehabisan FV**; yang
+dulu "penuh" adalah FVMAIN di dalam image jadi (base upstream, ukuran tetap),
+bukan hasil build sendiri.
+
+Jangan mengira eMMC sudah jalan — belum ada image yang di-test di device.
+
+### `emmc2-diag` — alat ukur eMMC tanpa sentuhan (22:09)
+Touch mati, jadi Shell tidak bisa dipakai untuk `drivers` / `map -r`.
+`Platform/Xiaomi/msm8953/TissotEmmcDiagDxe/` menggambar hasilnya ke layar lalu
+`CpuDeadLoop()` (supaya timer LVGL SimpleInit tidak menimpa hasilnya).
+Timer 8 detik — sengaja < timeout menu SimpleInit (10 detik).
+
+Legenda di layar (1080x1920, kotak 120x120 di kiri atas):
+| Kotak | Posisi | HIJAU | MERAH |
+|---|---|---|---|
+| A | (0,0) | ada handle `BlockIo` → **eMMC terbaca** | tidak ada `BlockIo` sama sekali |
+| B | (130,0) | `EFI_SD_MMC_PASS_THRU` ada → SdMmcPciHcDxe bind | tidak ada |
+| C | (260,0) | `NON_DISCOVERABLE_DEVICE` ada → TissotSdccDxe jalan | tidak ada |
+| baris | (0,140) | kotak putih 24x24 = jumlah handle `BlockIo` (maks 10) | — |
+
+Cara baca: kalau C merah → TissotSdccDxe tidak ter-load. C hijau + B merah →
+SdMmcPciHcDxe menolak controller (base address / clock). B hijau + A merah →
+controller hidup tapi eMMC tidak menjawab (CMD0/CMD1 gagal, kemungkinan butuh
+clock/power dari LK). A hijau → **berhasil**, lanjut ke ACPI.
+
+### `emmc3-basefix` — kandidat kenapa layar hitam (23:56)
+User lapor: `emmc1` **dan** `emmc2-diag` sama saja — flash langsung masuk
+Android, tidak ada layar UEFI sama sekali. Jadi bukan soal eMMC: firmware tidak
+sampai menggambar.
+
+Perbandingan payload image lama (pernah terbukti tampil menu) vs build baru:
+
+| | `uefi.fd` lama (keyfix*) | build baru |
+|---|---|---|
+| BootShim `UEFI_BASE` | `0xCE000000` | `0xC0000000` |
+| BootShim `UEFI_SIZE` | `0x02000000` (32 MB) | `0x00800000` (8 MB) |
+| FV header | FV1, panjang 32 MB | FV2, `FVMAIN_COMPACT` LZMA |
+| DTB | 0x41e90 | 0x4373e |
+
+`configs/msm8953.conf` selama ini berisi **`FD_BASE=0xC0000000` yang hanya
+kandidat, belum pernah divalidasi di device** (komentar aslinya sendiri bilang
+"CANDIDATE ... Validate on first fastboot boot"). Itu satu-satunya perubahan
+yang bisa menjelaskan reset sebelum layar. `emmc3` mengembalikan FD ke
+`0xCE000000` (wilayah yang sudah terbukti), tetap 8 MB.
+
+Juga ditambahkan **flash magenta seketika** di entry `TissotEmmcDiagDxe`
+(sebelum timer 8 detik) supaya membedakan dua kasus:
+- layar magenta → DXE jalan, problem ada di stack eMMC;
+- tetap hitam / langsung Android → gagal sebelum DXE (BootShim/FV), bukan eMMC.
+
+Kalau `emmc3` masih hitam, langkah berikutnya: kembalikan FD ke 32 MB dan
+FVMAIN tidak dikompresi (persis seperti image lama), baru tambahkan driver
+eMMC satu per satu.
+
+### `emmc4-baseline` — eksperimen isolasi (00:02)
+User pakai `fastboot boot boot-tissot-debug-emmc3-basefix.img` → **langsung
+balik ke fastboot** (bukan ke Android). Ini memastikan kernel reset seketika,
+UEFI tidak pernah mencapai DXE.
+
+Eksperimen isolasi: buat image build baru dengan **keadaan paling mirip image
+lama yang pernah boot**:
+- 4 driver eMMC di-**comment out** dari `tissot.fdf.inc` + `tissot.dsc`
+  (TissotKeyDxe, NonDiscoverable, SdMmcPciHc, EmmcDxe).
+- `TissotEmmcDiagDxe` **tetap ada** → kalau DXE tercapai harus muncul magenta
+  lalu 3 kotak merah (karena BlockIo/PassThru/NonDiscoverable memang tidak ada).
+- DTB diganti dengan DTB persis dari `keyfix28` (sha `3b9f316c66960471...`,
+  269.968 byte). DTB build baru disimpan sebagai `tissot.dtb.new-backup`.
+- FD tetap `0xCE000000` + 8 MB, FVMAIN LZMA.
+
+Verifikasi: shim base=CE000000 size=800000, DTB sha cocok dengan image lama,
+0 entri driver eMMC di `Guid.xref`, GUID diag masih ada.
+
+Tafsir hasil:
+- **magenta + 3 kotak merah** → build sistem + FV + DTB sehat; yang bikin reset
+  adalah salah satu dari 4 driver eMMC. Tambahkan balik satu per satu.
+- **tetap balik ke fastboot** → bukan driver eMMC; struktur FV2/LZMA atau 8 MB FD
+  yang bermasalah. Langkah berikutnya: FD 32 MB + FVMAIN tanpa kompresi.
+
+
+### Referensi ROM stock (2026-11-26 20:05)
+- User punya ROM stock MIUI 9 `V10.0.24.0.PDHMIXM` di
+  `D:\backup mia1 penting\tissot_images_..._9.0\images\`.
+- Diekstrak ke `06-stock-ref\`: `stock-kernel.bin` (23 MB), `stock-kernel.dtb`,
+  `stock-ramdisk.cpio`, `ramdisk-extract\`.
+- **DTB stock hash identik** dengan `full\tissot.dtb`
+  (`a5ec5caf...bedd5c`) → konfigurasi GPIO/I2C kita sudah sesuai stock.
+- Kernel stock memang punya driver `ft5435_ts` built-in (simbol `ft5435_ts_probe`,
+  `ft5435_i2c_read/write`, `ft5435_reset_gpio`). String debugger: reg `0xA3`
+  (chip ID/ESD), `0x91` (ESD work cnt), `0x8b` (write), log `[FTS]Down pid[%d]`
+  / `Up pid[%d]`. Tidak ada modul touch terpisah di ramdisk.
+- Catatan: driver Linux tidak bisa dipakai langsung di UEFI; yang diambil adalah
+  fakta DTB + konvensi register, bukan binary-nya. `system.img` berformat sparse
+  (magic `3aff26ed`) — firmware vendor ada di sana kalau nanti dibutuhkan.
+- ROM yang **sedang terpasang** juga dicek: `F:\SETUP\lineage-22.2-20250601-UNOFFICIAL-tissot`
+  (boot.img 29 MB). Diekstrak ke `lineage-kernel.bin` / `lineage-kernel.dtb`.
+  Node touch di DTB Lineage **sama secara substansi** dengan DTB kita:
+  `focaltech@38`, `focaltech,5435`, GPIO reset 64 flags 0, IRQ 65, 1080x1920.
+  Jadi tidak ada konfigurasi hardware yang berubah di ROM sekarang.
+- TWRP `C:\Users\Administrator\Downloads\TWRP-3.3-withTM-2.1-BOOT\boot-recovery.img`
+  juga diekstrak ke `twrp-kernel.bin/.dtb` (DTB concatenated, 5 blob). Node
+  `focaltech@38` di DTB ke-4 **sama**: family-id 0x54, reset GPIO64 flags 0,
+  IRQ65, 1080x1920. Ketiga sumber (MIUI stock, Lineage aktif, TWRP) sepakat.
+- **Prioritas tinggi** karena tanpa touch tidak ada cara mengetik di UEFI.
+
+
+`.inf` butuh `[Protocols] gEfiAbsolutePointerProtocolGuid`.
+
+---
+
+## 7. Reset & reboot reason (DITUNDA)
+
+`ResetCold()`: `MmioWrite32(0x4AB000, 0)` (PS_HOLD) → fallback
+`ArmCallSmc0(ARM_SMC_ID_PSCI_SYSTEM_RESET)` → `CpuDeadLoop()`.
+PSCI saja **tidak berefek** di environment fastboot-booted.
+
+Reboot reason (belum beres, ditunda):
+- Jalur: `run_boot_reboot()` → `adv_reboot()` → `rdt.Bdata = 1/2`,
+  `t=EfiResetCold`, `s=26`, reason byte di **offset 24** → `gRT->ResetSystem`
+  → `RuntimeServiceResetSystem()` (dipatch) → `ResetCold()`
+- Ditulis: IMEM `0x0860065C` (`0x77665502` recovery / `0x77665500` fastboot) dan
+|  |  |
+| --- | --- |
+  PON `SOFT_RB_SPARE` reg `0x8F` = `(Old & 0x03) | (Reason << 2)`
+- **Dugaan yang belum terbukti:** PON gen2 butuh `reason << 1` (bukan `<< 2`),
+  karena DTB tissot tidak punya `qcom,legacy-hard-reset-offset`.
+  Image `keyfix20-diag` mencetak `subtype` untuk menjawab ini (belum dites).
+- Dugaan kedua: `PS_HOLD_RST_CTL` (`0x5A`)/`CTL2` (`0x5B`, `RESET_EN=BIT7`)
+  harus dikonfigurasi sebelum drop PS_HOLD (sudah diimplementasikan).
+- Catatan: `reboot recovery` mungkin tetap gagal karena OrangeFox adalah image
+  boot-partition, bukan isi partisi `recovery`.
+
+
+
+---
+
+## 8. SPMI arbiter MSM8953
+
+```
+core   = 0x0200F000      chnls = 0x02400000   (WRITE)
+obsrvr = 0x02C00000      cnfg  = 0x0200A000   (READ)
+
+SPMI_MAP_REG(n)   = core + 0x800 + 4*n     # APID mapping
+SPMI_OWNER_REG(n) = cnfg + 0x700 + 4*n     # owner EE (harus 0 = EE0)
+PON periph (PPID) = 0x08
+
+READ  : base = obsrvr + 0x8000*apid ; CMD 0x00, STATUS 0x08, RDATA0 0x18, op 15
+WRITE : base = chnls  + 0x8000*apid ; WDATA0 0x10, STATUS 0x08, op 14
+        (v2: 0x1000*ee + 0x8000*apid, ee = 0)
+
+cmd = (op << 27) | ((reg & 0xFF) << 4) | (bc & 0x7)
+STATUS: bit0 DONE, bit1 FAILURE, bit2 DENIED, bit3 DROPPED
+Timeout minimal 200000 poll (1000 terlalu pendek → gagal diam-diam)
+```
+Register PON: `0x01` REVISION2, `0x05` PERPH_SUBTYPE, `0x10` RT_STS,
+`0x5A` PS_HOLD_RST_CTL, `0x5B` PS_HOLD_RST_CTL2, `0x8F` SOFT_RB_SPARE.
+
+---
+
+## 9. Riwayat image
+
+| Image | Status | Catatan |
+|---|---|---|
+| `keyfix2-24bpp` | ✅ BOOT | Base terbukti, menu + shell. Input belum fix |
+| `keyfix4/5/6`, `pullup`, `scan`, `dataflip` | ❌ CRASH | FFS checksum salah |
+| `keyfix14-minfix` | ✅ BOOT | Menu + shell |
+| `keyfix15-input` | ✅ BOOT | Volume + long-press jalan |
+| `keyfix16-pon` | ✅ BOOT | + reset PS_HOLD |
+| `keyfix17-reset` | ❌ CRASH | `file=0xBA` salah |
+| `keyfix18-reason` | ❌ CRASH | `file=0x55` salah |
+| `keyfix19-reason-fix` | ✅ BOOT | **`reboot system` WORK** |
+| `keyfix20-diag` | ⏸️ BELUM DITES | Diagnostik reboot reason, pause 30 s |
+| `keyfix21-touch` | ❌ GAGAL di device | 3 bug touch diperbaiki, tapi masih tidak bisa disentuh |
+| `keyfix22-touchdiag` | ❌ HANYA hitam+biru | auto-probe 0x38/0x40 + 2 kotak; tidak ada ACK I2C |
+| `keyfix23-i2cscan` | ⏸️ grid belum dilaporkan | full I2C scan 0x08..0x77 → grid 16x8 + delay 20 µs; EFI 0x5000 |
+| `keyfix24-scan1s` | ❌ masih biru+hitam | grid hanya 1 detik awal; I2C tetap tanpa ACK |
+| `keyfix25-resetpol` | ✅ I2C jalan | kotak MERAH+hitam; ACK 0x38, touch belum terbaca |
+| `keyfix26-touchinit` | ⏸️ merah/hitam/putih | ACK + TD_STATUS>0, tapi event decode salah |
+| `keyfix27-tdstatus` | ⏸️ **BELUM DITES** | Pressed = TD_STATUS>0, abaikan event flag |
+| `emmc1` | ⏸️ **BELUM DITES** | **Build penuh pertama.** + eMMC stack (4 driver). Kernel 1 MB |
+| `emmc2-diag` | ❌ **GAGAL** | emmc1 + `TissotEmmcDiagDxe`: status eMMC digambar ke layar lalu halt. User: langsung ke Android, tanpa layar UEFI |
+| `emmc3-basefix` | ❌ **GAGAL** | `FD_BASE` kembali ke `0xCE000000` + flash magenta di awal DXE. User pakai `fastboot boot` → langsung balik ke fastboot, UEFI tidak jalan |
+| `emmc4-baseline` | ❌ **GAGAL** | Isolasi: tanpa 4 driver eMMC + DTB lama. `fastboot boot` tetap balik ke fastboot → bukan driver eMMC |
+| `emmc5-plain32` | ⏸️ **BELUM DITES** | FD kembali 32 MB, BootShim `CE000000`/`02000000` persis image lama, FV_IMAGE **tanpa LZMA**, masih tanpa driver eMMC |
+
+sha256:
+```
+12a46ad120533cb1d31a6a010d554971d6b977fa43b9f58f8045039afe0907fe  keyfix2-24bpp
+674712b7cb30b145202a3dbb76083c49a49392bdef79058d7e2a8b085ec9a199  keyfix16-pon
+47a6ff615a802a872537c316baeed84d0f3303ffb5e7d0433c6b420f0d627424  keyfix19-reason-fix
+60a82b0f4cf6d2717d07888d5b44df9086d0b8216b139d699230592c85cfeda1  keyfix20-diag
+883cd16c89fef3ac09bb864ea50f5031907a8d2e8df08a23031923a42dde9d28  keyfix21-touch
+202468d261e06f5676bf7e4815b7595d52d057115c1e0c5b49fd55cfd6c6200d  keyfix22-touchdiag
+0fdc9651e6625d848337be224637ae26cba2b19e121f8e8dfe60e4b932ee7784  keyfix23-i2cscan
+9fe436f45eb5e6236c8ddbdcbb1e8c9a48656feccf536dc240217d3b63962317  keyfix24-scan1s
+ce09b4333852f2d2e7d3bb4dc2482f465809d24cd0c9d83d27c441ccbbca3a9f  keyfix25-resetpol
+2f68b27233bb8e7956f97d8beb341f2c30cf16c51c4f0d480b15651b27698b4e  keyfix26-touchinit
+e6e6869f68a31b0769b6c18104f5451ccfd0194ece58786c8e48d320e1f93f46  emmc1
+5a0fbc9f50419cbf3de2ed41b2130908d907d559e3667f82ff4587cf357249d9  emmc2-diag
+187dbfe79cf38ad9a3b12431987db5c90d83278aa587d84f4ab86c85b2cdb9ca  emmc3-basefix
+352e6aa12045a71e550f0433e06568f61e9c06e648ec8c3334208a3263289ae7  emmc4-baseline
+d135f9ea6a964a54358141466563701a4722698968485d255fd697eedf6dc1cf  emmc5-plain32
+```
+
+Catatan penting `emmc1`: **kernel 1.006.098 byte**, jauh lebih kecil dari image
+lain (~5,98 MB). Penyebabnya bukan regresi: image lama berasal dari base
+upstream dengan `FD_SIZE=0x02000000` (32 MB) dan FVMAIN **tidak** dikompresi,
+sedangkan FDF kita memakai `FD_SIZE=0x00800000` (8 MB) dengan FVMAIN LZMA.
+Keduanya konsisten sendiri-sendiri. Kalau `emmc1` gagal boot, langkah pertama
+adalah menaikkan `FD_SIZE` ke 32 MB (`configs/msm8953.conf` + `NumBlocks` dan
+region di `msm8953.fdf`), **bukan** mencurigai driver eMMC.
+
+
+---
+
+## 10. Cara build
+
+Toolchain: clang Portable-Zig + EDK2 BaseTools, `CLANG38`, `AARCH64`, `DEBUG`.
+
+### Build penuh (menghasilkan boot image utuh)
+```bash
+cd "C:/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi"
+BUILD_JOBS=1 bash scripts/build-uefi-windows.sh
+```
+Hasil:
+- `work/edk2-msm/boot-tissot.img` — boot image siap `fastboot boot`
+- `work/edk2-msm/workspace/Build/tissot/DEBUG_CLANG38/FV/MSM8953_UEFI.fd`
+
+`BUILD_JOBS=1` (seri) dipakai karena build paralel bisa wedge; watchdog di
+`zig-tool.py` sekarang menangani wedge itu, tapi seri paling dapat diandalkan.
+Build penuh makan ~4 menit (incremental) sampai ~15 menit dari nol.
+
+### Build satu modul saja (untuk iterasi cepat TissotKeyDxe)
+```bash
+cd "C:/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi"
+./scripts/build-key-windows.sh                     # TissotKeyDxe
+./scripts/build-key-windows.sh MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf
+```
+Output di `work/edk2-msm/workspace/Build/tissot/DEBUG_CLANG38/AARCH64/...`
+
+Ukuran EFI **harus tepat**: `TissotKeyDxe.efi` = **0x4000**, `ResetSystemRuntimeDxe.efi` = **0x40000**.
+
+### Verifikasi image sebelum dikirim (wajib)
+```bash
+python tools/verify_bootimg.py     # kernel -> gzip -> BootShim+FD, cek FD identik
+python tools/verify_fv.py          # driver benar-benar ada di dalam FvMain
+```
+
+
+```bash
+cd "C:/Users/Administrator/WorkBuddyAI/tissot"
+python build15.py diag     # mode: patch|source|reset|reason|reasonfix|diag
+python build16.py touch21  # keyfix21 (3 bug touch)
+python build16.py touch22  # keyfix22 (auto-probe + diagnostic layar)
+python build16.py touch23  # keyfix23 (full I2C scan grid, EFI 0x5000)
+python build16.py touch24  # keyfix24 (grid only first ~1s)
+python build16.py touch25  # keyfix25 (fix reset polarity GPIO64)
+```
+
+---
+
+## 11. Verifikasi image sebelum dikirim (WAJIB)
+
+```python
+assert len(fv) == 28780488 and len(fd) == 33554576
+diff = [i for i in range(len(a)) if a[i] != b[i]]
+assert diff[0] >= SLOT and diff[-1] < SLOT + SIZE          # diff hanya di slot target
+assert a[0xC46288:0xC46288+28752] == b[0xC46288:0xC46288+28752]   # slot lain utuh
+assert b[KERNELFDT_P:KERNELFDT_P+4] == bytes.fromhex("f4031faa")
+assert slot[16] == 0x39 and slot[17] == 0xAA and slot[23] == 0xF8
+```
+Untuk memastikan kode baru masuk ke PE: cari string UTF-16 di dalam slot, atau
+disassemble (konstanta 32-bit muncul sebagai `MOVZ`/`MOVK`, bukan literal).
+
+---
+
+## 12. Inventaris hardware & driver yang BELUM ADA
+
+### 12.1 Yang benar-benar kosong di FDF `msm8953`
+FDF hanya berisi: DxeMain, CpuDxe, GIC, Timer, RTC, Variable, Console, Shell,
+`DiskIoDxe`, `PartitionDxe`, `Fat`, `AcpiTableDxe`, `AcpiPlatformDxe`,
+`DtPlatformDxe`, `VirtualKeyboardDxe`, SimpleFbDxe, TissotKeyDxe.
+
+**Tidak ada:** driver storage apa pun, USB apa pun, PMIC, SPMI (sebagai driver),
+GPIO/DALTLMM, Clock, I2C, Charger, ACPI tables.
+
+Konsekuensi: `DiskIoDxe`/`PartitionDxe`/`Fat` ada tapi **tanpa block device** →
+UEFI buta total terhadap eMMC. Ini juga sebabnya USB OTG tidak pernah jalan.
+
+### 12.2 Base address hardware (dari DTB tissot — sudah diverifikasi)
+
+| Blok | Alamat | Keterangan |
+|---|---|---|
+| TLMM / GPIO | `0x01000000` | `GPIO_CFG(n) = +0x1000*n`, `IN_OUT = +0x4` |
+| SPMI arbiter | `0x0200F000` | core; chnls `0x02400000`, obsrvr `0x02C00000`, cnfg `0x0200A000` |
+| PS_HOLD | `0x004AB000` | reset |
+| **eMMC (SDCC1)** | hc `0x07824900` / core `0x07824000` | `qcom,sdhci-msm`, reg-names `hc_mem`,`core_mem` |
+| SD card (SDCC2) | hc `0x07864900` / core `0x07864000` | |
+| UART | `0x078AF000` | debug serial |
+| I2C BLSP | `0x078B6000`, `0x078B7000`, `0x07AF5000` | touch FT5435 ada di salah satu ini |
+| USB (DWC3) | `0x07000000` | butuh driver host + PHY |
+| IMEM restart reason | `0x0860065C` | |
+| PON PMIC | SPMI periph `0x08` | PM8953 (primary), PMI8940 (secondary, SID 2) |
+
+### 12.3 Kenapa TIDAK ADA cara mengetik di UEFI saat ini
+1. **USB OTG keyboard mustahil** — FDF tidak punya `XhciDxe`/`UsbBusDxe`/`UsbKbdDxe`.
+2. **Tidak ada keyboard on-screen di Shell — dan memang tidak akan muncul.**
+   `EmbeddedPkg/Drivers/VirtualKeyboardDxe` itu BUKAN keyboard virtual layar:
+   dia cuma jembatan `gPlatformVirtualKeyboardProtocolGuid` → `SimpleTextIn`
+   (HiKey memakai tombol fastboot → huruf 'f'). Tidak ada GUI keyboard di Shell.
+   SimpleInit punya widget `inputbox`/on-screen keyboard, tapi hanya di GUI app,
+   bukan di UEFI Shell. Mengetik di Shell butuh keyboard USB (mustahil, §12.1)
+   atau touch + aplikasi GUI yang menyediakan field teks.
+3. **Touch belum jalan** (§6).
+
+
+Jadi input yang tersedia hanya 3 tombol: power (Enter), volume atas, volume bawah.
+Cukup untuk navigasi menu, **tidak cukup untuk mengetik perintah shell**.
+
+#### Menu SimpleInit TIDAK menahan boot (penting)
+`src/gui/interface/core/bootmenu.c`:
+`bm->timeout = confd_get_integer("boot.timeout", 10)` — default **10 detik**,
+lalu `bootmenu_auto_boot()` memanggil `bootmenu_click()` pada entri terpilih.
+Entri pertama di `initial_cfgs` (`src/boot/bootdef.c`) adalah
+`ident="continue", desc="Continue Boot", mode=BOOT_EXIT`, dan
+`boot.default` diisi `BOOT_DEFAULT` kalau belum ada.
+
+Artinya: **kalau tidak disentuh, setelah 10 detik UEFI keluar sendiri ke BDS**
+dan mencoba mem-boot apa pun yang ada di `BootOrder`. Kalau eMMC tidak punya
+`\EFI\Microsoft\Boot\bootmgfw.efi` atau EFI app lain, BDS tidak menemukan apa
+pun → ponsel kembali ke boot normal (Android). **Itu normal, bukan kegagalan**,
+tapi juga **bukan bukti eMMC terbaca** — jadi jangan dipakai sebagai indikator.
+
+Override kalau perlu: file konfigurasi confd di partisi `logfs`/`esp`
+(`simple-init.cfg`), key `boot.timeout` dan `boot.default`.
+
+
+### 12.4 Kenapa tidak pakai binary Qualcomm
+`Platform/EFI_Binaries/Drivers/` berisi driver WOA binary resmi Qualcomm untuk
+`msm8998`, `sdm660`, `sdm670`, `sdm845`, `sm7125`, `sm7150`, `sm7325`, `sm8150`,
+`sm8250`, `sm8350` — termasuk `SdccDxe`, `DALTLMM`, `PmicDxe`, `SPMI`, `ClockDxe`,
+`UsbInitDxe`, `XhciDxe`.
+
+**Tidak ada folder `msm8953`.** Binary itu di-compile per-SoC dengan alamat
+hardcoded, jadi tidak bisa dipakai ulang. Inilah alasan driver harus ditulis sendiri.
+
+---
+
+## 13. ROADMAP DRIVER (urutan kerja)
+
+### 13.1 Urutan yang disarankan
+
+| # | Driver | Kenapa | Referensi |
+|---|---|---|---|
+| 1 | **Touch FT5435 (perbaiki)** | Tanpa ini tidak bisa mengetik/menguji apa pun | Linux `ft5x06_ts.c`, datasheet FT5435 |
+| 2 | **SDCC / eMMC** | Gerbang utama: UEFI harus bisa baca eMMC | Linux `sdhci-msm.c`, EDK2 `SdMmcPciHcDxe` |
+| 3 | **ACPI tables** (FADT/MADT/GTDT/DSDT) | Windows tidak kenal hardware tanpa ini | `Platform/Google/msm8998/AcpiTables` sebagai pola |
+| 4 | **PMIC + SPMI sebagai driver** | Baterai, charger, tombol, reboot reason | `qpnp-power-on.c`, `spmi-pmic-arb.c` |
+| 5 | **USB host (DWC3 + PHY)** | Installer USB, keyboard | Linux `dwc3-qcom.c` |
+| 6 | **Clock / I2C** | Prasyarat touch & sensor yang proper | Linux `clk-msm8953` |
+
+### 13.2 Cara menambah driver baru ke FV — **SUDAH TERJAWAB (2026-11-27)**
+Jangan lagi menambal slot FFS di image jadi (itu yang dilakukan Claude dan
+berakhir dengan "FVMAIN penuh, sisa 22 byte"). **Build dari source**:
+tambahkan `INF` ke `Platform/Xiaomi/msm8953/tissot.fdf.inc` (DXE) atau ke
+`[Components.common]` di `tissot.dsc`, lalu build penuh. FDF menghitung
+ukuran FV sendiri. Syarat mutlak: layout FD harus **32 MB @ `0xCE000000`
+dengan FVMAIN LZMA** (lihat §19.6).
+
+### 13.3 Strategi driver SDCC (kalau dikerjakan)
+Jalur yang sudah terbukti di platform ARM lain:
+1. Daftarkan SDCC1 sebagai *non-discoverable PCI device*
+   (`MdeModulePkg/Bus/Pci/NonDiscoverablePciDeviceDxe`) dengan base `0x07824900`.
+2. `SdMmcPciHcDxe` bawaan EDK2 akan bind ke situ (register SDHCI standar).
+3. Tulis init vendor Qualcomm: clock, power, PHY/DLL (`core_mem` `0x07824000`).
+4. Hasil: `BlockIo` muncul → `PartitionDxe` + `Fat` otomatis jalan → eMMC terlihat.
+
+---
+
+## 14. Status WOA
+
+### Sumber Windows yang dipakai (2026-11-26 21:56)
+```
+C:\Users\Administrator\Downloads\
+  22000.318.211104-1236.co_release_svc_refresh_CLIENTCONSUMER_RET_A64FRE_en-us.esd
+```
+- 3.918.917.243 byte (3,65 GB). **Tidak terenkripsi** — magic `MSWIM`,
+  jadi `dism /Apply-Image` bisa langsung membaca `.esd` tanpa dekripsi
+  (tidak perlu key AES / ESD Decrypter).
+- Windows 11 21H2, build **22000.318**, ARM64 (`A64FRE`), en-US,
+  edisi CLIENTCONSUMER.
+- Isi (index): 1 = Setup Media (269 MB), 2 = WinPE arm64 (2,07 GB),
+  3 = Setup arm64 (2,2 GB), 4 = Home (18,6 GB), 5 = Home SL (18,6 GB),
+  **6 = Pro (18,8 GB)**.
+- Ukuran itu *uncompressed*. Dengan `/Compact:Recovery` atau wimlib LZX
+  turun ke ~9–11 GB. Mi A1 64 GB masih cukup; 32 GB tidak.
+- WinPE index 2 adalah alat uji paling murah: ~2 GB, boot dari UEFI,
+  dan langsung membuktikan ACPI/eMMC/USB jalan atau tidak.
+
+Guide referensi: `https://github.com/n00b69/woa-beryllium/tree/main/guide`
+
+- Guide referensi: `https://github.com/n00b69/woa-beryllium/tree/main/guide`
+- Driver pack: `C:\Users\Administrator\Downloads\beryllium-drivers`
+- **Driver beryllium (SDM845) TIDAK bisa diport** — INF-nya `QC845`/`QC850`,
+  beda SoC, beda GPIO, beda SPMI, beda ACPI namespace. Hanya USB generik yang bisa dipakai.
+- Staging pack: `tissot-uefi\tools\woa-tissot\` (379 MB), `tissot-minimal.xml` 17 entri.
+- **Blocker WOA yang sebenarnya:** (a) eMMC tidak terbaca, (b) tidak ada ACPI,
+  (c) **Qualcomm tidak pernah merilis driver WOA untuk MSM8953** — termasuk display
+  Adreno 506. Ini batas keras yang tidak bisa diakali tanpa menulis driver GPU sendiri.
+
+### Prosedur WOA (untuk nanti)
+1. Bootloader unlocked ✅
+2. Recovery dengan `msc` + `partition` (OrangeFox R12.0 ✅)
+3. `parted` resize userdata → buat ESP + WIN
+4. `dism /Apply-Image` image Windows ARM64
+5. `bcdboot` boot entry
+6. Test signing
+7. UEFI firstboot sesuai panel (tissot: **24bpp**)
+8. WOA Helper untuk dualboot
+
+---
+
+## 15. Jebakan (semua pernah bikin gagal)
+
+1. FFS `Attributes=0x00` → `file` **wajib `0xAA`**
+2. FFS `Attributes=0x40` → `file` **wajib checksum body**
+3. Checksum dihitung **2x** (sebelum & sesudah `state=0xF8`)
+4. PSCI SYSTEM_RESET tidak berefek → wajib PS_HOLD `0x4AB000`
+5. `kernel_size` di offset `0x08` harus di-update
+6. `len(fv)` tepat `28780488`, `len(fd)` tepat `33554576`
+7. GPIO85 harus pull-up `0x3`, bukan `0x1`
+8. SPMI: write lewat `chnls`, read lewat `obsrvr` — jangan tertukar
+9. Timeout SPMI 1000 poll terlalu pendek → 200000
+10. Konstanta 32-bit muncul sebagai `MOVZ`/`MOVK` saat disassemble
+11. Jangan timpa image yang sudah terbukti boot; nomor `keyfixNN` harus naik
+12. Menambah driver baru **tidak bisa** hanya dengan menimpa slot yang ada (§13.2)
+
+---
+
+## 16. Langkah berikutnya
+
+1. **TEST `keyfix23` di device** (`fastboot boot boot-tissot-debug-keyfix23-i2cscan.img`).
+   Screenshot grid 16x8 di pojok kiri atas (10 detik pertama). Laporkan sel
+   mana yang PUTIH. Kalau semua abu → kita harus pindah ke I2C hardware
+   `0x078B7000` (BLSP1 QUP3) atau menyalakan regulator L10/L6 via RPM (§6).
+   Jangan lanjut ke driver lain sebelum touch terkonfirmasi.
+2. **Pecahkan cara menambah driver ke FV** (§13.2 opsi A: scan slot padding).
+3. **Tulis driver SDCC/eMMC** (§13.3).
+4. **Tulis ACPI tables** minimal (FADT + MADT + GTDT + DSDT).
+5. Baru PMIC/SPMI/I2C/USB.
+6. `keyfix20-diag` (reboot reason) tetap menggantung — kerjakan kalau sempat.
+
+---
+
+## 17. Preferensi user
+
+- Bahasa: **Indonesia santai**, teknis boleh.
+- Kirim **satu image per iterasi**, sebutkan sha256 dan apa yang berubah.
+- Jangan kirim image yang belum diverifikasi strukturnya.
+- User melaporkan hasil dengan screenshot.
+- Nomor image naik terus (`keyfixNN`).
+- User sadar keterbatasan kredit — **backup & memory harus selalu terbaru**
+  sebelum sesi panjang.
+
+---
+
+## 19. keyfix29 / keyfix30 (dibuat Claude) — hasil bedah 2026-11-27
+
+Claude (asisten lain) mengerjakan keyfix29 (`emmc`) dan keyfix30 (`acpi`).
+**Kuota Claude habis** → pekerjaan dilanjutkan di sesi ini. Ringkasan yang
+sudah diverifikasi langsung dari binary, bukan dari laporannya:
+
+### 19.1 Isi keyfix30-acpi.img
+`sha256 8eb92ff33e53fed0959a44dff8d5a1ae401082799d60830659fe78a37ffce73c`
+(5.984.256 B, di `C:\Users\Administrator\Downloads\`).
+- `ANDROID!` v0, page 2048, kernel gzip 5.978.559 B → payload `0x2000090`
+- BootShim: `UEFI_BASE=0xCE000000` @0x48, `UEFI_SIZE=0x02000000` @0x50
+- FD 32 MB di payload `0x90` → `FVMAIN_COMPACT` (FFS3, hdr `0x48`) →
+  `SECTION GUIDED EE4E5898-…` LZMA (props 0x5D, dict 16 MB,
+  uncompressed `0x1B78EC8`) → FvMain 28,8 MB
+- **Bukan build dari tree kita.** Sumber `EmmcDxe` dan `AcpiTables` milik
+  Claude tidak ada di `full/work/edk2-msm`, jadi image ini tidak bisa
+  direproduksi dari sini.
+
+### 19.2 Driver eMMC-nya: custom polled, bukan rantai standar
+String yang ada di dalam FV membuktikan isinya driver sendiri:
+`EMMC: probing SDCC1 at 0x%lx`, `EMMC: S0 failed, trying full re-init`,
+`EMMC[%a]: caps=… pstate=… hctl=… pwr=… clk=… hctl2=… ists_en=…`,
+`EMMC: read lba0=%r lba1=%r mbr55aa=%d`, `EMMC: FAILED - no GPT found.
+Not publishing BlockIo.`, `EMMC: OK last_block=%lu - publishing read-only BlockIo`.
+Urutan: strategi 0 (ambil alih state LK / baca sektor 1 / CMD7 RCA umum) →
+kalau gagal, full re-init (CMD0/1/2/3/7, 8-bit, legacy timing) → baca LBA0 →
+cek MBR/GPT → publish BlockIo **read-only** (WriteBlocks selalu ditolak).
+Tidak ada `SdMmcPciHcDxe` di FV — jadi DSDT `PNP0D40` tidak dipakai UEFI.
+
+### 19.3 HASIL DI DEVICE: eMMC GAGAL (belum pernah baca 1 sektor pun)
+```
+EMMC: S0 failed, trying full re-init      (x2)
+EMMC[SD]: caps=342DC8B2 pstate=01F80000 hctl=30 pwr=0B clk=1807 hctl2=0003 ists_en=FFFFF800
+EMMC: CMD0 -> Time out
+EMMC: FAILED - no GPT found. Not publishing BlockIo.
+```
+`EmmcDxe` return `EFI_NOT_FOUND` → `Error: Image at 0x0000C8543000 start failed`.
+
+**Analisa (penting):** CMD0 tidak punya response, jadi "timeout" = kontroler
+tidak pernah menyelesaikan pengiriman perintah, BUKAN kartu menolak.
+Hardware sehat: `clk=0x1807` → bit0 (internal clock enable) + bit1
+(clock stable) = 1, artinya base clock GCC **hidup**; `pstate=0x01F80000` →
+CMD_INHIBIT/DAT_INHIBIT clear, line CMD/DAT idle high; `caps` bit26 = slot
+embedded. Tersangka utama ada di **logika tunggu driver**:
+1. `ists_en=0xFFFFF800` memask bit 0–10 termasuk **CC (bit 0)** dan TC (bit 1).
+   Kalau polling pakai `ISTS & ISTS_EN` atau lewat interrupt → timeout selamanya.
+2. Kalau INT_STATUS dibaca di `0x30` padahal SDCC1 di map legacy Qualcomm
+   (status di `0xE0`) → selalu 0.
+3. `hctl2=0x0003` = SDR25 tanpa bit3 (1.8 V signaling); `pwr=0x0B` memilih
+   signaling 3.0–3.1 V padahal VCCQ eMMC tissot 1.8 V.
+
+### 19.4 Tabel ACPI keyfix30: ASLI dan VALID
+Semua lolos checksum, ada di dalam FV:
+DSDT 401 B rev2, FACP 268 B rev5, GTDT 96 B rev2, APIC 708 B rev5, FACS.
+MADT: GICD `0x0B000000`, GICC `0x0B002000`, **8 entri CPU** semua Enabled.
+FACP `flags=0x300000` → hardware-reduced ACPI. Struct GICC 80 byte = persis
+`EFI_ACPI_6_0_GIC_STRUCTURE` di EDK2 (Reserved UINT16 + CPUInterfaceNumber
+UINT32), jadi tidak ada kesalahan packing.
+Catatan kecil: `AcpiProcessorUid` mulai dari **1** (bukan 0), `MPIDR` diisi
+**1** untuk CPU0 (A53 biasanya `0x80000000`).
+
+
+### 19.5 Kenapa image ini "stuck lama" lalu layar atas rusak
+- Stall = driver eMMC: 3x CMD0 timeout + full re-init, tepat sebelum BDS,
+  ditambah build DEBUG yang mencetak ratusan baris
+  `SetUefiImageMemoryAttributes` (≈60 driver).
+- Pita atas rusak = text console lama tidak dibersihkan saat SetupBrowser
+  ambil alih layar; baris log terakhir masih tertinggal di area yang tidak
+  dicat ulang. Cek `PixelsPerScanLine` vs `HorizontalResolution` di SimpleFbDxe.
+
+### 19.6 BUG CONFIG BUILD — sudah diperbaiki (akar semua kegagalan build kita)
+Semua image yang pernah boot (keyfix28/29/30) memakai **32 MB @ `0xCE000000`
++ FVMAIN `LZMA`**. Bukti dari header BootShim tiap image:
+
+| Image | BASE / SIZE | Layout | Hasil |
+|---|---|---|---|
+| keyfix28/29/30 | `0xCE000000` / 32 MB | LZMA | boot |
+| emmc1 | `0xC0000000` / 8 MB | LZMA | gagal |
+| emmc3, emmc4 | `0xCE000000` / 8 MB | LZMA | gagal |
+| emmc5 | `0xCE000000` / 32 MB | **plain (uncompressed)** | gagal |
+
+
+`configs/msm8953.conf` sempat balik ke `0xC0000000` / 8 MB → itu sebabnya
+semua build kita balik ke fastboot. **Sudah dibetulkan**: `FD_BASE=0xCE000000`,
+`FD_SIZE=0x02000000`, dan `msm8953.fdf` `NumBlocks=0x2000`, region FV
+`0x02000000`. Jangan diubah tanpa mengubah keduanya bersamaan.
+
+**Konsekuensi: §13.2 (tambal slot FFS) sudah TIDAK PERLU.** Build dari source
+sekarang terbukti bisa menghasilkan image yang boot; FDF menghitung ukuran FV
+sendiri, jadi tidak ada lagi "FVMAIN sisa 22 byte" seperti yang dialami Claude.
+
+---
+
+## 20. KEYFIX41 + PANDUAN WINDOWS ARM UNTUK MI A1 (2026-11-27 14:00)
+
+### 20.1 Keputusan user terbaru (prioritas)
+> "sekarang fix dulu agar masuk ke boot menu dan aku pasang windows ... sekalian
+> mod ini agar sama dengan punya poco f1 ... buat guide untuk mia1 ku ... cari
+> di internet jelajjah lengkap ... jangan lupa masukin ke memory.md"
+
+- User mau **masuk boot menu dulu**, lalu install Windows, pakai OrangeFox
+  `C:\Users\Administrator\Downloads\OrangeFox-R12.0-Enchanted-tissot.img`.
+- Guide lengkap ditulis di:
+  **`C:\Users\Administrator\Desktop\tissot-uefi-backup\04-woa\MI_A1_WINDOWS_ARM_GUIDE.md`**
+  (baca file itu sebelum menjawab pertanyaan WOA).
+
+### 20.2 Image `keyfix41` — menu interaktif, diag dibuang
+- Script: `02-scripts/inject_emmc_menu.py` (copy `inject_emmc_kf37.py`).
+- Perubahan: `TissotEmmcDiagDxe` **sengaja tidak diinjeksikan** karena
+  `RaiseTPL(TPL_HIGH_LEVEL)` + `CpuDeadLoop()` di keyfix40 membekukan menu,
+  tidak bisa memilih boot option.
+- File: `C:\Users\Administrator\Downloads\boot-tissot-debug-keyfix41-bootmenu.img`
+  6.012.928 B, sha256
+  `6bc371caa7c323cfc992c379b65b34b7d04183072f3b780e455cd9a3825f527c`.
+- Verifikasi struktural: base `0xCE000000`, size `0x02000000`, DTB 269.968 B,
+  58 FFS, `FvLength == len(fv)-8`, checksum FV luar/dalam valid, 4 driver eMMC
+  standar + ACPI ada, diag ABSENT.
+- **Belum dites di device.** Kriteria lulus: menu SimpleInit muncul, tombol
+  volume/power merespons, bisa masuk EFI Shell, tidak beku.
+- Konsekuensi pengecilan: 3 FFS USB (`UsbHostDxe`, `XhciDxe`, `UsbKbDxe`)
+  tetap dibuang dari keyfix37 supaya LZMA muat → **mouse/keyboard OTG tidak
+  dipakai di UEFI**, pakai tombol fisik.
+
+### 20.3 Hasil riset internet — batasan yang MUSTAHIL diabaikan
+- **Renegade Project tidak mendukung MSM8953 / SD625** (SDM660 pun status `N`).
+  Daftar resmi: https://renegade-project.tech/en/state. Tidak ada UEFI/Windows
+  driver resmi untuk tissot. Pencarian web juga tidak menemukan guide WOA khusus
+  Mi A1/tissot. Jadi guide kita = adaptasi, bukan prosedur terverifikasi.
+- `WOA-Drivers 2210.1-fix` hanya `beryllium.zip`, `cheeseburger.zip`, dll —
+  terikat ACPI `QCOM8450` / Adreno 630. **Jangan flash ke tissot.**
+- `devcfg-beryllium_FixTS.img`, `firstboot-paneltype.img`, WOA Helper APK,
+  `adb shell panel`, USB host mode tool → **beryllium only**.
+- 4ntonoff pakai `/dev/block/sda` (UFS). Tissot = eMMC → **`/dev/block/mmcblk0`**;
+  symlink yang benar: `/dev/block/bootdevice/by-name/<nama>` (dibuktikan dari
+  string fstab di `06-stock-ref/lineage-ramdisk.cpio`).
+- n00b69 akhirnya **meninggalkan OrangeFox** karena `adb shell msc` bermasalah
+  dan pindah ke modded TWRP. OrangeFox tissot belum terbukti `msc`-nya jalan →
+  guide menyediakan fallback `mount /dev/block/by-name/pe /mnt/pe` + `adb push`.
+- Versi Windows: pakai **23H2 (22631)**; guide n00b69: **"DO NOT USE 24H2"**.
+
+### 20.4 Rangkuman alur WOA tissot (detail ada di guide)
+1. `fastboot boot keyfix41` → uji menu interaktif.
+2. `fastboot boot OrangeFox...` → backup `fsc/fsg/modemst1/modemst2` + `boot.img`.
+3. `parted /dev/block/mmcblk0` → `userdata` + `esp` (300 MB FAT32) +
+   `pe` (2 GB FAT32) + `win` (NTFS sisa) → `set $ esp on`.
+4. `mkfs.fat -F32 -s1 ... esp/pe`, `mkfs.ntfs -f ... win`.
+5. Isi PE lewat `msc` ATAU fallback `adb push` ke `/mnt/pe`.
+6. Boot UEFI → WinPE → `diskpart` assign `X:` (WIN) & `Y:` (ESP) **tanpa
+   create/delete/format**.
+7. `dism /apply-image /ImageFile:install.esd /index:<cek> /ApplyDir:X:\`
+8. `04-woa\OfflineUpdater.cmd` + `tissot-minimal-INTERNAL.xml`
+   (hanya driver USB Qualcomm generik, bukan QC845).
+9. `bcdboot X:\Windows /s Y: /f UEFI` + `bcdedit testsigning/nointegritychecks/recoveryenabled no`.
+10. `fastboot boot keyfix41` → pilih Windows Boot Manager di menu.
+11. Dualboot = `fastboot boot boot.img` untuk Android, `fastboot boot keyfix41`
+    untuk Windows. Tidak ada WOA Helper APK untuk tissot.
+
+### 20.5 Ekspektasi realistis
+UEFI menu ✅; BlockIo eMMC ✅; WinPE/Windows ⚠️ experimental; GPU/touch/WiFi/
+baterai/LTE/audio ⚠️ tidak ada driver MSM8953; USB ❌ di keyfix41. Kalau
+Windows boot tapi layar hitam, itu driver GPU, bukan partisi.
+
+### 20.6 File terkait yang sudah diperbarui
+- `04-woa/MI_A1_WINDOWS_ARM_GUIDE.md` (baru, panduan lengkap)
+- `02-scripts/inject_emmc_menu.py` (keyfix41)
+- `03-images/SHA256SUMS.txt`, `03-images/all/SHA256SUMS-all.txt`
+- `.workbuddy-ai/memory/2026-11-27.md` (log harian)
+
+### 20.7 Tambahan dari `renegade-project.tech/en/install` + `/en/developers/windows`
+User memberikan dua URL resmi ini; sudah dibaca dan dimasukkan ke guide §1/§2/
+§4/§6/§7/§9.1/§11/§12:
+- **Pakai `resizepart <userdata>` (End baru 30GB, BUKAN 40GB), bukan
+  `rm`+`mkpart`** — lebih aman. Alasan 30GB: Windows 11 Pro index 6 di ESD
+  lokal ~18,8 GB uncompressed; kalau userdata 40GB, sisa eMMC tidak cukup.
+  Layout: userdata 30GB → esp 30–30.5GB → pe 30.5–32.5GB → win 32.5GB–akhir.
+  Setelah itu tetap Format Data di recovery. Renegade pakai
+  `parted /dev/block/sda` (UFS); tissot tetap `/dev/block/mmcblk0`.
+- Renegade mass storage = boot menu → `UEFI Boot Menu` →
+  `USB Attached SCSI (UAS) Storage`. keyfix41 **tidak punya USB**, jadi
+  tidak tersedia; tetap OrangeFox `msc` / fallback `adb push` ke `/mnt/pe`.
+- **Jangan Tiny11**; pakai UUP Dump https://uupdump.net/ dengan
+  `Include updates` atau Release Preview. WOA-Drivers resmi hanya untuk
+  Snapdragon 835/845 — SD625 tidak ada, titik.
+- Driver alternatif: `dism /Image:X: /Add-Driver /Driver:<folder> /Recurse`.
+  Unduh **zip dari Releases**, jangan source code (zip rusak).
+- `bcdedit ... bootstatuspolicy IgnoreAllFailures` ditambahkan ke urutan BCD.
+- **OOBE tanpa WiFi:** `Shift+F10` → `oobe\bypassnro`
+  (fallback `cd oobe` + `bypassnro.cmd`). Ini penting di tissot.
+- Warning Renegade: jangan jalankan semua command sekaligus, jangan ulang
+  command yang terputus, `print` dulu sebelum partisi.
+- Debugging (tersimpan sebagai referensi, belum bisa dipakai sampai ada
+  driver jaringan): WinDbg Preview + KDNET
+  `bcdedit /dbgsettings net HOSTIP:<ip pc> PORT:50000 KEY:1.2.3.4 NODHCP`,
+  `bp ACPI!DriverEntry;g;g`, wmitrace TMF dari
+  https://github.com/edk2-porting/WOA-Drivers-debug .
+- MSM8998 dibatasi build 22621/22622/22623; ini **tidak** otomatis berlaku
+  untuk MSM8953, tapi mendukung keputusan pakai 23H2.
+
+### 20.8 EKSEKUSI DEVICE 14:18–14:45 — partisi jadi, mass storage belum
+
+**Sudah diverifikasi di HP nyata:**
+- Backup `04-woa/backup-tissot-20261127/`: fsc, fsg, modemst1, modemst2,
+  boot.img (64 MB), gpt-tissot-backup.bin. **JANGAN dihapus.**
+- GPT awal 52 entry; `sgdisk --resize-table 128` (backup dulu).
+- Layout final: userdata p49 12,0 GiB ext4; esp p52 490 MiB FAT32 EF00;
+  pe p51 2000 MiB FAT32; win p53 27,9 GiB (belum NTFS).
+- `mke2fs`/`mkfs.fat` sukses. Semua by-name symlink benar setelah reboot.
+- `keyfix41-bootmenu.img` **sudah terbukti masuk boot menu** (user).
+
+**Mass storage: belum berhasil, sudah 5 iterasi:**
+1. `adb shell msc` tidak ada di OrangeFox stok.
+2. `setprop sys.usb.config mass_storage,adb` → ADB lepas, PC tak lihat disk.
+3. Recovery mod v1 (`/sbin/msc` via setprop) → gagal.
+4. Root cause #1: `init.recovery.usb.rc` tidak pernah `rm` symlink `f1`
+   lama, jadi `symlink mass_storage.0 -> f1` gagal.
+5. Root cause #2: `echo -n "" > UDC` / `printf "" > UDC` **tidak unbind**;
+   yang benar `echo "" > UDC` (newline). Tapi init/langsung rebind
+   `7000000.dwc3` dengan `ffs.adb`, merebut UDC kembali.
+6. Iterasi terakhir: `04-woa/msc2.sh` dijalankan `setsid` dengan
+   `stop adbd` dulu, lalu unbind, `rm f1/f2`, link `mass_storage.0`, bind
+   UDC. ADB lepas (diharapkan), tapi **PC masih tidak melihat disk**.
+   Log ada di `/data/msc.log` di HP — **belum sempat dibaca** karena ADB
+   mati; perlu reboot ke recovery untuk membacanya.
+
+**Hash recovery mod terakhir yang di-boot:**
+`OrangeFox-R12.0-Enchanted-tissot-msc.img` (dibuild `02-scripts/mod_ofox_msc.py`)
+sha256 `951b3d78bebe802305b6ddd19f89cbf415d89c2bb96d2ce8b03281105c4ad36f`.
+
+**Script PC yang sudah siap:**
+- `04-woa/INSTALL_FROM_PC.ps1` — deteksi disk USB ~58 GB, ESP by GPT type,
+  WIN partisi terbesar, format, DISM index 6, driver, bcdboot/bcdedit.
+- `04-woa/INSTALL_FROM_PC.cmd` — versi manual diskpart.
+- `04-woa/RESUME_AFTER_REBOOT.cmd` — tunggu fastboot → boot recovery mod →
+  tunggu ADB → `msc` → jalankan PS1.
+- `04-woa/platform-tools/platform-tools/` — adb/fastboot sudah diekstrak.
+
+**Keputusan berikutnya:** reboot ke recovery, baca `/data/msc.log`.
+Kalau mass storage tetap gagal, **tinggalkan jalur msc** dan pakai **WinPE
+di partisi PE** (apply image dari WinPE), supaya tidak bergantung pada UDC.
+
+### 20.9 Jalur WinPE dipilih — PE partition sudah terisi (15:00–15:10)
+
+- `/data/msc.log` hanya `+ stop adbd` → `msc2.sh` ikut mati saat adbd dihentikan.
+  UDC tetap `7000000.dwc3` + `ffs.adb`. **Mass storage ditinggalkan.**
+- WinPE media dari `04-woa/winpe/` sudah di-push ke `/mnt/pe` (p51, FAT32,
+  label PETISSOT): 921 file / 269 MB + `sources/boot.wim` 370 MB = 612 MB.
+  `efi/boot/bootaa64.efi`, `efi/microsoft/boot/bcd`, `boot/boot.sdi` ada.
+  BCD: `ramdisk=[boot]\sources\boot.wim`, "Windows Setup", `winpe Yes`.
+- `keyfix41` sudah di-boot. **Belum dikonfirmasi** apakah UEFI Boot Menu
+  menampilkan entri Windows Setup.
+- Untuk format `win` (p53) jadi NTFS: `04-woa/tools/mkfs.ntfs` +
+  `libntfs-3g.so` diekstrak dari TWRP via `02-scripts/extract_bootimg_file.py`.
+- Jebakan tooling: `MSYS2_ARG_CONV_EXCL='*'` + target `//mnt/pe/...` wajib
+  di Git Bash; pre-create direktori wajib sebelum `adb push` ke FAT32.
+
+### 20.10 Auto-installer WinPE siap (15:30)
+
+- `bootmgfw.efi` (copy of `bootaa64.efi`) ditaruh di
+  `/mnt/pe/efi/microsoft/boot/` supaya SimpleInit prober menampilkan entri
+  "Windows Boot Manager on #51" (prober mencari path itu, bukan bootaa64).
+- GPT GUID: pe `d8cdfe38-...`, esp `4a99d0a3-...`, win `2b4b8bb8-...`.
+- `win` p53 = NTFS label WINTISSOT, berisi `install.esd` (3,6 GB, index 6),
+  `Drivers/`, `OfflineUpdater.cmd`, `tissot-minimal-INTERNAL.xml`.
+- `04-woa/winpe/boot-custom.wim` (503 MB) = WinPE + `startnet.cmd`
+  (`04-woa/winpe/auto_install.cmd`) yang otomatis: mountvol by GUID →
+  DISM apply ESD index 6 → add-driver QCOM → bcdboot → bcdedit → salin BCD
+  ke PE → shutdown. Log: `W:\install.log`.
+
+- DISM `/Mount-Image` gagal 0x80070005; solusi Apply-Image → edit file →
+  Capture-Image `/Bootable`. WIM `/Compress:max` error 13 di DISM 19041,
+  pakai `/Compress:fast`.
+- Status: `keyfix41` di-boot; menunggu user memilih entri Windows Boot Manager.
+
+---
+
+## 22. keyfix44 — akar config AKHIR ditemukan (2026-11-27 21:xx)
+
+### 22.1 Diagnosa dari screenshot Logger Viewer keyfix43
+
+Screenshot (`clipboard-2026-11-27T13-27-09-232Z...jpg` dan `...234Z...jpg`)
+dibaca lengkap. Baris penting:
+
+```
+conf: no logfs or esp found
+conf: no default config save path
+prober: found UEFI Shell at /shell.efi from part 1
+prober: 1 items found
+bootmenu: run config simple-init
+```
+
+TIDAK ada baris `loaded ...` sama sekali → config tidak pernah terbaca,
+walaupun FFS keyfix43 sudah type 0x02 + checksum valid.
+
+### 22.2 Akar masalah sebenarnya: nama file STATIC, bukan dynamic
+
+`GPLDrivers/Library/SimpleInit/src/confd/uefi.c` memuat DUA nama berbeda:
+
+- `PcdConfDefaultStaticPrefix = "\simpleinit.static.uefi"` →
+  `conf_include_file()` dari **semua** volume (termasuk FV).
+- `PcdConfDefaultPrefix = "\simpleinit.uefi"` → `conf_load_file()`, tapi
+  `try_default()` menolak volume `FSVOL_READONLY`. BlockIo eMMC kita read-only
+  → `conf: no logfs or esp found` → config ESP diabaikan selamanya.
+
+`FvSimpleFileSystemDxe` memakai **UI section** FFS sebagai nama file
+("If a file has a UI section, its contents will be used as a filename").
+FFS keyfix43 hanya punya RAW section, tanpa UI → diekspos sebagai GUID, jadi
+`\simpleinit.static.uefi.cfg` tidak pernah ketemu.
+
+Upstream `sdm845.fdf` memakai persis:
+```
+FILE FREEFORM = 4b0364cf-1c5b-47aa-9073-d7b5039ce49b {
+  SECTION RAW = tools/simpleinit.static.uefi.cfg
+  SECTION UI = "simpleinit.static.uefi.cfg"
+}
+```
+`msm8953.fdf` TIDAK punya blok ini — makanya tidak ada config statis di FV.
+
+### 22.3 keyfix44 (sudah di-boot)
+
+Script baru `02-scripts/inject_bootfix_ffs.py` (base keyfix41) menanam 2 FFS
+FREEFORM (RAW + UI section, checksum EDK2 valid):
+
+1. GUID `4b0364cf-1c5b-47aa-9073-d7b5039ce49b`,
+   UI `simpleinit.static.uefi.cfg`, isi `04-woa/simpleinit.static.uefi.cfg`:
+   - `locates.winpe.by_gpt_guid = "4a99d0a3-1782-49d8-a62a-d73d366d2db2"`
+   - override `boot.configs.continue` → mode efi, show/enabled true,
+     `extra.efi_file = "@winpe:/EFI/Microsoft/Boot/bootmgfw.efi"`
+   - `boot_create_config()` tidak menimpa karena `boot.configs.continue`
+     sudah TYPE_KEY dari config statis.
+2. GUID `a1b2c3d4-1111-2222-3333-444455556666`, UI `startup.nsh`,
+   isi `04-woa/startup.nsh` — fallback: shell mencoba
+   `fs0:`…`fs9:\EFI\Microsoft\Boot\bootmgfw.efi`.
+
+Image: `C:\Users\Administrator\Downloads\boot-tissot-debug-keyfix44-bootfix.img`
+6.012.928 B, sha256
+`5351e02cb629d1d5dbf42ba7b5200d144db70685a621e247ca267ac98e4119f0`.
+
+Verifikasi: payload 0x2000090, DTB 269.968 B, base/size CE000000/02000000,
+60 FFS, FvLength = len-8, checksum FV valid, LZMA 0x56aec0 < 0x56be38,
+kedua FFS type 0x2 / state 0xf8 / checksum OK / UI section terbaca.
+
+`fastboot boot ...keyfix44...` **sudah dijalankan** pada HP yang sedang di
+fastboot. Menunggu laporan: WinPE otomatis / shell dengan `TISSOT-STARTUP` /
+Logger Viewer.
+
+### 22.4 Yang harus dicek di Logger Viewer kalau masih shell
+
+`loaded ...simpleinit.static.uefi.cfg` (config statis terbaca),
+`found locate ...` (tag winpe resolve), `start image '...'` (bootmgfw jalan),
+atau `efi file not found, abort` (ESP tidak terlihat sebagai volume).
+Kalau yang terakhir muncul, jalur berikutnya: `startup.nsh` / bcfg boot option
+langsung, atau perbaiki partition binding di UEFI.
+
+---
+
+## 23. keyfix45 hasil + akar masalah SEBENARNYA (2026-11-27 21:30)
+
+### 23.1 Screenshot keyfix45 dibaca lengkap
+
+Tiga screenshot Logger Viewer (`clipboard-2026-11-27T14-17-59-{834,835,836}Z-*.jpg`)
+isinya **identik** dengan keyfix43:
+
+```
+conf: no logfs or esp found
+conf: no default config save path
+prober: found UEFI Shell at /shell.efi from part 1
+prober: 1 items found
+bootmenu: run config simple-init
+```
+
+Tidak ada `loaded ...`, tidak ada `TISSOT-STARTUP`, tidak ada
+`found Windows Boot Manager`, tidak ada `efi file not found`.
+Jadi `logger.min_level = "verbose"` pun tidak mengubah apa pun yang terlihat
+(level default memang sudah DEBUG = `0xAE01`, dan `confd_init()` jalan
+SEBELUM `logger_init()`).
+
+### 23.2 Bukti keras: TIDAK ADA volume disk sama sekali
+
+Baca ulang `confd/uefi.c`:
+
+- baris 63-65: `load_default()` -> `fsvol_lookup_by_part_label("logfs")`,
+  lalu `("esp")`; kalau dua-duanya NULL baru cetak
+  `no logfs or esp found`.
+- baris 115: `for(i=0;vs[i];i++)if(try_default(vs[i]))break;`
+  `try_default()` menolak `FSVOL_READONLY` dan volume tanpa `FSVOL_FILES`.
+  Kalau setelah itu `def_fp`/`def_path` masih NULL -> cetak
+  `no default config save path`.
+
+Keduanya muncul => **tidak satu pun volume yang writable + punya file**.
+Lalu prober (`boot/prober.c:131`) memanggil `boot_scan_part((int)i, ...)`
+dengan `i` = index array 0-based, dan hanya menemukan SATU item:
+
+```
+found UEFI Shell at /shell.efi from part 1
+```
+
+`part 1` = volume kedua. Dan `Shell` ada di FvMain (FFS
+`7c04a583-9e3e-4f1c-ad65-e05268d0b4d1`, UI "Shell", jadi
+`FvSimpleFileSystemDxe` mengeksposnya sebagai `Shell.efi`, cocok
+case-insensitive dengan `/shell.efi`). Berarti:
+
+| index | volume |
+|---|---|
+| 0 | FVMAIN_COMPACT |
+| 1 | FvMain |
+
+**Kesimpulan: hanya 2 volume FV yang ada. ESP (p52) TIDAK PERNAH muncul
+sebagai volume UEFI.** Semua percobaan keyfix42..45 (`simpleinit.uefi.cfg`,
+`simpleinit.static.uefi.cfg`, `efi_file`, `by_file`, `by_gpt_guid`) memang
+mustahil berhasil karena targetnya partisi yang tidak terlihat firmware.
+
+### 23.3 Rantai driver LENGKAP — jadi ini kegagalan runtime, bukan driver hilang
+
+`02-scripts/ffs_names.py` (baru) membaca UI section tiap FFS. FvMain keyfix45
+berisi 60 FFS, dan semuanya ada:
+
+```
+TissotSdccDxe                 9f2c1b6d-4a85-4e31-9d77-0c1f2a3b4e55
+NonDiscoverablePciDeviceDxe   71fd84cd-353b-464d-b7a4-6ea7b96995cb
+SdMmcPciHcDxe                 8e325979-3fe1-4927-aae2-8f5c4bd2af0d
+EmmcDxe                       2145f72f-e6f1-4440-a828-59dc9aab5f89
+DiskIoDxe                     6b38f7b4-ad98-40e9-9093-aca2b5a253c4
+PartitionDxe                  1fa1f39e-feff-4aae-bd7b-38a070a3b609
+Fat                           961578fe-b6b7-44c3-af35-6bc705cd2b1f
+FvSimpleFileSystem            907125c0-a5f1-11e3-a3fe-a3198b49350c
+```
+
+Jadi masalahnya di **runtime binding SDHCI -> eMMC**, bukan FDF/DSC.
+Dua hipotesis yang tersisa, dan keduanya cocok dengan log:
+
+- **H1**: `SdMmcPciHcDxe` tidak pernah bind / tidak pernah membuat BlockIo
+  (slot ditolak, `SdMmcHcReset` gagal, clock tidak stabil, atau card detect
+  `PRESENT_STATE` BIT16 = 0).
+- **H2**: BlockIo whole-disk ADA tapi `PartitionDxe` tidak menemukan GPT,
+  jadi tidak ada volume ber-FAT (prober & confd tidak akan melihatnya).
+
+### 23.4 Alat ukur baru: `dmem`, BUKAN `mm -mmio`
+
+Penting: FvMain **tidak punya `ArmPciCpuIo2Dxe`**, jadi
+`EFI_CPU_IO2_PROTOCOL` tidak ada dan `mm -mmio` akan gagal.
+Shell di FV tetap punya `dmem` (dicek: string UTF-16 `dmem` + `-mmio` ada di
+FFS Shell). `dmem <addr> <len>` tanpa `-mmio` = load biasa dari alamat
+identity-mapped, jadi tetap bisa baca register SDHCI.
+
+Register SDHCI1 (`hc_mem` = `0x07824900`, ukuran `0x500`):
+
+| addr | isi |
+|---|---|
+| `0x07824924` | PRESENT_STATE(4) HOSTCTL(1) POWER(1) GAP(1) WAKE(1) CLOCK(2) TIMEOUT(1) SWRST(1) NORINT(2) ERRINT(2) |
+| `0x07824940` | CAPABILITIES low(4) + high(4) |
+| `0x078249FC` | SLOTINT(2) VERSION(2) |
+
+### 23.5 keyfix46 — image diagnostik (SUDAH DIBUAT, BELUM DI-BOOT)
+
+Script: `02-scripts/inject_diag_ffs.py` (base keyfix41).
+Menanam 3 FFS:
+
+1. FvMain: `simpleinit.static.uefi.cfg` (`4b0364cf-...`, dari
+   `04-woa/simpleinit.diag46.cfg`) — verbose, TIDAK override `continue`.
+2. FvMain: `startup.nsh` (`a1b2c3d4-...`, dari `04-woa/startup-diag46.nsh`).
+3. **FVMAIN_COMPACT**: `startup.nsh` (`b2c3d4e5-...`, isi sama) — supaya shell
+   menemukannya baik dia di-load dari fs0: maupun fs1:.
+
+`LocateStartupScript()` (`Shell.c:1244`) mencari `startup.nsh` di direktori
+asal `Shell.efi` (`GetMapFromDevicePath(ImageDevPath)`). Kalau shell dijalankan
+BDS lewat device path `FvFile(...)` (boot option "EFI Internal Shell"), map
+tidak ada dan `ShellFindFilePath()` dipakai dengan env `path` kosong ->
+script TIDAK jalan. Karena itu **user harus memilih entry prober
+"UEFI Shell on #1"** di menu SimpleInit, bukan "Continue Boot".
+
+Isi `startup.nsh`:
+```
+dh -p 964E5B21-6459-11D2-8E39-00A0C969723B   (BlockIo)
+dh -p CE345171-BA0B-11D2-8E4F-00A0C969723B   (DiskIo)
+dmem 0x07824924 0x10
+dmem 0x07824940 0x08
+dmem 0x078249FC 0x04
+```
+`dh -p` pakai GUID mentah, bukan nama protokol, karena nama lewat
+`GetGuidFromStringName()` yang butuh tabel HII.
+
+Image: `C:/Users/Administrator/Downloads/boot-tissot-debug-keyfix46-diag.img`
+6.012.928 B, sha256
+`352f9ec7b11e21e275004f9de84997282980d6ef7beb5f3adc713e60ed3b1ea1`.
+
+Verifikasi: payload `0x2000090`, trailer `0x41e90`, FvMAIN_COMPACT
+checksum 0 / len `0x2000000`, FvMain checksum 0 / FvLength = len-8,
+LZMA `0x56ab48` < budget `0x56be38`, 62 FFS, rantai eMMC lengkap
+(`check_emmc_chain.py`: missing=0).
+
+### 23.6 Cara baca hasil keyfix46
+
+- `[1]` kosong + `[2]` kosong -> **H1**: controller/eMMC belum hidup.
+  Lanjut lihat `24:` : kalau `CLOCK` = 0 dan `PRESENT_STATE` BIT16 = 0,
+  SdMmcPciHcDxe kemungkinan besar tidak pernah jalan (butuh clock/GCC init).
+- `[1]` ada 1 handle, `[2]` ada 1 handle -> **H2**: BlockIo ada, partisi tidak
+  terbaca. Berarti `PartitionDxe`/GPT issue, bukan eMMC.
+- `[2]` >= 2 -> partisi terbaca, tapi FAT tidak mount -> masalah di `Fat`.
+
+### 23.7 Batasan yang harus diingat
+
+- **Tidak ada compiler di mesin ini** (clang/zig/gcc tidak ada di PATH;
+  `workspace/Build/.../AARCH64` hanya 21 `.efi` sisa build lama, tanpa
+  SdMmcPciHcDxe/EmmcDxe/TissotSdccDxe). Jadi untuk sekarang hanya bisa
+  menambal FFS / menambah file teks ke FV, belum bisa mengubah driver.
+- Touch mati; ConIn hanya VOL_UP (GPIO85), VOL_DOWN (PMIC RESIN),
+  POWER (PON -> CHAR_CARRIAGE_RETURN / Enter). Tidak bisa mengetik perintah.
+- `ArmPciCpuIo2Dxe` tidak ada di FV -> jangan pakai `mm -mmio`.
+
+---
+
+## 24. keyfix46 hasil — startup.nsh TIDAK jalan; keyfix47 (LoadOptions)
+
+### 24.1 Screenshot keyfix46 (user: "gini doang tampilannya")
+
+Dua foto (`clipboard-2026-11-27T14-57-43-{886,887}Z-*.jpg`) dibaca setelah
+diputar+dikontras. Foto 1 (UEFI Interactive Shell v2.2, Renegade Project,
+EDK II UEFI v2.70):
+
+```
+Mapping table
+      FS1: Alias(s):F1:
+           MemoryMapped (0xB,0xCE000000,0xCFFFFFFF)
+      FS0: Alias(s):F0:
+           MemoryMapped (0xB,0xC8000000,0xCC3FFFFF)
+
+Press ESC in 1 seconds to skip startup.nsh or any other key to continue.
+Shell>
+```
+
+Dua fakta:
+
+1. **Hanya FS0/FS1, keduanya `MemoryMapped`** = dua firmware volume.
+   Tidak ada satu pun volume dari eMMC/SDMMC/GPT. `FS1` = FD
+   `0xCE000000-0xCFFFFFFF`, `FS0` = FvMain hasil dekompresi
+   `0xC8000000-0xCC3FFFFF`. Ini makin menguatkan §23: tidak ada FAT yang
+   pernah di-mount. (Catatan: `map` hanya menampilkan filesystem, jadi
+   ini belum membedakan H1 "BlockIo tidak ada" vs H2 "BlockIo ada tapi
+   partisi tidak terbaca" -- itu masih butuh `dh -p BlockIo`.)
+2. **startup.nsh tidak jalan**: countdown sempat tampil, lalu langsung
+   `Shell>`. Sesuai prediksi §23.5: shell diluncurkan BDS lewat device path
+   `FvFile(...)`, sehingga `GetMapFromDevicePath(ImageDevPath)` di
+   `Shell.c:LocateStartupScript()` kembali NULL dan env `path` kosong.
+
+Foto 2 berisi debug EDK2 `InstallProtocolInterface: 9042A9DE-23DC-4928-
+8940-7D030A5A4CC6 ...` (= `gEfiGraphicsOutputProtocolGuid`) dan baris
+serupa -- itu output BDS, bukan hasil diagnostic.
+
+### 24.2 keyfix47 — jalur yang dipaksa lewat LoadOptions
+
+`Shell.c:1306`:
+```
+if (!Bits.Startup && ShellInitSettings.FileName != NULL) {
+    ... RunShellCommand(FileName + " " + FileOptions)
+}
+```
+`GetOperationType()` (`Shell.c:2097`) mengenali `*.nsh` sebagai
+`Script_File_Name` (`mExecutableExtensions = L".NSH;.EFI"`). Jadi kalau
+Shell di-start dengan LoadOptions `FS0:\startup.nsh`, script jalan
+langsung tanpa `LocateStartupScript()`.
+
+`src/boot/efi.c:run_boot_efi()` mengisi `li->LoadOptions` dari
+`extra.options` (UTF-16 bila `extra.options_widechar = true`), dan
+`locate_fv_guid()` menjadi target yang dipakai:
+
+```
+boot.configs.continue.mode = "efi"
+boot.configs.continue.extra.efi_fv_guid = "7c04a583-9e3e-4f1c-ad65-e05268d0b4d1"
+boot.configs.continue.extra.options = "FS0:\\startup.nsh"
+boot.configs.continue.extra.options_widechar = true
+```
+
+`str_unescape()` (`lib/strings.c:437`) mengubah `\\` jadi `\`, jadi nilai
+akhirnya `FS0:\startup.nsh`. `7c04a583-...` = FFS Shell di FvMain.
+Startup.nsh tetap ditanam di DUA volume (fallback bila user memilih entry
+prober "UEFI Shell on #1").
+
+`inject_diag_ffs.py` sekarang menerima `TISSOT_STATIC_CFG`,
+`TISSOT_STARTUP_NSH`, `TISSOT_OUT` lewat environment.
+
+Image: `C:/Users/Administrator/Downloads/boot-tissot-debug-keyfix47-diag.img`
+6.012.928 B, sha256
+`437508eef2b0f9003c11e0b8b3fe3aeef0b56d98d361840e981d7a33ea5cd90c`.
+
+Verifikasi: payload `0x2000090`, trailer `0x41e90`, checksum FvMain 0,
+FvLength = len-8, LZMA `0x56ac10` < `0x56be38`, config terbaca benar
+termasuk baris `options = "FS0:\\startup.nsh"`.
+
+### 24.3 Cara pakai keyfix47
+
+1. `fastboot boot boot-tissot-debug-keyfix47-diag.img`
+2. Di menu SimpleInit pilih **"DIAG47 - eMMC probe"** (dulu "Continue Boot").
+   Kalau menu masih menampilkan "Continue Boot", berarti static config tidak
+   terbaca -- lapor.
+3. Shell harus langsung menjalankan script (tanpa countdown).
+4. Kalau `DIAG47` gagal (`efi file not found, abort`), pilih entry prober
+   **"UEFI Shell on #1"** -- itu memakai `locate_file()` yang device path-nya
+   memang filesystem (`FileDevicePath`), jadi startup.nsh ketemu.
+
+### 24.4 Tidak boleh lagi dipakai
+
+- `mm -mmio` (tidak ada `EFI_CPU_IO2_PROTOCOL`).
+- `;` sebagai pemisah perintah di LoadOptions: `ContainsSplit()` di
+  `Shell.c:211` hanya mencari `|`, bukan `;`. Satu path .nsh saja.
+
+---
+
+## 25. keyfix47 menu tidak berubah -> keyfix48 auto-default
+
+User lapor: **"menu diag47-emmc prob g muncul di boot menu"**. Jadi override
+`boot.configs.continue.*` dari `simpleinit.static.uefi.cfg` tidak
+mengubah entry yang terlihat. Kemungkinan: config statis tidak terbaca
+sama sekali, atau built-in `continue` dipakai apa adanya.
+
+Tindakan keyfix48: jangan mengandalkan menu/override `continue`. Buat
+**config baru** `boot.configs.diag47` dan set `boot.default = "diag47"`.
+`boot_init_configs()` (`bootdef.c:260`) cuma menulis `boot.default` kalau
+tipenya bukan TYPE_STRING, jadi nilai statis menang. `bootmenu_load()`
+(`gui/interface/core/bootmenu.c:347`) menamakan auto-boot dari
+`boot.default`, jadi probe jalan otomatis setelah `boot.timeout` (10 dtk)
+tanpa perlu navigasi menu.
+
+File: `04-woa/simpleinit.diag48.cfg`.
+Image: `C:/Users/Administrator/Downloads/boot-tissot-debug-keyfix48-diag.img`
+6.012.928 B, sha256
+`bfc390e531a9d63681119038625b88960b91107b40aa5e10a443ccaf17dc3803`.
+Verifikasi: payload `0x2000090`, trailer `0x41e90`, checksum FvMain 0,
+FvLength = len-8, LZMA `0x56aa91` < `0x56be38`, rantai eMMC missing=0,
+isi cfg terbaca lengkap包括 `boot.default = "diag47"`.
+
+**Langkah berikutnya kalau keyfix48 masih langsung ke shell tanpa diag:**
+minta screenshot menu SimpleInit + Logger Viewer. Kalau menu masih
+"Continue Boot" dan tidak ada "ZZ DIAG47 eMMC PROBE", berarti static
+config benar-benar tidak terbaca -> penyebabnya di tingkat
+`FvSimpleFileSystemDxe` / UI section, bukan di isi config.
+
+=== LOG HARIAN 2026-11-27 ===
+# 2026-11-27 — TISSOT UEFI (msm8953)
+
+## keyfix30-acpi.img — analysis (user asked "cek dulu")
+
+Image: `C:\Users\Administrator\Downloads\boot-tissot-debug-keyfix30-acpi.img`
+sha256 `8eb92ff33e53fed0959a44dff8d5a1ae401082799d60830659fe78a37ffce73c`, 5,984,256 B.
+Built by another assistant (not from this tree — the EmmcDxe source is NOT in
+`full/work/edk2-msm`, so it cannot be reproduced here as-is).
+
+Layout (verified by decompressing the payload):
+- `ANDROID!` v0, page 2048, kernel gzip 5,978,559 B -> payload 0x2000090
+- BootShim hdr: UEFI_BASE @0x48 = 0xCE000000, UEFI_SIZE @0x50 = 0x02000000
+- FD 32 MB at payload 0x90, FVMAIN_COMPACT (FFS3, hdr 0x48) with
+  `SECTION GUIDED EE4E5898-...` (LZMA alone, props 0x5D, dict 16 MB,
+  uncompressed size 0x1B78EC8) -> inner FvMain 28.8 MB.
+
+Driver strings found in the inner FV (`EmmcDxe`, custom, polled):
+`EMMC: probing SDCC1 at 0x%lx`, `EMMC: S0 failed, trying full re-init`,
+`EMMC[%a]: caps=%08x pstate=%08x hctl=%02x pwr=%02x clk=%04x hctl2=%04x ists_en=%08x`,
+`EMMC: read lba0=%r lba1=%r mbr55aa=%d sig=...`,
+`EMMC: FAILED - no GPT found. Not publishing BlockIo.`,
+`EMMC: OK last_block=%lu (%lu MiB) - publishing read-only BlockIo`.
+So it is a self-contained SDCC driver (CMD0/1/2/3/7/6/8/13 -> read LBA0 ->
+MBR/GPT check -> read-only BlockIo), NOT the SdMmcPciHcDxe+EmmcDxe chain.
+It also has no DTB: `DtPlatformDxe: no DTB blob could be loaded, defaulting
+to ACPI` -> ACPI path (AcpiPlatformDxe/AcpiTableDxe present).
+
+Runtime result: CMD0 times out 3x (each with a full re-init), then
+`FAILED - no GPT found, Not publishing BlockIo`; `EmmcDxe` entry returns
+EFI_NOT_FOUND (`Error: Image at 0x0000C8543000 start failed: Not Found`).
+Controller itself is alive: caps=0x342DC8B2, pstate=0x01F80000 (no
+CMD/DAT inhibit, lines idle high), pwr=0x0B (3.0-3.1 V), clk=0x0007 ->
+0x1807, hctl=0x30 (8-bit + DMA), hctl2=0x0003.
+
+## BUILD CONFIG BUG FOUND AND FIXED (important)
+
+`configs/msm8953.conf` was back at the unvalidated candidate
+`FD_BASE=0xC0000000 / FD_SIZE=0x00800000`. All three known-good images
+(keyfix28/29/30) carry 0xCE000000 / 0x02000000. Cross-checked every failed
+build:
+- emmc1  0xC0000000 / 8 MB  -> fail
+- emmc3  0xCE000000 / 8 MB  -> fail
+- emmc4  0xCE000000 / 8 MB  -> fail
+- emmc5  0xCE000000 / 32 MB but **plain (uncompressed) FV_IMAGE** -> fail
+Conclusion: the only recipe that ever booted is 32 MB @ 0xCE000000 **with
+FVMAIN_COMPACT + GUIDED LZMA**. Both deviations (8 MB, or plain FV) reset
+the device. Fixed `configs/msm8953.conf` -> 0xCE000000 / 0x02000000 and
+`msm8953.fdf` NumBlocks 0x800 -> 0x2000, FV region 0x00800000 -> 0x02000000.
+
+## Two user-visible symptoms
+
+1. Long stall before the menu = the eMMC probe (3 x CMD0 timeout + full
+   re-init, right before BDS) plus the very verbose DEBUG_CLANG38 console
+   output (~60 drivers x dozens of `SetUefiImageMemoryAttributes` lines).
+2. Top band of the Setup screen corrupted = the text console is not cleared
+   when BDS/SetupBrowser takes over; the old ConOut content stays in the
+   region the new UI does not repaint. Check GOP stride/PixelsPerScanLine
+   and PixelFormat (SimpleFbDxe) before blaming SetupBrowser.
+
+## Not done yet
+
+- No eMMC source for keyfix30 -> to get working eMMC here, either recreate a
+  non-resetting polled driver or restore the standard chain
+  (NonDiscoverablePciDeviceDxe + SdMmcPciHcDxe + EmmcDxe) now that the FD
+  placement bug is known — the earlier eMMC results were all confounded by it.
+
+## Update 10:10–10:35 — emmc6-standardchain (lanjut sesi ini)
+
+- Sesi lanjut dari edit 09:55 di `TissotSdccDxe.c`: live tree punya semua fix
+  build (zig watchdog, `-n 0`, PrePi 4 KB, objcopy, `-Wno-date-time`) tapi FDF
+  masih **plain FV_IMAGE** (eksperimen emmc5 yang gagal). Backup tree punya
+  GUIDED LZMA tapi toolchainnya lama. Jadi: pakai live tree, copi FDF dari
+  backup → `SECTION GUIDED EE4E5898…` + `SECTION FV_IMAGE = FvMain`.
+- `TissotSdccDxe.c` final: `RegisterNonDiscoverableMmioDevice()` dengan
+  `NonDiscoverableDeviceTypeSdhci`, DMA non-coherent, **0x07824900 / 0x500**
+  (hc_mem saja; DTB cmdq mulai 0x07824e00). INF diganti ke
+  `NonDiscoverableDeviceRegistrationLib`; GUID/protocol table manual dicopot.
+- `tissot.dsc` `[Components.common]` + `tissot.fdf.inc`: 4 driver eMMC + diag
+  diaktifkan lagi. DTB tetap yang terbukti boot (`3b9f316c…`, 269.968 B).
+- Build seri sukses 34 s. `FVMAIN` 0x4dc400 (99 %), `FVMAIN_COMPACT` LZMA
+  0xb8210 dari 32 MB. `boot-tissot.img` 1.030.144 B, sha256
+  `ac964430198d3f4b8581b99659a45036747e6fb182261c6c7675f2c9722c469a`.
+- Verifikasi lulus: kernel=gzip FD, payload `0x2000090`, BootShim base
+  `0xCE000000` size `0x02000000`, FD identik, GUIDED LZMA props `5d` decompress
+  = 8-byte section header + FVMAIN.Fv, 6 GUID (termasuk diag) ada di FVMAIN.
+  (Catatan: `verify_fv.py` lama salah lapor "LZMA NOT found"/"equals False"
+  karena script cari section di FFS offset yang keliru dan lupa 8-byte header.)
+- Image disimpan `03-images/`, `03-images/all/`, `Downloads/`, SHA256SUMS updated.
+- Source/tool fixes disinkron balik ke `full/`; salinan di `07-sdcc/` + `08-buildfix/`.
+- Status: **belum dites**. User perlu `fastboot boot` dan lapor warna 3 kotak
+  diag (A=BlockIo, B=SD_MMC_PASS_THRU, C=NON_DISCOVERABLE) + jumlah kotak putih.
+
+## Update 10:56–11:10 — emmc6 GAGAL di device, balik ke metode injeksi Claude
+
+- User: `fastboot boot emmc6` nyangkut di fastboot, nggak mau apa-apa.
+  Keputusan: jangan full rebuild; pakai cara Claude (patch image yang boot).
+- Bedah binary keyfix28/29/30: ketemu metodenya persis — base `keyfix28`
+  (atau 30) → decompress GUIDED LZMA → **append FFS di ujung FvMain** →
+  update FvLength + checksum → recompress LZMA → gzip FD + DTB trailer.
+  53 FFS lama byte-identik; keyfix29 tambah 1 FFS (custom EmmcDxe), keyfix30
+  tambah 1 lagi (ACPI FFS 0x64a).
+- Script baru `02-scripts/inject_emmc.py` (juga di `full/scripts/`):
+  base **`keyfix30-acpi`** (biar tabel ACPI Claude tetap ada), **hapus fisik**
+  FFS EmmcDxe custom (`7e3a9b14…`, 0x6048 — kalau cuma ditimpa 0xFF, DxeCore
+  mengira itu akhir daftar FFS), append 5 FFS hasil build kita:
+  TissotSdccDxe 0x4118, NonDiscoverablePciDeviceDxe 0x8058, SdMmcPciHcDxe
+  0xd03c, EmmcDxe 0xb030, TissotEmmcDiagDxe 0x405c.
+- Jebakan yang diperbaiki: (1) FV header checksum = 36 UINT16, field @0x32;
+  (2) section GUIDED harus digedein 0x568c1c→0x56b000 + FFS 0x568c4c→0x56b018
+  plus checksum FFS & FV luar; (3) bytearray slice append melewati padding 8;
+  (4) gzip wajib menyertakan 0x90 BootShim; (5) ramdisk asli 1 byte.
+- Image `keyfix31-emmc-inject` 6.012.928 B, sha256
+  `8b42df2ceb494ad42208921ee006f28868ee42add26cd657df07aaccfb430bd0`.
+- Verifikasi: payload 0x2000090, base CE000000/size 02000000, DTB 269.968 B,
+  LZMA prop 5d, FvMain 0x1b9b044, **59 FFS kebaca**, 6 GUID driver + ACPI ada,
+  EmmcDxe lama ABSENT, checksum FV dalam/luar valid.
+- Status: **belum dites**. `fastboot boot boot-tissot-debug-keyfix31-emmc-inject.img`;
+  lapor warna 3 kotak diag (A BlockIo, B PassThru, C NonDiscoverable).
+
+## Update 12:30–12:45 — keyfix37 gagal (ists=0), bikin keyfix38 (std eMMC chain)
+
+- User minta "perbaiki yang di-build Claude saja". Analisis biner keyfix37:
+  - keyfix37 = keyfix30 + 3 FFS USB (UsbHostDxe, XhciDxe, UsbKbDxe) +
+    eMMC custom Claude (7e3a9b14..., 0x706c) + timer log.
+  - Driver eMMC Claude: GCC base 0x01842000 (BCR/CMD_RCGR/CFG_RCGR/
+    APPS 0x18/AHB 0x1c), SDCC1 0x07824900. Log device: semua CMD gagal
+    dengan `ists=00000000`, clock `clk=0007` (S0) / `1807` (S1), GCC
+    `apps=0x4FF1`, `ahb=2`; tidak ada interrupt sama sekali.
+  - Disassembly: clock AH bcr/CMD_RCGR/APPS/AHB memang ditulis, CMD0/CMD1/
+    CMD2/CMD3/CMD7 benar, register SDHCI sesuai EDK2 (ARG 0x08, CMD 0x0C,
+    PRESENT_STATE 0x24, INT_STS 0x30). Tidak ada perbaikan register yang jelas
+    tanpa source Claude, jadi pilih jalur injeksi driver standar.
+- **Bug lama ketemu:** `inject_emmc.py` menulis `FvLength = pos`, padahal
+  payload LZMA punya 8-byte GUIDED header di depan → FvLength 8 byte terlalu
+  besar. Ini penyebab ASSERT `EFI_NOT_FOUND` di `DecompressFv` pada keyfix31.
+  Fix: `FvLength = len(fv) - 8`, dan buffer di-pad sampai alignment 8.
+- Script baru `02-scripts/inject_emmc_kf37.py` (juga di `full/scripts/`):
+  base **keyfix37** → buang FFS eMMC Claude (0x706c + 4 byte padding) dan
+  3 FFS USB (biar muat tanpa mengubah section GUIDED) → append 5 FFS EDK2
+  (TissotSdccDxe/NonDiscoverablePciDeviceDxe/SdMmcPciHcDxe/EmmcDxe/
+  TissotEmmcDiagDxe) → LZMA dengan **section size tidak diubah**
+  (0x56be50/0x56be38, sama seperti keyfix37).
+- Image `boot-tissot-debug-keyfix38-emmcstd.img` 6.010.880 B, sha256
+  `da45537130939addd99a19da7b353e09a39469536b00d8ce8d998f540200ff54`.
+  Verifikasi: base CE000000/02000000, DTB 269.968 B, 59 FFS terbaca,
+  FvLength == len(fv)-8, checksum FV dalam/luar valid, 5 GUID eMMC + ACPI ada,
+  eMMC Claude & USB ABSENT. Status: **belum dites device**.
+
+## Update 13:00–13:10 — keyfix38 boot sampai menu, bikin keyfix39 diag 1 detik
+
+- User: keyfix38 tidak lagi ASSERT DecompressFv; masuk SimpleInit menu tapi
+  "mentok". Screenshot: `Evaluate DEPEX for FFS(BAD0554E-...)` RESULT=FALSE —
+  itu PlatformSmbiosDxe (ada sejak keyfix28), bukan eMMC; harmless.
+- Kotak diag tidak muncul karena `TissotEmmcDiagDxe` timer 8 detik kalah
+  dengan repaint menu SimpleInit. DEPEX diag = gEfiPcdProtocolGuid (auto
+  karena PCD), jadi driver tetap ter-dispatch.
+- Patch biner `03-images/kf38-diag-fast.ffs`: `mov w2,#0xb400` +
+  `movk w2,#0x4c4,lsl#16` (0x04C4B400 = 80 juta = 8 s) diganti
+  `mov w2,#0x9680` + `movk w2,#0x98,lsl#16` (0x00989680 = 10 juta = 1 s).
+  FFS size/checksum tidak berubah.
+- Script `02-scripts/patch_diag_delay.py`: ganti FFS diag di keyfix38,
+  hitung ulang checksum FV, LZMA repack (0x56a7c1 < 0x56be38), gzip FD+DTB.
+- Image `boot-tissot-debug-keyfix39-diagfast.img` 6.010.880 B, sha256
+  `8fd8ab43f28c71f32a751ff7b6b4b3fd43e874a17c3c623da0b49edee5c2aa89`.
+  Verifikasi: base/size benar, 59 FFS, FvLength == len-8, checksum valid,
+  5 GUID eMMC + ACPI ada. Status: **belum dites**.
+
+## Update 13:10–13:35 — kotak putih terlihat, hasil diag terlalu cepat tertimpa
+
+- User keyfix39: "ada kotak kecil putih sebelum garis pink, tapi cepat banget
+  tidak sempat dihitung". Berarti **BlockIo >= 1** (eMMC sudah publish).
+- Akar masalah: `CpuDeadLoop()` TIDAK menghentikan timer LVGL SimpleInit;
+  timer masih fire dan menggambar menu menimpa hasil diag. Komentar lama di
+  source salah.
+- Fix source `TissotEmmcDiagDxe.c`: `gBS->RaiseTPL (TPL_HIGH_LEVEL)` dipanggil
+  sebelum menggambar hasil (blokir semua timer), `DIAG_DELAY_SECONDS` 1,
+  `COUNT_BOX` 24 -> 64, `COUNT_GAP` 6 -> 12. FFS tetap 0x405c.
+- Build ulang + injeksi -> `boot-tissot-debug-keyfix40-diagfreeze.img`
+  6.010.880 B, sha256
+  `13b4ccd32afdd68e1eb1179110712eb5c93d1de2a3e003313e9167ca0a19fdf1`.
+- Verifikasi: disassembly FFS ada `mov w0,#0x1f` + call RaiseTPL dan timer
+  0x9680 (1 s); 59 FFS, FvLength/len pas, checksum FV valid. Status: belum
+  dites. User tinggal hitung kotak putih besar yang sekarang diam.
+
+## Update 13:35–14:00 — keyfix41 (menu bebas diag) + panduan WOA Mi A1
+
+- User ubah prioritas: "fix dulu agar masuk ke boot menu dan aku pasang
+  windows ... sekalian mod ini agar sama dengan punya poco f1 ... buat guide
+  untuk mia1 ku ... cari di internet jelajjah lengkap ... jangan lupa masukin
+  ke memory.md".
+- `02-scripts/inject_emmc_menu.py`: keyfix37 base, buang FFS eMMC Claude +
+  3 FFS USB + **TissotEmmcDiagDxe**, append 4 FFS eMMC standar (tanpa diag).
+  `boot-tissot-debug-keyfix41-bootmenu.img` 6.012.928 B, sha256
+  `6bc371caa7c323cfc992c379b65b34b7d04183072f3b780e455cd9a3825f527c`.
+  Verifikasi: base CE000000 / 02000000, DTB 269.968, 58 FFS, FvLength ok,
+  checksum luar/dalam ok, diag ABSENT, ACPI ada. **Belum dites device.**
+- Riset ulang (background agent + WebFetch langsung) dari 4ntonoff, n00b69
+  (1-partition/2-root/3-install/4-dualboot/materials/status), Renegade state,
+  WOA-Drivers API, arkt-7 WOAWin:
+  - Renegade **tidak support MSM8953/SD625**; tidak ada guide WOA tissot.
+  - Driver `beryllium.zip` / devcfg / firstboot / WOA Helper = beryllium only.
+  - OrangeFox `msc` bermasalah di proyek beryllium → fallback mount+adb push.
+  - Tissot pakai `/dev/block/mmcblk0` + `/dev/block/bootdevice/by-name/*`,
+    bukan `/dev/block/sda` (UFS).
+  - Pakai Windows 23H2, jangan 24H2.
+- Tulis `04-woa/MI_A1_WINDOWS_ARM_GUIDE.md` (12 bagian: uji keyfix41, backup
+  modem, parted eMMC, fallback PE, diskpart, DISM, driver tissot-minimal,
+  bcdboot/bcdedit, dualboot manual, tweak, status hardware, troubleshooting,
+  referensi). Juga ditulis ringkasan §20 di `MEMORY.md`.
+- Tindakan berikutnya: user test keyfix41; kalau menu responsif lanjut partisi
+  memakai OrangeFox + guide. Jangan flash UEFI permanen.
+
+## Update 13:50 — user kirim 2 URL Renegade resmi, guide diperbarui
+
+- Fetch https://renegade-project.tech/en/install dan
+  https://renegade-project.tech/en/developers/windows.
+- Koreksi penting yang masuk guide:
+  - `resizepart <nomor userdata>` (End 40GB) lebih aman dari `rm`+`mkpart`;
+    tetap Format Data setelahnya.
+  - Mass storage resmi lewat boot UEFI → `UEFI Boot Menu` →
+    `USB Attached SCSI (UAS) Storage`; keyfix41 tanpa USB → pakai fallback.
+  - Jangan Tiny11, pakai UUP Dump `Include updates`; WOA-Drivers resmi hanya
+    835/845.
+  - `dism /Image:X: /Add-Driver /Driver:<folder> /Recurse` sebagai alternatif
+    driver; unduh zip Releases, bukan source code.
+  - `bcdedit ... bootstatuspolicy IgnoreAllFailures` ditambahkan.
+  - OOBE no-WiFi → `Shift+F10` → `oobe\bypassnro` (fallback `cd oobe`).
+  - Debug KDNET/WinDbg + wmitrace TMF dicatat di guide §9.1 (belum bisa
+    dipakai sampai ada driver jaringan).
+- `MEMORY.md` §20.7 ditambahkan; `04-woa/MI_A1_WINDOWS_ARM_GUIDE.md` dan
+  salinan `full/` sudah disinkronkan.
+
+## Update 14:10 — keyfix41 LOLOS di device, mulai instalasi Windows
+
+- User: `fastboot boot boot-tissot-debug-keyfix41-bootmenu.img` **sudah bisa
+  masuk boot menu**. Jalur lanjut: instalasi Windows, bukan debug UEFI lagi.
+- Inventarisasi PC:
+  - ESD ARM64 ada di Downloads:
+    `22000.318.211104-1236.co_release_svc_refresh_CLIENTCONSUMER_RET_A64FRE_en-us.esd`
+    3.918.917.243 B, tidak terenkripsi. DISM terverifikasi: index 1 Setup
+    Media, 2 WinPE arm64, 3 Setup arm64, 4 Home, 5 Home SL, **6 Pro**.
+  - `beryllium-drivers.zip` + folder `beryllium-drivers` ada (383 MB);
+    driver beryllium tetap **tidak** dipakai kecuali USB generik.
+  - Driver pack `tools\woa-tissot` punya `DriverUpdater.exe` (AMD64/ARM64)
+    + `definitions\Desktop\ARM64\Internal\tissot-minimal.xml` dan
+    `OfflineUpdater.cmd` (auto-detect volume label `WINTISSOT`).
+- Koreksi ukuran penting: Pro index 6 ≈18,8 GB uncompressed ⇒ userdata
+  **30GB**, esp 30–30.5GB, pe 30.5–32.5GB, win 32.5GB–akhir (~25GB).
+  Guide & MEMORY §20.7 sudah diperbarui dari 40GB ke 30GB.
+- Download `04-woa/tools/parted` (ELF ARM 32-bit, 893 KB) dari Google Drive
+  guide 4ntonoff (Renegade tools 403/522). gdisk gagal diunduh, tidak wajib.
+- Script baru `04-woa/INSTALL_FROM_PC.cmd`: admin self-elevate → pilih nomor
+  disk & partisi ESP/WIN secara eksplisit + konfirmasi `YA` → format
+  ESPTISSOT/WINTISSOT → `dism /Apply-Image /index:6` → OfflineUpdater →
+  `bcdboot` + 4x bcdedit. Aman terhadap salah ketik nomor disk.
+- Langkah berikutnya untuk user: boot OrangeFox → backup modem →
+  `adb shell msc` test → push parted → partisi → jalankan script.
+- User tanya apakah OrangeFox sudah dimod. **Belum** — masih image asli.
+  Saya bongkar ramdisknya untuk cek (header v0, page 2048, kernel 17.538.116,
+  ramdisk 33.476.002 gzip → 105.876.736 B). Hasil:
+  - `msc` **sudah built-in** di `system/bin/recovery` + `init.recovery.usb.rc`
+    punya `sys.usb.config=mass_storage[,adb]` dan configfs `mass_storage.0`,
+    jadi **tidak perlu mod** untuk mass storage.
+  - Ada `sgdisk`, `mkfs.fat`, `mke2fs`, `pigz`, `toybox`.
+  - **Tidak ada** `parted` maupun `mkfs.ntfs` → tetap push `parted`, dan
+    format NTFS dilakukan dari PC via diskpart (script `INSTALL_FROM_PC.cmd`).
+
+## Update 14:18–14:30 — partisi eMMC DIREKONSTRUKSI (device nyata)
+
+- HP terhubung di recovery, root `uid=0`, `userdata` = `/dev/block/mmcblk0p49`.
+- Backup ke `04-woa/backup-tissot-20261127/`: `fsc.bin` 1 KB, `fsg.bin`
+  1,5 MB, `modemst1.bin` 1,5 MB, `modemst2.bin` 1,5 MB, `boot.img` 64 MB,
+  `gpt-tissot-backup.bin` 8 KB. **Jangan hapus folder ini.**
+- Tabel awal: 62,5 GB, GPT 52 entry, userdata p49 17113–62537 MB (45,4 GB).
+  `sgdisk` memperingatkan hybrid MBR + backup GPT CRC error (khas Android).
+- `parted resizepart 49 28610MiB` berhasil setelah `/data` + `/sdcard`
+  di-unmount (butuh `printf "Yes\n" | parted ---pretend-input-tty`).
+- `parted mkpart` gagal untuk partisi ke-53: "Too many primary partitions"
+  karena GPT hanya 52 entry. **Fix:** `sgdisk --backup` lalu
+  `sgdisk --resize-table 128`.
+- `mkpart win ... -1MiB` gagal karena `-1` dibaca option; dan end
+  `122142705` melewati last usable sector `122142686`. **Fix:** pakai
+  `sgdisk --new 53:63692800:122142686 --typecode 53:0700 --change-name 53:win`.
+- Layout final:
+  - p49 userdata: 16321–28610 MiB (12,0 GiB), ext4 diformat ulang.
+  - p52 esp: 58593281–59596799s (490 MiB), FAT32 `ESPTISSOT`, type EF00.
+  - p51 pe: 59596800–63692799s (2000 MiB), FAT32 `PETISSOT`.
+  - p53 win: 63692800–122142686s (27,9 GiB), belum diformat NTFS.
+- `mke2fs -t ext4 -F`, `mkfs.fat -F32 -s1` sukses.
+- **`adb shell msc` tidak ada** di OrangeFox ini (bukan command shell).
+  Percobaan manual `setprop sys.usb.config mass_storage,adb` membuat ADB
+  lepas dan PC tidak melihat disk → **device perlu reboot fisik**.
+- Solusi permanen: `02-scripts/mod_ofox_msc.py` membuat
+  `OrangeFox-R12.0-Enchanted-tissot-msc.img` (50 MB, sha256
+  `4c43e8d9b44763690acd7d398d0f5f64686efacd5487166d1d2175e3e0c50f5a`)
+  berisi `/sbin/parted` + `/sbin/msc` (set `sys.usb.config mass_storage`
+  tanpa adb, jadi UDC langsung bind).
+- Script PC baru: `04-woa/INSTALL_FROM_PC.ps1` (deteksi disk USB ~58 GB,
+  ESP by GPT type, WIN partisi terbesar, format, DISM index 6, driver,
+  bcdboot/bcdedit) dan `04-woa/RESUME_AFTER_REBOOT.cmd` (tunggu fastboot →
+  boot recovery mod → tunggu adb → `msc` → jalankan PS1).
+- Status: menunggu user reboot HP ke fastboot; setelah itu jalankan
+  `RESUME_AFTER_REBOOT.cmd`.
+
+## Update 14:26–14:32 — msc gagal karena symlink configfs lama
+
+- User reboot ke fastboot; recovery mod boot sukses, `/sbin/msc` + `parted` ada.
+- `adb shell msc` tetap tidak memunculkan disk. Akar masalah ditemukan di
+  `init.recovery.usb.rc`: trigger `sys.usb.config=mass_storage` hanya
+  `symlink mass_storage.0 -> configs/b.1/f1`, tetapi **tidak menghapus f1
+  lama** (ffs.adb / mtp.gs0). Symlink gagal, UDC tetap expose ADB, dan
+  `sys.usb.config=none` hanya menghapus f2.
+- Fix `msc`: `setprop none` → `echo none > UDC` → `rm -f f1 f2` → set
+  idVendor 0x05C6/idProduct 0x9015 → set lun `cdrom=0 removable=1 ro=0
+  file=/dev/block/mmcblk0` → `ln -s mass_storage.0 f1` → bind
+  `7000000.dwc3` ke UDC.
+- Rebuild `OrangeFox-...-msc.img`, sha256 baru
+  `4c43e8d9b44763690acd7d398d0f5f64686efacd5487166d1d2175e3e0c50f5a`.
+  Perlu satu reboot fisik lagi untuk tes.
+- Tes berikutnya: ADB tetap lepas. Dugaan: `setprop sys.usb.config none`
+  mematikan `ffs.adb` sebelum link ulang. Iterasi:
+  - Hapus `setprop none`; unbind UDC dengan string kosong
+    (`echo -n "" > UDC`), link `f1=ffs.adb`, `f2=mass_storage.0`.
+  - Tambah log ke `/data/msc.log` (`set -x`) supaya error bind bisa dibaca.
+  - sha256 terbaru `951b3d78bebe802305b6ddd19f89cbf415d89c2bb96d2ce8b03281105c4ad36f`.
+- Kalau iterasi ini masih gagal, jalur berikutnya: WinPE dari PE partition
+  (bukan mass storage).
+
+## Update 14:45 — status disimpan ke MEMORY §20.8, lanjut debug
+
+- Iterasi dengan log `/data/msc.log`: ADB **bertahan** setelah `msc`
+  (karena tidak lagi menyentuh `sys.usb.config`), tapi PC tetap tidak
+  melihat disk. Log terhenti di `rm -f .../f1`; `unlink f1` dan
+  `rm -f f1` dari adb shell menghasilkan exit 255.
+- UDC tidak bisa di-unbind dengan `echo -n ""` / `printf ""`; harus
+  `echo ""` (newline). Tapi setelah unbind, init/langsung rebind ke
+  `7000000.dwc3` + `ffs.adb`.
+- Percobaan terakhir: `04-woa/msc2.sh` (`stop adbd` → `echo "" > UDC` →
+  `rm f1/f2` → link mass_storage → bind UDC) dijalankan `setsid`.
+  ADB lepas sesuai rencana, PC **masih** tidak melihat disk. Log
+  `/data/msc.log` belum terbaca.
+- User minta "masukin ke memori dulu" → ringkasan lengkap ditulis di
+  `MEMORY.md` §20.8.
+- Langkah berikutnya: reboot ke recovery, baca `/data/msc.log`, lalu
+  putuskan tetap perbaiki msc atau pindah ke WinPE.
+
+## Update 15:00–15:10 — msc.log dibaca, jalur WinPE dipilih, PE partition terisi
+
+- HP di-fastboot → boot recovery mod sha `951b3d78...`. `/data/msc.log` hanya
+  berisi `+ stop adbd`: `msc2.sh` mati tepat saat `stop adbd` menghentikan
+  sesi ADB yang menjalankannya (walau `setsid`). UDC tetap `7000000.dwc3`,
+  f1 masih `ffs.adb`. **Keputusan: tinggalkan jalur msc**, pakai WinPE.
+- `adb wait-for-device` sempat timeout 2 menit; device akhirnya muncul sebagai
+  `recovery` (boot recovery mod lambat).
+- `export_winpe.ps1` sudah menghasilkan `winpe/setup.wim` (134 MB),
+  `winpe/boot.wim` (370 MB) dan `winpe/media` (260 MB). **Bug**: file
+  `media/sources/boot.wim` TIDAK ada (export script menghapus lalu copy gagal),
+  jadi harus di-push manual.
+- Mount PE: `mount -t vfat /dev/block/by-name/pe /mnt/pe` (p51, 1,9 GB).
+- Jebakan Git Bash: `adb push ... /mnt/pe/...` diubah MSYS jadi path `C:/.../PortableGit/mnt/pe`.
+  Pakai `MSYS2_ARG_CONV_EXCL='*'` dan target `//mnt/pe/...`.
+- Jebakan kedua: `adb push` directory ke FAT32 gagal `secure_mkdirs(): Operation not permitted`
+  (chmod tidak didukung FAT). Fix: pre-create semua 89 direktori via
+  `adb shell 'mkdir -p ...'` dulu. Lalu push 921 file / 269 MB sukses (33,8 MB/s).
+- `boot.wim` 370 MB di-push manual ke `/mnt/pe/sources/boot.wim`; total 612 MB
+  dari 1,9 GB. BCD bawaan media valid: `ramdisk=[boot]\sources\boot.wim`,
+  description "Windows Setup", `winpe Yes`, `boot.sdi` ada.
+- `fastboot boot keyfix41` sudah dijalankan. Status: menunggu laporan apakah
+  menu menampilkan entri Windows Setup / Windows Boot Manager.
+- Disiapkan `02-scripts/extract_bootimg_file.py` (parser boot.img header v0/v1
+  + newc cpio dengan alignment absolut) dan ekstrak `mkfs.ntfs` +
+  `libntfs-3g.so` dari TWRP ke `04-woa/tools/` untuk format partisi `win`
+  nanti. Belum dipakai.
+- Catatan: setelah boot UEFI, device tidak lagi reachable via adb/fastboot;
+  perlu user kembali ke fastboot (tombol kombinasi atau lewat menu) sebelum
+  lanjut push ESD 3,9 GB ke partisi win.
+
+## Update 15:10–15:30 — deployment penuh disiapkan, auto-install WinPE
+
+- User konfirmasi menu UEFI muncul tapi "continue boot" masuk EFI Shell.
+  Akar masalah: SimpleInit prober mencari `\EFI\Microsoft\Boot\bootmgfw.efi`;
+  media WinPE hanya punya `bootaa64.efi`. Fix: `bootaa64.efi` disalin sbg
+  `bootmgfw.efi` ke `/mnt/pe/efi/microsoft/boot/` → entri "Windows Boot Manager
+  on #51" harusnya muncul otomatis.
+- `sgdisk` di OrangeFox versi terbatas (tidak ada `-i`/`-p`). GPT didump
+  (`dd if=/dev/block/mmcblk0 count=34`) lalu diparse di PC:
+  pe=`d8cdfe38-a6e7-4517-8207-d6d3ff0a4329`,
+  esp=`4a99d0a3-1782-49d8-a62a-d73d366d2db2`,
+  win=`2b4b8bb8-2f44-4f82-824f-db40c8adc565`.
+- Partisi `win` p53 diformat NTFS dengan `mkfs.ntfs` dari TWRP. Perlu
+  `/sbin/linker64 -> /data/libtwrp/linker64` + 95 `.so` TWRP di
+  `LD_LIBRARY_PATH=/data/libtwrp`. Mount pakai `mount.ntfs` (ntfs-3g) TWRP.
+  Script ekstraksi: `02-scripts/extract_bootimg_file.py` (boot.img v0/v1 +
+  newc cpio, alignment absolut).
+- Di-push ke `/mnt/win`: `install.esd` 3,6 GB (index 6 = Pro), driver pack
+  `Drivers/` 378 MB, `OfflineUpdater.cmd`, `tissot-minimal-INTERNAL.xml`.
+- Karena WinPE tidak punya keyboard (USB driver dibuang di keyfix41),
+  dibuat auto-installer: `04-woa/winpe/auto_install.cmd` → `startnet.cmd`
+  di dalam `boot.wim`. Script: mountvol by volume GUID → DISM apply index 6
+  → DISM add-driver QCOM → bcdboot ke ESP → bcdedit testsigning /
+  nointegritychecks / recoveryenabled no / bootstatuspolicy → salin BCD ke PE
+  → `wpeutil shutdown`. Log di `W:\install.log`.
+- DISM host gagal `/Mount-Image` (0x80070005), jadi WIM di-`/Apply-Image`
+  ke `C:\wimroot`, `startnet.cmd` ditimpa, lalu `/Capture-Image ... /Bootable`
+  → `04-woa/winpe/boot-custom.wim` 503 MB. `/Compress:max` WIM asli tidak
+  bisa dibaca DISM 19041 (error 13); `/Compress:fast` bisa.
+- `boot-custom.wim` sudah menggantikan `/mnt/pe/sources/boot.wim`.
+- `keyfix41` sudah di-boot lagi. Menunggu user memilih entri Windows Boot
+  Manager di UEFI Boot Menu; setelah itu instalasi berjalan otomatis.
+
+## Update 15:41–15:45 — WinPE dipindah ke ESP
+
+- Screenshot user: menu utama hanya `UEFI Shell on #1`, Continue Boot, Enter
+  Simple Init, UEFI Boot Menu, Reboot Menu. Submenu UEFI Boot Menu berisi
+  UiApp, Simple Init, 2x `UEFI Non-Block...`, UEFI Shell — **tidak ada**
+  Windows Boot Manager. Jadi prober tidak melihat partisi PE.
+- Keputusan: taruh WinPE langsung di ESP (p52, 482 MB):
+  `sources/boot.wim` = `boot-auto-max.wim` 431 MiB (capture `/Compress:max`,
+  sudah berisi `startnet.cmd` auto-install), `efi/microsoft/boot/bootmgfw.efi`,
+  `bcd`, `boot/boot.sdi`, 2 font. Sisa 47 MB.
+- `keyfix41` di-boot ulang. Entri Windows Boot Manager diharapkan muncul
+  sebagai `on #1` (volume yang sama dengan UEFI Shell).
+
+## Update 15:50–15:55 — override "Continue Boot" → WinPE
+
+- Screenshot submenu user: hanya UiApp, Simple Init, 2x UEFI Non-Block, UEFI
+  Shell. Tidak ada Windows Boot Manager walaupun bootmgfw.efi sudah di ESP.
+- Solusi: `04-woa/simple-init.cfg` di-root ESP. Berisi locate tag `winpe`
+  (`by_gpt_name = "esp"`, `by_file = "EFI/Microsoft/Boot/bootmgfw.efi"`) dan
+  override `boot.configs.continue` menjadi `mode = "efi"` dengan
+  `efi_file = "@winpe:/EFI/Microsoft/Boot/bootmgfw.efi"`.
+- Karena `boot.default = continue`, auto-continue 10 detik sekarang akan
+  langsung meluncurkan WinPE tanpa perlu menekan tombol.
+- `simple-init.cfg` sudah di-push ke `/mnt/esp/`, `keyfix41` di-boot ulang.
+- Menunggu laporan: WinPE otomatis / menu berubah / balik ke shell.
+
+## Update 15:55–16:00 — override gagal, akar ketemu, HANDOFF ke Claude
+
+- Setelah `simple-init.cfg` di-push ke ESP dan keyfix41 di-boot, HP tetap masuk
+  EFI Shell. User minta dibuatkan memory untuk asisten berikutnya.
+- **Akar masalah ditemukan**: `SimpleInit.dec:45-46` menyebut
+  `PcdConfDefaultPrefix = "\simpleinit.uefi"` (tanpa tanda hubung, ada `.uefi`).
+  Ext yang didukung: `conf`, `cfg`, `txt` (`confd/file.c:245`).
+  Jadi file harus bernama **`simpleinit.uefi.cfg`**, bukan `simple-init.cfg`.
+- File sudah disiapkan: `04-woa/simpleinit.uefi.cfg` (salinan config yang sama).
+  Langkah pertama untuk Claude: push ke `/mnt/esp/simpleinit.uefi.cfg`, boot
+  keyfix41, tunggu 10 detik — auto-continue harus masuk WinPE.
+- Handoff lengkap (kondisi partisi, GUID, file, apa yang sudah gagal, urutan
+  debug, dan apa yang terjadi setelah WinPE masuk) ditulis di `MEMORY.md` §21.
+
+## Update 16:11–16:17 — koreksi Claude diadopsi & sudah dipush
+
+- Claude menemukan 3 poin. Kucek ke source:
+  1. `efi_file` memang harus di `boot.configs.continue.extra.efi_file` — file
+     lama saya SUDAH benar (blok `extra { }`).
+  2. `show`/`enabled` wajib ditulis — file lama saya SUDAH `true`.
+  3. `by_file` wajib backslash — file lama saya SALAH (`EFI/Microsoft/...`).
+     Bukti: `locate/fs.c` → `root->Open` langsung; EDK2 FAT
+     `FatGetNextNameComponent` hanya memecah `\\`. `@winpe:/...` tetap boleh
+     pakai `/` karena `layer/uefi.c:278` mengubahnya.
+- File `04-woa/simpleinit.uefi.cfg` ditimpa dengan versi koreksi Claude (823 B).
+- HP masih di fastboot → boot recovery mod → mount ESP → push file → verifikasi
+  isi → reboot bootloader → boot keyfix41. Menunggu hasil: harusnya WinPE
+  otomatis dalam ~10 detik.
+- `MEMORY.md` §21.2 sudah diperbarui. Bundle `HANDOFF_FOR_CLAUDE.txt` perlu
+  regenerate kalau mau dikirim lagi.
+
+## Update 20:00 — Logger Viewer: ESP tidak terdaftar; config dipindah ke FV
+
+- User kirim 2 screenshot Logger Viewer. Baris kunci:
+  `conf: no logfs or esp found` dan `main: no default config path`.
+  Artinya `confd_init()` tidak pernah melihat volume ESP, jadi **semua**
+  config di `/mnt/esp/simpleinit.uefi.cfg` diabaikan. Ini menjelaskan kenapa
+  perbaikan nama file dan by_file/backslash tetap masuk EFI Shell.
+- Baris lain: `prober: found UEFI Shell at /shell.efi from part 1`,
+  `prober: 1 items found` → hanya volume FV yang terlihat SimpleInit.
+- Keputusan: tanam `simpleinit.uefi.cfg` langsung ke dalam FV keyfix41 sebagai
+  FFS baru. Script `02-scripts/inject_config_ffs.py`:
+  - bikin raw section + `GenFfs.exe -t EFI_FV_FILETYPE_FREEFORM -s -a 8`
+  - GUID `a1b2c3d4-1111-2222-3333-444455556666`, FFS 0x1a0
+  - append ke FvMain, 58 → 59 FFS, FvMain 0x1b97188,
+    LZMA 0x56a65e < budget 0x56be38, checksum FV dihitung ulang
+  - gzip FD + DTB trailer seperti biasa
+- Image `C:/Users/Administrator/Downloads/boot-tissot-debug-keyfix42-config-fv.img`
+  6.010.880 B, sha256
+  `f9af8377613c491071ea2ae114177f87415d645c488dba4ba8a5c6209c94b08e`.
+- Config yang ditanam = varian `locates.winpe.by_esp = true` (tanpa by_file),
+  override `boot.configs.continue` → `mode=efi`,
+  `efi_file=@winpe:/EFI/Microsoft/Boot/bootmgfw.efi`, show/enabled true.
+- keyfix42 sudah di-boot dari fastboot. Menunggu hasil: harusnya WinPE otomatis.
+
+## Update 20:07–20:20 — keyfix42 ASSERT, akar GenFfs type, keyfix43
+
+- keyfix42 ASSERT: `Boot Services Protocol not present!!` +
+  `Real Time Clock Protocol not present!!` + DxeMain ASSERT. Screenshot user.
+- Akar: `GenFfs.exe` di tree ini mengabaikan `-t EFI_FV_FILETYPE_FREEFORM`
+  dan menulis **Type=0x07 (DXE_DRIVER)** di FFS. DxeCore mencoba mengeksekusi
+  file teks config sebagai driver → DXE gagal → arch protocol tidak ada.
+- Verifikasi `02-scripts/inject_config_ffs.py`: patch FFS setelah GenFfs:
+  byte18 Type=0x02 FREEFORM, byte19 Attributes=0x00, byte23 State=0xF8,
+  byte17 File checksum=0xAA, byte16 Header checksum dihitung supaya
+  `sum(header) - State - File == 0 mod 256` (EDK2 `VerifyHeaderChecksum`).
+  (Union IntegrityCheck: byte16=Header, byte17=File — ini yang sempat tertukar.)
+- Image `boot-tissot-debug-keyfix43-config-fv-fixed.img` 6.010.880 B, sha256
+  `c11815419a91b9733a36fccff3e5f451af4cb2b71cbc5ede6074e4962f55e06f`.
+  Verifikasi: 59 FFS, FFS terakhir type 0x2/state 0xf8/checksum valid (verify 0),
+  FvLength = len-8, LZMA 0x56a65e < 0x56be38, FV checksum valid.
+- keyfix43 sudah di-boot. Menunggu hasil.
+
+## Update 21:00–21:20 — keyfix44: akar config akhirnya ketemu (UI section)
+
+- Screenshot Logger Viewer keyfix43 dibaca: `conf: no logfs or esp found`,
+  `conf: no default config save path`, `prober: found UEFI Shell at
+  /shell.efi from part 1`, `prober: 1 items found`. Tidak ada baris `loaded`.
+- `confd/uefi.c`: static config = `\simpleinit.static.uefi.cfg` (include dari
+  semua volume), dynamic = `\simpleinit.uefi.cfg` (butuh volume writable →
+  gagal karena BlockIo read-only). Jadi file ESP tidak akan pernah dipakai.
+- `FvSimpleFileSystemDxe` memakai UI section sebagai nama file. FFS keyfix43
+  hanya RAW → tidak dikenal sebagai config. Upstream FDF memakai
+  `FILE FREEFORM 4b0364cf-... { RAW; UI = "simpleinit.static.uefi.cfg" }`;
+  msm8953.fdf tidak memilikinya.
+- Script baru `02-scripts/inject_bootfix_ffs.py` menanam 2 FFS RAW+UI ke
+  keyfix41: `simpleinit.static.uefi.cfg` (override continue + by_gpt_guid ESP)
+  dan `startup.nsh` (fallback coba fs0:..fs9:\EFI\Microsoft\Boot\bootmgfw.efi).
+- Image `keyfix44` sha256
+  `5351e02cb629d1d5dbf42ba7b5200d144db70685a621e247ca267ac98e4119f0`,
+  60 FFS, checksum/LZMA valid. Sudah di-`fastboot boot` (device di fastboot).
+- §22 ditambahkan ke MEMORY.md. File baru: `04-woa/simpleinit.static.uefi.cfg`,
+  `04-woa/startup.nsh`.
+
+## Update 20:46 — keyfix44 MASIH masuk shell, handoff Claude diregen
+
+- User konfirmasi keyfix44 masih masuk EFI Shell. Belum ada screenshot Logger
+  Viewer dari keyfix44. Dugaan berikutnya: konfigurasi terbaca tapi ESP tidak
+  bisa diakses UEFI (prober hanya melihat shell.efi dari FV).
+- `04-woa/HANDOFF_FOR_CLAUDE.txt` diregenerasi (115 KB, jauh di bawah limit
+  30 MB): prompt lengkap + MEMORY.md + log harian + 2 file config + script
+  `inject_bootfix_ffs.py` + riwayat sha256 keyfix41..44. User akan mengirim
+  image keyfix44 ke Claude terpisah.
+
+## Update 21:05 — lanjut di sesi ini: keyfix45 diagnostic
+
+- User minta lanjut dulu sebelum handoff. Saya build keyfix45 (verbose log)
+  untuk menjawab apakah config statis terbaca dan kenapa `winpe` tidak resolve.
+- `inject_bootfix_ffs.py` diparameterisasi via env `TISSOT_OUT`,
+  `TISSOT_STATIC_CFG`, `TISSOT_STARTUP_NSH`.
+- File baru `04-woa/simpleinit.diag.uefi.cfg`:
+  `logger.min_level = "verbose"`, `logger.use_console = false` + override
+  continue sama. `logger_init()` dipanggil SESUDAH `confd_init()` di
+  `uefimain.c:post_main()`, jadi setting ini berlaku.
+- File baru `04-woa/startup-diag.nsh`: `map -r`, `ls fs0:`..`fs4:`, lalu
+  coba bootmgfw.efi di masing-masing.
+- Image `keyfix45` sha256
+  `ad9cd9edbbb8eeb210519bef97b3a18664e207b28cc3263e310ec07e7bd50b10`,
+  60 FFS, LZMA 0x569e08 < 0x56be38. Sudah di-`fastboot boot`.
+- Validasi offline GPT/MBR dari `04-woa/gpt-current.bin`:
+  **MBR = protective standar** (0xEE, start 1, size 122142719) — teori hybrid
+  MBR gugur. Header CRC GPT `0x53149b1b` cocok, entry array CRC
+  `0xf07570e9` cocok, 128 entri × 128 B, p52 esp type EF00 GUID
+  `4a99d0a3-...` start 58593281 end 59596799. Jadi GPT sehat; masalah bukan
+  di tabel partisi.
+- Menunggu screenshot Logger Viewer keyfix45: baris verbose dari `locate.c`
+  (`found N handles in protocol ...`, `try match handle ... match N state ...`)
+  akan menentukan apakah ESP benar-benar tidak punya PartitionInfo/
+  SimpleFileSystem atau cuma locate yang salah.
+
+## Update 21:40 — keyfix45 = bukti tidak ada volume disk; keyfix46 diag dibuat
+
+- Screenshot keyfix45 dibaca: log IDENTIK dengan keyfix43
+  (`no logfs or esp found`, `no default config save path`,
+  `found UEFI Shell at /shell.efi from part 1`, `1 items found`).
+  Verbose tidak berpengaruh karena default level sudah DEBUG dan
+  `confd_init()` jalan sebelum `logger_init()`.
+- Bukti keras: `try_default()` menolak volume readonly / tanpa FILES, jadi
+  `no default config save path` = TIDAK ADA volume writable ber-FAT.
+  `part 1` di prober = index 0-based -> 0=FVMAIN_COMPACT, 1=FvMain.
+  **ESP p52 tidak pernah muncul sebagai volume UEFI.** Semua percobaan
+  config/efi_file/by_file di keyfix42..45 memang mustahil berhasil.
+- FvMain keyfix45 punya 60 FFS dan rantai eMMC LENGKAP (TissotSdccDxe,
+  NonDiscoverablePciDeviceDxe, SdMmcPciHcDxe, EmmcDxe, DiskIoDxe,
+  PartitionDxe, Fat). Jadi ini kegagalan runtime, bukan FDF.
+- Tool baru: `02-scripts/ffs_names.py` (FFS + UI name),
+  `02-scripts/check_emmc_chain.py` (cek rantai driver; GUID DiskIoDxe /
+  PartitionDxe sudah dikoreksi).
+- Temuan penting: FvMain **tidak** punya `ArmPciCpuIo2Dxe` -> tidak ada
+  `EFI_CPU_IO2_PROTOCOL` -> `mm -mmio` gagal. Pakai `dmem` (load langsung).
+- keyfix46 dibuat: `02-scripts/inject_diag_ffs.py` +
+  `04-woa/simpleinit.diag46.cfg` + `04-woa/startup-diag46.nsh`.
+  startup.nsh ditanam di FvMain DAN FVMAIN_COMPACT.
+  Image `boot-tissot-debug-keyfix46-diag.img`, sha256
+  `352f9ec7b11e21e275004f9de84997282980d6ef7beb5f3adc713e60ed3b1ea1`.
+  Verifikasi struktur lolos (checksum FV 0, LZMA 0x56ab48 < 0x56be38,
+  62 FFS, rantai eMMC missing=0).
+- User harus pilih entry **"UEFI Shell on #1"** (bukan Continue Boot) supaya
+  startup.nsh ketemu.
+
+## Update 22:00 — keyfix46 gagal jalankan startup.nsh; keyfix47 LoadOptions
+
+- Screenshot keyfix46: shell hanya FS0 `MemoryMapped(0xB,0xC8000000,
+  0xCC3FFFFF)` (FvMain hasil dekompresi) dan FS1 `MemoryMapped(0xB,
+  0xCE000000,0xCFFFFFFF)` (FD). Tidak ada volume eMMC. Countdown
+  `Press ESC in 1 seconds to skip startup.nsh` tampil, lalu langsung
+  `Shell>` -> startup.nsh TIDAK ketemu (shell di-load BDS dari FvFile,
+  `GetMapFromDevicePath` NULL + env `path` kosong).
+- keyfix47: override `boot.configs.continue` jadi mode efi dengan
+  `efi_fv_guid = 7c04a583-...` (Shell) dan
+  `options = "FS0:\\startup.nsh"`, `options_widechar = true`.
+  `Shell.c:1306` + `GetOperationType()` menjalankan .nsh langsung lewat
+  LoadOptions tanpa LocateStartupScript.
+- `inject_diag_ffs.py` sekarang baca TISSOT_STATIC_CFG /
+  TISSOT_STARTUP_NSH / TISSOT_OUT dari environment.
+- Image `boot-tissot-debug-keyfix47-diag.img`, sha256
+  `437508eef2b0f9003c11e0b8b3fe3aeef0b56d98d361840e981d7a33ea5cd90c`,
+  verifikasi struktur lolos.
+- Catatan: `ContainsSplit()` Shell hanya mengenali `|`, bukan `;`.
+  Jadi jangan pakai `;` untuk merangkai perintah di LoadOptions.
+
+## Update 22:10 — keyfix47 menu tak berubah; keyfix48 auto-default
+
+- User: "menu diag47-emmc prob g muncul di boot menu". Override
+  `boot.configs.continue` dari static cfg tidak terlihat di menu.
+- keyfix48: config BARU `boot.configs.diag47` + `boot.default="diag47"`
+  supaya probe jalan otomatis via auto-boot (`bootmenu_load` memakai
+  boot.default), tidak bergantung pada menu.
+- Image `boot-tissot-debug-keyfix48-diag.img`, sha256
+  `bfc390e531a9d63681119038625b88960b91107b40aa5e10a443ccaf17dc3803`;
+  verifikasi struktur + rantai eMMC lolos.
+- Kalau masih gagal: minta screenshot menu + Logger Viewer untuk
+  memastikan apakah static config terbaca sama sekali.
+
+=== simpleinit.diag48.cfg ===
+# SimpleInit STATIC config -- keyfix48 (eMMC diagnostic, auto-default).
+#
+# keyfix47 did not change the visible menu entry.  Instead of relying on
+# overriding the built-in `continue` config, create a SEPARATE config and
+# make it the default.  boot_init_configs() only writes boot.default when
+# it is not already TYPE_STRING, so a static value wins and the probe runs
+# automatically after SimpleInit's boot-menu timeout -- no navigation and
+# no menu visibility required.
+#
+# Launch chain:
+#   boot.default -> diag47 -> run_boot_efi()
+#   locate_fv_guid() targets FFS 7c04a583-... (Shell) directly
+#   extra.options = FS0:\startup.nsh  -> Shell.c:1306 RunShellCommand()
+#   GetOperationType() treats *.nsh as Script_File_Name, so the script
+#   executes without LocateStartupScript().
+
+logger.min_level = "verbose"
+logger.use_console = false
+
+boot.configs.diag47.mode = "efi"
+boot.configs.diag47.desc = "ZZ DIAG47 eMMC PROBE"
+boot.configs.diag47.show = true
+boot.configs.diag47.enabled = true
+boot.configs.diag47.extra.efi_fv_guid = "7c04a583-9e3e-4f1c-ad65-e05268d0b4d1"
+boot.configs.diag47.extra.options = "FS0:\\startup.nsh"
+boot.configs.diag47.extra.options_widechar = true
+
+boot.default = "diag47"
+boot.second = "continue"
+
+# Keep the old override too, in case this static file does load and the
+# user chooses Continue Boot manually.
+boot.configs.continue.mode = "efi"
+boot.configs.continue.desc = "DIAG47 - eMMC probe"
+boot.configs.continue.show = true
+boot.configs.continue.enabled = true
+boot.configs.continue.extra.efi_fv_guid = "7c04a583-9e3e-4f1c-ad65-e05268d0b4d1"
+boot.configs.continue.extra.options = "FS0:\\startup.nsh"
+boot.configs.continue.extra.options_widechar = true
+
+boot.uefi_probe = true
+
+=== startup-diag46.nsh ===
+# TISSOT keyfix46 -- eMMC / BlockIo diagnostic.
+#
+# Embedded twice: once in FvMain, once in FVMAIN_COMPACT.  The UEFI Shell
+# looks for startup.nsh in the directory Shell.efi was loaded from
+# (Shell.c: LocateStartupScript -> GetMapFromDevicePath(ImageDevPath)), so
+# a copy in each firmware volume covers fs0: and fs1:.
+#
+# The phone only exposes VOL_UP / VOL_DOWN / POWER(Enter) as ConIn and no
+# command here supports paging, so the whole report has to fit one screen.
+#
+# Two deliberate choices:
+#  * "dh -p" gets a raw GUID, not a protocol name.  Names go through
+#    GetGuidFromStringName(), which needs the HII name table; a GUID is
+#    parsed directly by ConvertStrToGuid() and cannot miss.
+#      BlockIo  964E5B21-6459-11D2-8E39-00A0C969723B
+#      DiskIo   CE345171-BA0B-11D2-8E4F-00A0C969723B
+#  * MMIO is read with "dmem", not "mm -mmio".  "mm -mmio" needs
+#    EFI_CPU_IO2_PROTOCOL, and this firmware volume has no
+#    ArmPciCpuIo2Dxe, so that protocol does not exist.  "dmem" without
+#    -mmio is a plain load from the identity-mapped address, which works.
+
+echo
+echo ==TISSOT-DIAG-46==
+echo
+echo [1] BlockIo handles -- empty means no eMMC disk at all
+dh -p 964E5B21-6459-11D2-8E39-00A0C969723B
+echo
+echo [2] DiskIo handles -- 1 = whole disk only, 2+ = partitions found
+dh -p CE345171-BA0B-11D2-8E4F-00A0C969723B
+echo
+echo [3] SDHCI1 registers at 0x07824900
+echo   24: PRESENT_STATE(4) HOSTCTL(1) POWER(1) GAP(1) WAKE(1)
+echo       CLOCK(2) TIMEOUT(1) SWRST(1) NORINT(2) ERRINT(2)
+dmem 0x07824924 0x10
+echo   40: CAPABILITIES low(4) high(4)
+dmem 0x07824940 0x08
+echo   FC: SLOTINT(2) VERSION(2)
+dmem 0x078249FC 0x04
+echo
+echo ==END-DIAG-46==
+
+=== inject_diag_ffs.py ===
+"""Build keyfix46: diagnostics for the eMMC bring-up, embedded in both FVs.
+
+Why this image exists
+---------------------
+keyfix41..45 all produced the SAME SimpleInit log:
+
+    conf: no logfs or esp found
+    conf: no default config save path
+    prober: found UEFI Shell at /shell.efi from part 1
+    prober: 1 items found
+
+`confd_init()` (confd/uefi.c) only warns "no logfs or esp found" when
+fsvol_lookup_by_part_label("logfs") and ("esp") both fail, and it only
+warns "no default config save path" when the final
+
+    for (i = 0; vs[i]; i++) if (try_default(vs[i])) break;
+
+never succeeds -- i.e. NOT ONE enumerated volume is a writable,
+file-backed volume.  The prober then finds exactly one item, in volume
+index 1, and that item is the FV's own Shell.  Index 0 is FVMAIN_COMPACT.
+
+Conclusion: the two firmware volumes are the ONLY volumes in the system.
+The ESP never exists as a UEFI volume, so every config / efi_file /
+by_file experiment in keyfix42..45 was aimed at a partition the firmware
+cannot see at all.
+
+This image therefore stops guessing and measures.  It embeds:
+  simpleinit.static.uefi.cfg  -> verbose logger, no continue override
+  startup.nsh                 -> shell script: dh -p BlockIo, drivers,
+                                 map -r, then a raw SDHCI register dump
+and it puts startup.nsh in BOTH firmware volumes so the shell finds it
+whichever volume it was launched from.
+
+Usage: python inject_diag_ffs.py [base.img]
+"""
+import hashlib
+import lzma
+import os
+import struct
+import sys
+import uuid
+import zlib
+
+DL = r"C:\Users\Administrator\Downloads"
+ROOT = r"C:\Users\Administrator\Desktop\tissot-uefi-backup"
+
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+    DL, "boot-tissot-debug-keyfix41-bootmenu.img")
+OUT = os.environ.get("TISSOT_OUT",
+                     os.path.join(DL, "boot-tissot-debug-keyfix46-diag.img"))
+
+STATIC_CFG = os.environ.get(
+    "TISSOT_STATIC_CFG",
+    os.path.join(ROOT, "04-woa", "simpleinit.diag46.cfg"))
+STARTUP_NSH = os.environ.get(
+    "TISSOT_STARTUP_NSH",
+    os.path.join(ROOT, "04-woa", "startup-diag46.nsh"))
+
+FV_IMAGE_GUID = "9e21fd93-9c72-4c15-8c4b-e77f1db2d792"
+LZMA_GUID = "ee4e5898-3914-4259-9d6e-dc7bd79403cf"
+
+# GUIDs. 4b0364cf-... is the one upstream sdm845.fdf uses for the static
+# config, so keep it. The two startup.nsh copies need distinct GUIDs
+# because they live in different volumes.
+CFG_GUID = "4b0364cf-1c5b-47aa-9073-d7b5039ce49b"
+NSH_FVMAIN_GUID = "a1b2c3d4-1111-2222-3333-444455556666"
+NSH_COMPACT_GUID = "b2c3d4e5-2222-3333-4444-555566667777"
+
+
+def align4(b):
+    return bytes(b) + b"\x00" * ((-len(b)) % 4)
+
+
+def section(kind, payload):
+    n = len(payload) + 4
+    return bytes([n & 0xFF, (n >> 8) & 0xFF, (n >> 16) & 0xFF, kind]) + align4(payload)
+
+
+def make_ffs(guid, data, ui_name):
+    """FREEFORM FFS with RAW section + UI section and valid EDK2 checksums."""
+    raw = section(0x01, data)                                      # EFI_SECTION_RAW
+    ui = section(0x15, ui_name.encode("utf-16-le") + b"\x00\x00")   # EFI_SECTION_UI
+    body = raw + ui
+    size = 24 + len(body)
+    ffs = bytearray(uuid.UUID(guid).bytes_le)
+    ffs += bytes([0x00, 0xAA, 0x02, 0x00])                         # hdrchk, filechk, type, attr
+    ffs += bytes([size & 0xFF, (size >> 8) & 0xFF, (size >> 16) & 0xFF, 0xF8])
+    ffs += body
+    ffs[16] = 0
+    ffs[16] = (-(sum(ffs[:24]) - ffs[23] - ffs[17])) & 0xFF
+    ffs += b"\xff" * ((-len(ffs)) % 8)
+    assert (sum(ffs[:24]) - ffs[23] - ffs[17]) % 256 == 0
+    return bytes(ffs)
+
+
+def crlf(path):
+    return open(path, "rb").read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+
+
+def find_fv(data, start=0):
+    pos = data.find(b"_FVH", start)
+    if pos < 0:
+        raise SystemExit("no FV header")
+    return pos - 0x28
+
+
+def fv_len(data, base):
+    return struct.unpack_from("<Q", data, base + 0x20)[0]
+
+
+def iter_ffs(data, base, length):
+    p = base + struct.unpack_from("<H", data, base + 0x30)[0]
+    end = base + length
+    while p + 24 <= end and p + 24 <= len(data):
+        name = data[p:p + 16]
+        ftype = data[p + 18]
+        size = struct.unpack_from("<I", data, p + 20)[0] & 0xFFFFFF
+        if size < 24 or p + size > end or p + size > len(data):
+            return
+        if not (name == b"\xff" * 16 and ftype == 0xFF):
+            yield p, str(uuid.UUID(bytes_le=bytes(name))), ftype, size
+        p = (p + size + 7) & ~7
+
+
+def fix_fv_header(data, base, length):
+    """Write FvLength and recompute the header checksum."""
+    struct.pack_into("<Q", data, base + 0x20, length)
+    hlen = struct.unpack_from("<H", data, base + 0x30)[0]
+    struct.pack_into("<H", data, base + 0x32, 0)
+    total = 0
+    for i in range(0, hlen, 2):
+        total += struct.unpack_from("<H", data, base + i)[0]
+    struct.pack_into("<H", data, base + 0x32, (0x10000 - (total & 0xFFFF)) & 0xFFFF)
+    total = 0
+    for i in range(0, hlen, 2):
+        total += struct.unpack_from("<H", data, base + i)[0]
+    assert (total & 0xFFFF) == 0, "FV header checksum invalid"
+
+
+def append_ffs(data, base, length, blobs):
+    """Append FFS blobs after the last existing file; return new length."""
+    entries = list(iter_ffs(data, base, length))
+    pos = max(o + s for o, _, _, s in entries)
+    pos = (pos + 7) & ~7
+    for blob in blobs:
+        if len(data) < pos + len(blob):
+            data.extend(b"\xff" * (pos + len(blob) - len(data)))
+        data[pos:pos + len(blob)] = blob
+        pos = (pos + len(blob) + 7) & ~7
+    if len(data) < pos:
+        data.extend(b"\xff" * (pos - len(data)))
+    return pos
+
+
+def main():
+    print("base:", SRC)
+    raw = open(SRC, "rb").read()
+    assert raw[:8] == b"ANDROID!"
+    page = struct.unpack_from("<I", raw, 36)[0]
+    ksize = struct.unpack_from("<I", raw, 8)[0]
+    rsize = struct.unpack_from("<I", raw, 16)[0]
+
+    zs = zlib.decompressobj(31)
+    payload = zs.decompress(raw[page:page + ksize]) + zs.flush()
+    trailer = zs.unused_data
+    assert len(payload) == 0x2000090, hex(len(payload))
+    assert len(trailer) == 269968, hex(len(trailer))
+    fd = bytearray(payload[0x90:0x90 + 0x2000000])
+
+    # ---- 1. FVMAIN_COMPACT: append startup.nsh -------------------------
+    cbase = find_fv(fd)
+    clen = fv_len(fd, cbase)
+    print(f"FVMAIN_COMPACT base=0x{cbase:x} len=0x{clen:x}")
+    nsh = make_ffs(NSH_COMPACT_GUID, crlf(STARTUP_NSH), "startup.nsh")
+    cend = append_ffs(fd, cbase, clen, [nsh])
+    assert cend <= clen, "FVMAIN_COMPACT has no room"
+    fix_fv_header(fd, cbase, clen)
+    print(f"  + startup.nsh (compact) 0x{len(nsh):x} B, ends 0x{cend:x}")
+
+    # ---- 2. decompress FvMain -----------------------------------------
+    lz = None
+    for off, g, t, s in iter_ffs(fd, cbase, clen):
+        if g.lower() == FV_IMAGE_GUID:
+            body = off + 24
+            sec = struct.unpack_from("<I", fd, body)[0] & 0xFFFFFF
+            if str(uuid.UUID(bytes_le=bytes(fd[body + 4:body + 20]))).lower() == LZMA_GUID:
+                lz = (body + 24, sec - 0x18)
+            break
+    assert lz, "LZMA section not found"
+    lstart, budget = lz
+    usize = struct.unpack_from("<Q", fd, lstart + 5)[0]
+    fv = bytearray(lzma.LZMADecompressor(format=lzma.FORMAT_ALONE).decompress(
+        bytes(fd[lstart:lstart + budget]), max_length=usize))
+    mbase = find_fv(fv)
+    mlen = fv_len(fv, mbase)
+    print(f"FvMain base=0x{mbase:x} len=0x{mlen:x}")
+
+    # ---- 3. FvMain: static config + startup.nsh -----------------------
+    blobs = [
+        make_ffs(CFG_GUID, crlf(STATIC_CFG), "simpleinit.static.uefi.cfg"),
+        make_ffs(NSH_FVMAIN_GUID, crlf(STARTUP_NSH), "startup.nsh"),
+    ]
+    mend = append_ffs(fv, mbase, mlen, blobs)
+    fix_fv_header(fv, mbase, mend)
+    print(f"  + static cfg 0x{len(blobs[0]):x} B")
+    print(f"  + startup.nsh 0x{len(blobs[1]):x} B")
+    print(f"  FvMain now 0x{mend:x}")
+
+    # ---- 4. recompress -------------------------------------------------
+    filters = [{"id": lzma.FILTER_LZMA1, "dict_size": 1 << 24,
+                "lc": 3, "lp": 0, "pb": 2,
+                "mode": lzma.MODE_NORMAL, "nice_len": 273,
+                "mf": lzma.MF_BT4, "depth": 0}]
+    comp = bytearray(lzma.compress(bytes(fv), format=lzma.FORMAT_ALONE,
+                                   filters=filters))
+    struct.pack_into("<Q", comp, 5, len(fv))
+    print(f"LZMA 0x{len(comp):x} of 0x{budget:x}")
+    assert len(comp) <= budget, "LZMA does not fit"
+    fd[lstart:lstart + budget] = bytes(comp) + b"\xff" * (budget - len(comp))
+
+    # ---- 5. repack boot.img -------------------------------------------
+    co = zlib.compressobj(9, zlib.DEFLATED, -15)
+    body = bytes(payload[:0x90]) + bytes(fd)
+    gz = (b"\x1f\x8b\x08\x00" + struct.pack("<I", 0x6B079ADA) + b"\x00\x03"
+          + co.compress(body) + co.flush()
+          + struct.pack("<II", zlib.crc32(body) & 0xFFFFFFFF,
+                        len(payload) & 0xFFFFFFFF))
+    new_kern = gz + trailer
+    hdr = bytearray(raw[:page])
+    struct.pack_into("<I", hdr, 8, len(new_kern))
+    out = bytearray(hdr) + new_kern
+    while len(out) % page:
+        out.append(0)
+    ram_off = page + ((ksize + page - 1) // page) * page
+    out += raw[ram_off:ram_off + rsize]
+    while len(out) % page:
+        out.append(0)
+
+    open(OUT, "wb").write(out)
+    print("\nwrote", OUT, len(out))
+    print("sha256", hashlib.sha256(out).hexdigest())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+=== ffs_names.py ===
+#!/usr/bin/env python3
+"""List FFS entries in a tissot boot image FvMain with their UI section names.
+
+Usage: python ffs_names.py <boot.img>
+"""
+import lzma
+import struct
+import sys
+import uuid
+import zlib
+
+LZMA_GUID = "ee4e5898-3914-4259-9d6e-dc7bd79403cf"
+FV_IMAGE_GUID = "9e21fd93-9c72-4c15-8c4b-e77f1db2d792"
+
+
+def find_fv(data, start=0):
+    pos = data.find(b"_FVH", start)
+    if pos < 0:
+        return None, None
+    base = pos - 0x28
+    return base, struct.unpack_from("<Q", data, base + 0x20)[0]
+
+
+def iter_ffs(data, base, length):
+    hdr = struct.unpack_from("<H", data, base + 0x30)[0]
+    p = base + hdr
+    end = base + length
+    while p + 24 <= end and p + 24 <= len(data):
+        name = data[p:p + 16]
+        ftype = data[p + 18]
+        size = struct.unpack_from("<I", data, p + 20)[0] & 0xFFFFFF
+        if size < 24 or p + size > end:
+            return
+        if not (name == b"\xff" * 16 and ftype == 0xFF):
+            yield p, name, ftype, size
+        p = (p + size + 7) & ~7
+
+
+def ui_name(data, off, size):
+    """Walk the section stream of one FFS and return its UI section text."""
+    p = off + 24
+    end = off + size
+    while p + 4 <= end:
+        n = struct.unpack_from("<I", data, p)[0]
+        ssize = n & 0xFFFFFF
+        stype = (n >> 24) & 0xFF
+        if ssize < 4 or p + ssize > end:
+            return None
+        if stype == 0x15:  # EFI_SECTION_USER_INTERFACE
+            raw = data[p + 4:p + ssize]
+            try:
+                return raw.decode("utf-16-le").split("\x00")[0]
+            except UnicodeDecodeError:
+                return None
+        p = (p + ssize + 3) & ~3
+    return None
+
+
+def main(path):
+    raw = open(path, "rb").read()
+    page = struct.unpack_from("<I", raw, 36)[0]
+    ksize = struct.unpack_from("<I", raw, 8)[0]
+    zs = zlib.decompressobj(31)
+    payload = zs.decompress(raw[page:page + ksize]) + zs.flush()
+    fd = payload[0x90:0x90 + 0x2000000]
+    base, length = find_fv(fd)
+
+    for off, name, ftype, size in iter_ffs(fd, base, length):
+        if str(uuid.UUID(bytes_le=bytes(name))).lower() == FV_IMAGE_GUID:
+            body = off + 24
+            sec = struct.unpack_from("<I", fd, body)[0] & 0xFFFFFF
+            lz = body + 24
+            usize = struct.unpack_from("<Q", fd, lz + 5)[0]
+            dec = lzma.LZMADecompressor(format=lzma.FORMAT_ALONE)
+            fvmain = dec.decompress(fd[lz:lz + sec - 0x18], max_length=usize)
+            break
+
+    mb, ml = find_fv(fvmain)
+    rows = []
+    for off, name, ftype, size in iter_ffs(fvmain, mb, ml):
+        g = str(uuid.UUID(bytes_le=bytes(name)))
+        rows.append((off, g, ftype, size, ui_name(fvmain, off, size)))
+
+    print(f"{len(rows)} FFS in FvMain\n")
+    print(f"{'offset':>9}  {'type':>4}  {'size':>7}  {'guid':38}  name")
+    for off, g, t, s, n in rows:
+        print(f"0x{off:07x}  0x{t:02x}  0x{s:06x}  {g}  {n or ''}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))
+
+=== check_emmc_chain.py ===
+#!/usr/bin/env python3
+"""Verify the eMMC bring-up driver chain is present in a tissot boot image.
+
+Usage: python check_emmc_chain.py <boot.img>
+
+Layout of a tissot UEFI boot.img (header v0, page 0x800):
+  0x0000  boot_img_hdr (1 page)
+  0x0800  gzip(payload)  payload = 0x90-byte prefix + 0x2000000 FD
+  ....    DTB trailer (269968 bytes) as the gzip unused_data
+
+FD -> FVMAIN_COMPACT -> FILE FV_IMAGE -> GUIDed LZMA -> real FvMain.
+"""
+import lzma
+import struct
+import sys
+import uuid
+import zlib
+
+LZMA_GUID = "ee4e5898-3914-4259-9d6e-dc7bd79403cf"
+FV_IMAGE_GUID = "9e21fd93-9c72-4c15-8c4b-e77f1db2d792"
+
+CHAIN = {
+    "TissotSdccDxe":               "9f2c1b6d-4a85-4e31-9d77-0c1f2a3b4e55",
+    "NonDiscoverablePciDeviceDxe": "71fd84cd-353b-464d-b7a4-6ea7b96995cb",
+    "SdMmcPciHcDxe":               "8e325979-3fe1-4927-aae2-8f5c4bd2af0d",
+    "EmmcDxe":                     "2145f72f-e6f1-4440-a828-59dc9aab5f89",
+    "TissotKeyDxe":                "8f6b2d41-0c7e-4a35-9d18-5f2a6b1c0e77",
+    "DiskIoDxe":                   "6b38f7b4-ad98-40e9-9093-aca2b5a253c4",
+    "PartitionDxe":                "1fa1f39e-feff-4aae-bd7b-38a070a3b609",
+    "FatDxe":                      "961578fe-b6b7-44c3-af35-6bc705cd2b1f",
+}
+
+
+def find_fv(data, start=0):
+    """Return (fv_base, fv_length) of the first _FVH header at/after start."""
+    pos = data.find(b"_FVH", start)
+    if pos < 0:
+        return None, None
+    base = pos - 0x28
+    if base < 0:
+        return None, None
+    return base, struct.unpack_from("<Q", data, base + 0x20)[0]
+
+
+def iter_ffs(data, base, length):
+    hdr = struct.unpack_from("<H", data, base + 0x30)[0]
+    p = base + hdr
+    end = base + length
+    while p + 24 <= end and p + 24 <= len(data):
+        name = data[p:p + 16]
+        ftype = data[p + 18]
+        size = struct.unpack_from("<I", data, p + 20)[0] & 0xFFFFFF
+        if size < 24 or p + size > end or p + size > len(data):
+            return
+        if not (name == b"\xff" * 16 and ftype == 0xFF):
+            yield p, name, ftype, size
+        p = (p + size + 7) & ~7
+
+
+def dump(data, base, length, title):
+    entries = list(iter_ffs(data, base, length))
+    print(f"== {title}: base=0x{base:x} FvLength=0x{length:x} "
+          f"FFS={len(entries)} ==")
+    for off, name, ftype, size in entries:
+        print(f"  0x{off:07x} {str(uuid.UUID(bytes_le=bytes(name)))} "
+              f"type=0x{ftype:02x} size=0x{size:x}")
+    return entries
+
+
+def main(path):
+    raw = open(path, "rb").read()
+    assert raw[:8] == b"ANDROID!", "not a boot.img"
+    page = struct.unpack_from("<I", raw, 36)[0]
+    ksize = struct.unpack_from("<I", raw, 8)[0]
+    zs = zlib.decompressobj(31)
+    payload = zs.decompress(raw[page:page + ksize]) + zs.flush()
+    print(f"page=0x{page:x} ksize=0x{ksize:x} payload=0x{len(payload):x} "
+          f"trailer=0x{len(zs.unused_data):x}")
+    fd = payload[0x90:0x90 + 0x2000000]
+    print(f"FD 0x{len(fd):x} bytes, _FVH at 0x{fd.find(b'_FVH'):x}")
+
+    base, length = find_fv(fd)
+    entries = dump(fd, base, length, "FVMAIN_COMPACT")
+
+    lz = None
+    for off, name, ftype, size in entries:
+        if str(uuid.UUID(bytes_le=bytes(name))).lower() == FV_IMAGE_GUID:
+            body = off + 24
+            sec = struct.unpack_from("<I", fd, body)[0] & 0xFFFFFF
+            g = str(uuid.UUID(bytes_le=fd[body + 4:body + 20])).lower()
+            if g == LZMA_GUID:
+                lz = (body + 24, sec - 0x18)
+            break
+    if lz is None:
+        print("LZMA payload not found")
+        return 1
+
+    start, budget = lz
+    usize = struct.unpack_from("<Q", fd, start + 5)[0]
+    dec = lzma.LZMADecompressor(format=lzma.FORMAT_ALONE)
+    fvmain = dec.decompress(fd[start:start + budget], max_length=usize)
+    print(f"\nFvMain decompressed 0x{len(fvmain):x} (declared 0x{usize:x})")
+
+    mbase, mlen = find_fv(fvmain)
+    mentries = dump(fvmain, mbase, mlen, "FvMain")
+    present = {str(uuid.UUID(bytes_le=bytes(n))).lower() for _, n, _, _ in mentries}
+
+    print("\n== eMMC / storage chain ==")
+    missing = 0
+    for label, g in CHAIN.items():
+        hit = g.lower() in present
+        missing += 0 if hit else 1
+        print(f"  {'OK     ' if hit else 'MISSING'} {label}")
+    print(f"\nmissing={missing}")
+    return 0 if missing == 0 else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

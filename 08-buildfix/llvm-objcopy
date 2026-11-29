@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# EDK2 RC/HII steps call "llvm-objcopy -I binary -B aarch64
+# --rename-section ...". Zig's objcopy rejects that GNU interface, so use the
+# real LLVM objcopy installed on this machine instead.
+exec "/c/Program Files/LLVM/bin/llvm-objcopy.exe" "$@"

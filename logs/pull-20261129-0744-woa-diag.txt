@@ -1,0 +1,94 @@
+===== WOA BOOT DIAG ===== 
+date=Sat 06/05/2021 time= 7:54:29.33 
+nt authority\system
+--- create account --- 
+The command completed successfully.
+
+net_user=0 
+The command completed successfully.
+
+localgroup=0 
+User name                    woa
+Full Name                    
+Comment                      
+User's comment               
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            6/5/2021 7:54:31 AM
+Password expires             7/17/2021 7:54:31 AM
+Password changeable          6/5/2021 7:54:31 AM
+Password required            Yes
+User may change password     Yes
+
+Workstations allowed         All
+Logon script                 
+User profile                 
+Home directory               
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *Administrators       *Users                
+Global Group memberships     *None                 
+The command completed successfully.
+
+--- autologon --- 
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+autologon_rc=0 
+--- finish setup state --- 
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+state_rc=0 
+--- readback Setup --- 
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup
+    CmdLine    REG_SZ    
+    OOBEInProgress    REG_DWORD    0x0
+    OsLoaderPath    REG_SZ    \
+    RespecializeCmdLine    REG_SZ    Sysprep\sysprep.exe /respecialize /quiet
+    RestartSetup    REG_DWORD    0x0
+    SetupPhase    REG_DWORD    0x0
+    SetupSupported    REG_DWORD    0x1
+    SetupType    REG_DWORD    0x0
+    SystemPartition    REG_SZ    \Device\HarddiskVolume52
+    SystemSetupInProgress    REG_DWORD    0x0
+    CloneTag    REG_MULTI_SZ    Sat Jun 05 14:19:02 2021
+    WorkingDirectory    REG_SZ    C:\Windows\Panther
+    SetupShutdownRequired    REG_DWORD    0x0
+    Respecialize    REG_DWORD    0x0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\BuildUpdate
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\DJOIN
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Pid
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\SetupCl
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Status
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Timers
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Status\SysprepStatus
+    GeneralizationState    REG_DWORD    0x7
+
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\State
+    ImageState    REG_SZ    IMAGE_STATE_COMPLETE
+
+--- heartbeat --- 
+hb 1  7:54:45.35 
+hb 2  7:54:45.88 
+hb 3  7:54:46.91 
+hb 4  7:54:47.55 
+hb 5  7:54:48.43 
+hb 6  7:54:48.88 
+--- end --- 
