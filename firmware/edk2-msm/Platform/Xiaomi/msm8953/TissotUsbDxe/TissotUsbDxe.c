@@ -24,6 +24,7 @@
 #include <Library/UefiLib.h>
 #include <Library/IoLib.h>
 #include <Library/DebugLib.h>
+#include <Library/PrintLib.h>
 #include <Library/NonDiscoverableDeviceRegistrationLib.h>
 #include <Protocol/GraphicsOutput.h>
 #include <Protocol/UsbIo.h>
@@ -113,7 +114,13 @@ STATIC CONST UINT32 mQusbInit[][2] = {
 #define SPMI_OBSRVR_BASE          0x02C00000UL
 #define SPMI_CNFG_BASE            0x0200A000UL
 #define SPMI_EE                   0
-#define SPMI_MAX_APID             512
+//
+// qcom,pmic-arb-max-peripherals = 0x100.  Jarak "chnls" (0x02400000) ke
+// "obsrvr" (0x02C00000) tepat 0x800000 byte, dan 0x100 * 0x8000 = 0x800000.
+// Jadi jendela per-APID memang 0x8000 dan jumlah APID memang 256.
+//
+#define SPMI_MAX_APID             0x100
+#define SPMI_APID_NONE            0xFFFF
 
 #define SPMI_ARB_CMD              0x00
 #define SPMI_ARB_STATUS           0x08
@@ -126,7 +133,7 @@ STATIC CONST UINT32 mQusbInit[][2] = {
 #define SPMI_ARB_STATUS_DROPPED   BIT3
 
 #define SPMI_ARB_OP_READ          15
-#define SPMI_ARB_OP_WRITE         14
+#define SPMI_ARB_OP_WRITE         16
 
 #define SPMI_CHAN_MAP_OFF(n)      (0x800 + 4 * (n))
 #define SPMI_CHAN_WINDOW(apid)    (0x8000 * (apid) + 0x1000 * SPMI_EE)
@@ -140,6 +147,11 @@ STATIC CONST UINT32 mQusbInit[][2] = {
 //   bat_if_base + CMD_CHG_REG (0x42) |= OTG_EN_BIT
 //
 #define PMI8940_SID               2
+#define PMI_CHGR_BASE             0x1000
+#define PMI_CHGR_CFG_REG          0x12
+#define PMI_CHG_EN_BIT            BIT7
+#define PMI_CHG_OTG_BIT           BIT0
+
 #define PMI_OTG_BASE              0x1100
 #define PMI_BAT_IF_BASE           0x1200
 #define PMI_SEC_ACCESS_OFF        0xD0
@@ -164,9 +176,40 @@ STATIC UINTN  mUsbIoCount = 0;
 STATIC BOOLEAN mPhyLock   = FALSE;
 STATIC BOOLEAN mCoreResetDone = FALSE;
 
-STATIC UINT16  mSpmiApid     = 0xFFFF;
-STATIC BOOLEAN mSpmiApidOk   = FALSE;
-STATIC UINT32  mSpmiStatus   = 0;
+//
+// CHGR (0x1000), DCDC (0x1100) dan BAT_IF (0x1200) adalah tiga peripheral
+// SPMI yang berbeda, jadi masing-masing punya PPID - dan karenanya APID -
+// sendiri:
+//
+//   0x1012 -> PPID 0x210   CHGR_CFG
+//   0x11F6 -> PPID 0x211   DCDC_OTG_TRIM6
+//   0x1242 -> PPID 0x212   BAT_IF CMD_CHG
+//
+// Versi sebelumnya hanya mencari SATU APID (untuk 0x1242) lalu memakainya
+// untuk semua alamat. Akibatnya tulis ke DCDC 0x11F6 mendarat di jendela
+// BAT_IF pada offset 0xF6, sehingga TR_ENB_SKIP tidak pernah terpasang,
+// boost langsung kena komparator over-current, dan 5 V tidak pernah keluar
+// walau CMD_CHG.OTG_EN terbaca menyala.
+//
+typedef struct {
+  UINT16  Ppid;
+  UINT16  Apid;
+} SPMI_APID_CACHE;
+
+#define SPMI_CACHE_SIZE 4
+
+STATIC SPMI_APID_CACHE mSpmiCache[SPMI_CACHE_SIZE];
+STATIC UINTN           mSpmiCacheCount = 0;
+STATIC UINT16          mSpmiApidChgr   = SPMI_APID_NONE;
+STATIC UINT16          mSpmiApidDcdc   = SPMI_APID_NONE;
+STATIC UINT16          mSpmiApidBatIf  = SPMI_APID_NONE;
+STATIC BOOLEAN         mSpmiApidOk     = FALSE;
+STATIC UINT32          mSpmiStatus     = 0;
+STATIC UINT32          mSpmiStaleStatus = 0;
+STATIC UINT8           mChgrCfgReg = 0;
+STATIC UINTN           mChgrStatus = 0xFFFFFFFF;
+STATIC UINTN   mTrim6Status = 0xFFFFFFFF;
+STATIC UINTN   mCmdChgStatus = 0xFFFFFFFF;
 STATIC BOOLEAN mOtgWriteOk   = FALSE;
 STATIC BOOLEAN mCmdChgValid  = FALSE;
 STATIC UINT8   mCmdChgReg    = 0;
@@ -309,17 +352,72 @@ DrawDiagnostics (
 
 STATIC
 VOID
+PrintReport (
+  VOID
+  )
+{
+  CHAR16  Buf[640];
+
+  if ((gST == NULL) || (gST->ConOut == NULL)) {
+    return;
+  }
+
+  UnicodeSPrint (
+    Buf, sizeof (Buf),
+    L"\r\n"
+    L"=== TissotUsbDxe report ===\r\n"
+    L" SPMI  : apid_ok=%d chgr=%d dcdc=%d batif=%d\r\n"
+    L"         stale=0x%x status=0x%x\r\n"
+    L" CHGR  : cfg=0x%02x rd=%x\r\n"
+    L" TRIM6 : status=%x read=0x%02x\r\n"
+    L" CMDCHG: status=%x otg_en=%d read=0x%02x\r\n"
+    L" DWC3  : gsnpsid=0x%08x gctl=0x%08x usbsts=0x%08x\r\n"
+    L" PHY   : status=0x%02x power=0x%02x usb_io=%d\r\n",
+    mSpmiApidOk, mSpmiApidChgr, mSpmiApidDcdc, mSpmiApidBatIf,
+    mSpmiStaleStatus, mSpmiStatus,
+    mChgrCfgReg, mChgrStatus,
+    mTrim6Status, mOtgTrim6,
+    mCmdChgStatus, mOtgWriteOk, mCmdChgReg,
+    mGsnpsid, mGctl, mUsbSts,
+    mPhyStatus, mPhyPower, mUsbIoCount
+    );
+
+  gST->ConOut->OutputString (gST->ConOut, Buf);
+}
+
+STATIC
+VOID
 EFIAPI
 DiagTimerNotify (
   IN EFI_EVENT  Event,
   IN VOID      *Context
   )
 {
-  // Paint for ~60 seconds, then stop so we do not fight the GUI forever.
-  if (mDiagTicks++ > 60) {
-    return;
+  mDiagTicks++;
+
+  // Driver ini punya depex TRUE, jadi dijalankan sangat awal - saat itu GOP
+  // biasanya belum ada dan DrawDiagnostics() tidak pernah jalan. Coba ulang
+  // tiap detik sampai console/framebuffer siap.
+  if (mGop == NULL) {
+    if (EFI_ERROR (gBS->LocateProtocol (&gEfiGraphicsOutputProtocolGuid,
+                                        NULL, (VOID **) &mGop))) {
+      mGop = NULL;
+    }
   }
-  DrawDiagnostics ();
+
+  if (mGop != NULL) {
+    DrawDiagnostics ();
+  }
+
+  // Laporan teks dicetak tiga kali supaya pasti terlihat, walau console baru
+  // siap beberapa detik setelah driver dijalankan.
+  if ((mDiagTicks == 3) || (mDiagTicks == 8) || (mDiagTicks == 15)) {
+    PrintReport ();
+  }
+
+  if (mDiagTicks > 60) {
+    gBS->SetTimer (mDiagTimer, TimerCancel, 0);
+  }
 }
 
 /**
@@ -414,24 +512,35 @@ InitDwc3Host (
 }
 
 /**
-  Resolve (sid, peripheral address) to the arbiter channel id.
+  Resolve a full SPMI address (sid + 16-bit register address) to its APID.
 
   pmic_arb_find_apid(): the APID map table lives in the "core" window and
   stores the PPID of every channel at bits [19:8].  An all-zero entry means
   the channel is not implemented on this PMIC.
+
+  PPID = (sid << 8) | (addr >> 8), i.e. one channel per 0x100-byte page, so
+  every peripheral needs its own lookup.  Results are memoised because the
+  scan is 256 MMIO reads and the boost path touches three pages repeatedly.
 **/
 STATIC
-BOOLEAN
-SpmiFindApid (
-  IN  UINT8   Sid,
-  IN  UINT16  Addr
+UINT16
+SpmiApidFor (
+  IN UINT8   Sid,
+  IN UINT16  Addr
   )
 {
-  UINT16 Ppid;
-  UINT16 Apid;
-  UINT32 Val;
+  UINT16  Ppid;
+  UINT16  Apid;
+  UINT32  Val;
+  UINTN   i;
 
   Ppid = SPMI_PPID (Sid, Addr);
+
+  for (i = 0; i < mSpmiCacheCount; i++) {
+    if (mSpmiCache[i].Ppid == Ppid) {
+      return mSpmiCache[i].Apid;
+    }
+  }
 
   for (Apid = 0; Apid < SPMI_MAX_APID; Apid++) {
     Val = MmioRead32 (SPMI_CORE_BASE + SPMI_CHAN_MAP_OFF (Apid));
@@ -439,12 +548,16 @@ SpmiFindApid (
       continue;
     }
     if (((Val >> 8) & 0xFFF) == Ppid) {
-      mSpmiApid = Apid;
-      return TRUE;
+      if (mSpmiCacheCount < SPMI_CACHE_SIZE) {
+        mSpmiCache[mSpmiCacheCount].Ppid = Ppid;
+        mSpmiCache[mSpmiCacheCount].Apid = Apid;
+        mSpmiCacheCount++;
+      }
+      return Apid;
     }
   }
 
-  return FALSE;
+  return SPMI_APID_NONE;
 }
 
 /**
@@ -463,14 +576,40 @@ SpmiWriteByte (
 {
   UINT32 Offset;
   UINT32 Cmd;
+  UINT16 Apid;
   UINTN  i;
 
-  if (!mSpmiApidOk) {
+  Apid = SpmiApidFor (PMI8940_SID, Addr);
+  if (Apid == SPMI_APID_NONE) {
     return EFI_NOT_FOUND;
   }
 
-  Offset = SPMI_CHAN_WINDOW (mSpmiApid);
-  Cmd    = ((UINT32) SPMI_ARB_OP_WRITE << 27) | ((UINT32) (Addr & 0xFF) << 4);
+  Offset = SPMI_CHAN_WINDOW (Apid);
+
+  //
+  // Status arbiter bersifat sticky di perangkat ini: bit DONE bisa tertinggal
+  // dari transaksi sebelumnya, dan W1C tidak selalu menghapusnya. Kalau DONE
+  // sudah terpasang sebelum perintah dikirim, polling akan langsung
+  // menyimpulkan "selesai" padahal perintahnya belum jalan - dan itulah yang
+  // membuat setiap tulis tampak sukses tapi tidak mengubah register apa pun.
+  //
+  mSpmiStaleStatus = MmioRead32 (SPMI_CHNLS_BASE + Offset + SPMI_ARB_STATUS);
+  if ((mSpmiStaleStatus & SPMI_ARB_STATUS_DONE) != 0) {
+    MmioWrite32 (SPMI_CHNLS_BASE + Offset + SPMI_ARB_STATUS, SPMI_ARB_STATUS_DONE);
+    gBS->Stall (50);
+  }
+
+  //
+  // Opcode tulis satu byte adalah 16, bukan 14.
+  //
+  //   14 = PMIC_ARB_OP_EXT_WRITE_LONG_BUFF
+  //   15 = PMIC_ARB_OP_READ
+  //   16 = PMIC_ARB_OP_WRITE
+  //
+  // Versi sebelumnya memakai 14 untuk "write". Itu juga sebabnya rantai
+  // boost VBUS di DXE tidak pernah berhasil.
+  //
+  Cmd = ((UINT32) SPMI_ARB_OP_WRITE << 27) | ((UINT32) (Addr & 0xFF) << 4);
 
   MmioWrite32 (SPMI_CHNLS_BASE + Offset + SPMI_ARB_WDATA0, (UINT32) Value);
   MmioWrite32 (SPMI_CHNLS_BASE + Offset + SPMI_ARB_CMD, Cmd);
@@ -501,13 +640,15 @@ SpmiReadByte (
 {
   UINT32 Offset;
   UINT32 Cmd;
+  UINT16 Apid;
   UINTN  i;
 
-  if (!mSpmiApidOk) {
+  Apid = SpmiApidFor (PMI8940_SID, Addr);
+  if (Apid == SPMI_APID_NONE) {
     return EFI_NOT_FOUND;
   }
 
-  Offset = SPMI_CHAN_WINDOW (mSpmiApid);
+  Offset = SPMI_CHAN_WINDOW (Apid);
   Cmd    = ((UINT32) SPMI_ARB_OP_READ << 27) | ((UINT32) (Addr & 0xFF) << 4);
 
   MmioWrite32 (SPMI_OBSRVR_BASE + Offset + SPMI_ARB_CMD, Cmd);
@@ -570,21 +711,39 @@ EnableVbusOtgBoost (
 {
   EFI_STATUS Status;
 
-  mSpmiApidOk = SpmiFindApid (PMI8940_SID, PMI_BAT_IF_BASE + PMI_CMD_CHG_REG);
+  mSpmiApidChgr  = SpmiApidFor (PMI8940_SID, PMI_CHGR_BASE + PMI_CHGR_CFG_REG);
+  mSpmiApidDcdc  = SpmiApidFor (PMI8940_SID, PMI_OTG_BASE + PMI_OTG_TRIM6);
+  mSpmiApidBatIf = SpmiApidFor (PMI8940_SID, PMI_BAT_IF_BASE + PMI_CMD_CHG_REG);
+
+  mSpmiApidOk = (mSpmiApidChgr  != SPMI_APID_NONE) &&
+                (mSpmiApidDcdc  != SPMI_APID_NONE) &&
+                (mSpmiApidBatIf != SPMI_APID_NONE);
+
   DEBUG ((DEBUG_INFO,
-          "TissotUsbDxe: SPMI ppid 0x%x -> apid %d (ok=%d)\n",
-          SPMI_PPID (PMI8940_SID, PMI_BAT_IF_BASE + PMI_CMD_CHG_REG),
-          mSpmiApid, mSpmiApidOk));
+          "TissotUsbDxe: SPMI apid chgr=%d dcdc=%d batif=%d (ok=%d)\n",
+          mSpmiApidChgr, mSpmiApidDcdc, mSpmiApidBatIf, mSpmiApidOk));
 
   if (!mSpmiApidOk) {
     return;
   }
+
+  //
+  // 0. CHGR_CFG dibaca saja, tidak ditulis.
+  //
+  // Versi sebelumnya menulis BIT0|BIT7 ke sini karena boost dianggap tidak
+  // aktif. Penyebab sebenarnya adalah APID yang salah (lihat catatan di atas),
+  // bukan CHGR_CFG. Menulis bit sembarangan ke konfigurasi charger berisiko,
+  // dan qpnp-smbcharger sendiri hanya butuh dua tulis di bawah ini.
+  //
+  Status = SpmiReadByte (&mChgrCfgReg, PMI_CHGR_BASE + PMI_CHGR_CFG_REG);
+  mChgrStatus = (UINTN) Status;
 
   // 1. Unlock the secured OTG block and stop pulse skipping.
   SpmiWriteByte (PMI_OTG_BASE + PMI_SEC_ACCESS_OFF, PMI_SEC_ACCESS_UNLOCK);
   Status = SpmiMaskedWrite (PMI_OTG_BASE + PMI_OTG_TRIM6,
                             PMI_OTG_TR_ENB_SKIP_BIT,
                             PMI_OTG_TR_ENB_SKIP_BIT);
+  mTrim6Status = (UINTN) Status;
   DEBUG ((DEBUG_INFO, "TissotUsbDxe: OTG_TRIM6 write -> %r\n", Status));
 
   // 2. Let the pulse-skip change settle before asking for the boost.
@@ -594,6 +753,7 @@ EnableVbusOtgBoost (
   Status = SpmiMaskedWrite (PMI_BAT_IF_BASE + PMI_CMD_CHG_REG,
                             PMI_OTG_EN_BIT,
                             PMI_OTG_EN_BIT);
+  mCmdChgStatus = (UINTN) Status;
   mOtgWriteOk = !EFI_ERROR (Status);
   DEBUG ((DEBUG_INFO, "TissotUsbDxe: CMD_CHG OTG_EN write -> %r\n", Status));
 
@@ -644,18 +804,18 @@ TissotUsbDxeEntryPoint (
           "TissotUsbDxe: RegisterNonDiscoverableMmioDevice(Xhci) -> %r\n",
           Status));
 
-  if (mGop != NULL) {
-    DrawDiagnostics ();
-    Status = gBS->CreateEvent (
-                    EVT_TIMER | EVT_NOTIFY_SIGNAL,
-                    TPL_CALLBACK,
-                    DiagTimerNotify,
-                    NULL,
-                    &mDiagTimer
-                    );
-    if (!EFI_ERROR (Status)) {
-      gBS->SetTimer (mDiagTimer, TimerPeriodic, 10000000);  // 1 s
-    }
+  // Timer diagnostik SELALU dibuat, bukan hanya kalau GOP sudah ada saat
+  // entry. Driver jalan sangat awal (depex TRUE) sehingga GOP biasanya belum
+  // siap; callback yang akan mencoba LocateProtocol lagi tiap detik.
+  Status = gBS->CreateEvent (
+                  EVT_TIMER | EVT_NOTIFY_SIGNAL,
+                  TPL_CALLBACK,
+                  DiagTimerNotify,
+                  NULL,
+                  &mDiagTimer
+                  );
+  if (!EFI_ERROR (Status)) {
+    gBS->SetTimer (mDiagTimer, TimerPeriodic, 10000000);  // 1 s
   }
 
   return EFI_SUCCESS;

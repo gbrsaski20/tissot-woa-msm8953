@@ -4,7 +4,7 @@
   JSONC|libs/json-c/JSONC.inf
   LuaLib|libs/lua/LuaLib.inf
   TSMLib|libs/libtsm/TSMLib.inf
-  UfdtLib|libs/libufdt/UfdtLib.inf
+  UfdtLib|GPLDrivers/Library/SimpleInit/libs/libufdt/UfdtLib.inf
   ZipLib|libs/libzip/ZipLib.inf
   MiniXML|libs/mxml/MiniXML.inf
   NanoSVG|libs/nanosvg/NanoSVG.inf
@@ -15,7 +15,7 @@
   HivexLib|libs/hivex/HivexLib.inf
   SimpleInitCompatible|libs/compatible/SimpleInitCompatible.inf
   SimpleInitGUI|src/gui/SimpleInitGUI.inf
-  SimpleInitLib|src/lib/SimpleInitLib.inf
+  SimpleInitLib|GPLDrivers/Library/SimpleInit/src/lib/SimpleInitLib.inf
   SimpleInitLua|src/lua/SimpleInitLua.inf
   SimpleInitBoot|src/boot/SimpleInitBoot.inf
   SimpleInitBootLinux|src/linux-boot/SimpleInitBootLinux.inf
@@ -35,7 +35,7 @@
   libs/json-c/JSONC.inf
   libs/lua/LuaLib.inf
   libs/libtsm/TSMLib.inf
-  libs/libufdt/UfdtLib.inf
+  GPLDrivers/Library/SimpleInit/libs/libufdt/UfdtLib.inf
   libs/libzip/ZipLib.inf
   libs/mxml/MiniXML.inf
   libs/nanosvg/NanoSVG.inf
@@ -46,7 +46,7 @@
   libs/hivex/HivexLib.inf
   libs/compatible/SimpleInitCompatible.inf
   src/gui/SimpleInitGUI.inf
-  src/lib/SimpleInitLib.inf
+  GPLDrivers/Library/SimpleInit/src/lib/SimpleInitLib.inf
   src/lua/SimpleInitLua.inf
   src/boot/SimpleInitBoot.inf
   src/linux-boot/SimpleInitBootLinux.inf

@@ -26,6 +26,7 @@
   UefiLib
   IoLib
   DebugLib
+  PrintLib
   MemoryAllocationLib
   NonDiscoverableDeviceRegistrationLib
 

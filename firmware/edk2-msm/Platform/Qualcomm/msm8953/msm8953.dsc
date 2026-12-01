@@ -64,6 +64,6 @@ DEFINE USE_SIMPLEINIT = 0
   SerialPortLib|$(SERIAL_PORT_LIB)
   # PrePi and the DT loader need UFDT; keep this small lib without pulling in
   # the whole SimpleInit GUI stack.
-  UfdtLib|libs/libufdt/UfdtLib.inf
-  SimpleInitLib|src/lib/SimpleInitLib.inf
-  SimpleInitCompatible|libs/compatible/SimpleInitCompatible.inf
+  UfdtLib|GPLDrivers/Library/SimpleInit/libs/libufdt/UfdtLib.inf
+  SimpleInitLib|GPLDrivers/Library/SimpleInit/src/lib/SimpleInitLib.inf
+  SimpleInitCompatible|GPLDrivers/Library/SimpleInit/libs/compatible/SimpleInitCompatible.inf

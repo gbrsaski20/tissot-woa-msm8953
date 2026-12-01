@@ -1,0 +1,96 @@
+Riset touch PEP0/qcpep — 2026-11-29
+=====================================
+
+Kesimpulan cepat
+----------------
+keyfix92/95/96 hang saat TSC1 diberi resource I2C, walau HID TSC1/IC13
+sudah diganti dummy. Artinya hang bukan dari driver FocalTechTouch atau
+qci2c850, tapi dari pemrosesan resource I2C itu sendiri.
+
+Guide Renegade menyebut prerequisite touch:
+- DSDT tidak boleh rusak
+- driver intiqcpep harustermasuk termuat
+- TSC1 normalnya punya _DEP ke PEP0, GIO0, IC13
+- PEP0 menyediakan LPMX/LPXC untuk power resource touch
+
+Sumber
+------
+1. Renegade Project touch guide
+   https://github.com/edk2-porting/renegade-project.org/blob/master/en/windows/touch.md
+   Raw:
+   https://raw.githubusercontent.com/edk2-porting/renegade-project.org/master/en/windows/touch.md
+
+   Fakta penting dari guide:
+   - "you need to make sure your DSDT table is not very broken and core
+      drivers such as qcpep gets loaded correctly."
+   - Contoh TSC1 OnePlus 6T:
+       _HID MSHW1003
+       _DEP { \_SB.PEP0, \_SB.GIO0, \_SB.IC13 }
+       I2cSerialBusV2 (0x0020, ControllerInitiated, 0x00061A80,
+           AddressingMode7Bit, "\\_SB.IC13", 0x00,
+           ResourceConsumer, , Exclusive, )
+       GpioInt / GpioIo dengan resource source "\\_SB.GIO0"
+   - Contoh IC13:
+       _HID QCOM0220
+       _UID 0x0D
+       _DEP { \_SB.PEP0 }
+       Memory32Fixed + Interrupt
+   - Contoh PEP0:
+       _HID QCOM0237
+       _CID PNP0D80
+       Method LPMX { Return (LPXC) }
+       Name LPXC, Package (0x01) { ... power resources ... }
+
+2. DSDT lokal edk2-msm (sdm845)
+   full/work/edk2-msm/Platform/Qualcomm/sdm845/AcpiTables/compat/DSDT.dsl
+   - TSC1 MSHW1003 memakai I2cSerialBusV2 + GpioInt + GpioIo dengan
+     _DEP ke PEP0, GIO0, IC13.
+   - IC13 QCOM0220 _UID 0x0D, MMIO 0x00A90000/0x4000, IRQ 0x185.
+   - Format I2cSerialBusV2 identik dengan ASL yang dipakai di tissue,
+     jadi sintaks descriptor bukan masalah.
+
+3. Driver qcpep dari beryllium driver pack
+   C:\Users\Administrator\Downloads\beryllium-drivers\
+     components\QC845\Device\DEVICE.SOC_QC845.BERYLLIUM_MINIMAL\
+     Drivers\SOC\PowerManagement\
+       qcpep.wd850.inf
+       qcpep850.sys
+       qcpep850.cat
+
+   INF hardware ID utama: ACPI\QCOM0237 (PEP0).
+   Juga mengikat QCOM027F..QCOM0289, QCOM02AB..QCOM02B2,
+   QCOM02C8..QCOM02CC, QCOM02DA, QCOM0299..QCOM02A0, QCOM02EE/02EF,
+   QCOM0294.
+
+Catatan khusus tissot / MSM8953
+-------------------------------
+- DSDT keyfix86 tidak punya PEP0 sama sekali.
+- keyfix98 menambahkan PEP0 minimal:
+    _HID QCOM0237
+    _CID PNP0D80
+    _UID 0
+    Method LPMX { Return (LPXC) }
+    Name LPXC, Package (0x00) {}
+- keyfix98 mengaktifkan IC13 QCOM0220 dan TSC1 FTTS8719 dengan
+  _CRS I2C only (0x38, 400 kHz), GIO0 masih disembunyikan.
+- Driver qcpep850 dari SDM845 belum terbukti kompatibel dengan MSM8953.
+  Ini uji awal: apakah keberadaan PEP0 + qcpep cukup untuk menghilangkan
+  hang saat I2C resource diproses Windows.
+- Jika PEP0 minimal belum cukup, langkah berikutnya adalah mengisi LPXC
+  dengan power resource nyata tissot:
+    - PM8953 L10 untuk vdd touch
+    - PM8953 L6 untuk vcc_i2c
+    - GPIO64 reset, GPIO65 IRQ
+  Referensi device tree:
+    zhantech/android_kernel_msm8953, branch KSU-Non-OC,
+    arch/arm64/boot/dts/qcom/tissot/msm8953-qrd-tissot.dtsi
+
+Status uji
+----------
+- keyfix89: IC13 + TSC1, GIO0 hidden, _CRS penuh -> stuck
+- keyfix90: GIO0 active empty _CRS + IC13 + TSC1 -> stuck
+- keyfix91: IC13 + TSC1, _CRS kosong -> boot
+- keyfix92: IC13 + TSC1, _CRS I2C only -> stuck
+- keyfix95: sama, HID TSC1 dummy -> stuck
+- keyfix96: sama, HID IC13 + TSC1 dummy -> stuck
+- keyfix98: PEP0 + IC13 + TSC1, _CRS I2C only -> belum diuji
