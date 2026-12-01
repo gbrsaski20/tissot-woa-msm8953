@@ -1,0 +1,32 @@
+## @file
+#  Expose SDCC1 (eMMC) as a non-discoverable SDHCI device.
+#
+#  RegisterNonDiscoverableMmioDevice() builds the device path and the ACPI
+#  MMIO descriptor itself, so no hand-written protocol/GUID tables are needed.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = TissotSdccDxe
+  FILE_GUID                      = 9f2c1b6d-4a85-4e31-9d77-0c1f2a3b4e55
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TissotSdccDxeEntryPoint
+
+[Sources]
+  TissotSdccDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  DebugLib
+  NonDiscoverableDeviceRegistrationLib
+
+[Depex]
+  TRUE

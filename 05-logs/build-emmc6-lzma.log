@@ -1,0 +1,465 @@
+EDK2 Path: /c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Common/edk2
+EDK2_PLATFORMS Path: /c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Common/edk2-platforms
+msgfmt not found: skipping SimpleInit locale compilation
+Loading previous configuration from C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/workspace/Conf/BuildEnv.sh
+Using EDK2 in-source Basetools
+WORKSPACE: C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/workspace
+EDK_TOOLS_PATH: C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/Common/edk2/BaseTools
+CONF_PATH: C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/workspace/Conf
++ '[' 1 '!=' 1 ']'
++ SPLIT_DSDT=false
++ EXT=
++ '[' -f configs/devices/tissot.conf ']'
++ source configs/devices/tissot.conf
+++ SOC_PLATFORM=MSM8953
+++ VENDOR_NAME=Xiaomi
+++ PLATFORM_NAME=tissot
+++ BOOTIMG_OS_PATCH_LEVEL=2025-07
+++ BOOTIMG_OS_VERSION=15.0.0
+++ BOOTIMG_HEADER_VERSION=0
++ typeset -l SOC_PLATFORM_L=MSM8953
++ '[' -f configs/msm8953.conf ']'
++ source configs/msm8953.conf
+++ FD_BASE=0xCE000000
+++ FD_SIZE=0x02000000
++ source configs/devices/tissot.conf
+++ SOC_PLATFORM=MSM8953
+++ VENDOR_NAME=Xiaomi
+++ PLATFORM_NAME=tissot
+++ BOOTIMG_OS_PATCH_LEVEL=2025-07
+++ BOOTIMG_OS_VERSION=15.0.0
+++ BOOTIMG_HEADER_VERSION=0
++ false
++ _load_platform_hooks Platform/platform.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Platform/platform.sh.inc' ']'
++ _load_platform_hooks Silicon/platform.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Silicon/platform.sh.inc' ']'
++ source '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Silicon/platform.sh.inc'
++ _load_platform_hooks Silicon/Qualcomm/platform.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Silicon/Qualcomm/platform.sh.inc' ']'
++ _load_platform_hooks Platform/Xiaomi/platform.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Platform/Xiaomi/platform.sh.inc' ']'
++ _load_platform_hooks Silicon/Qualcomm/msm8953/platform.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Silicon/Qualcomm/msm8953/platform.sh.inc' ']'
++ source '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Silicon/Qualcomm/msm8953/platform.sh.inc'
++ _load_platform_hooks Platform/Xiaomi/msm8953/platform.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Platform/Xiaomi/msm8953/platform.sh.inc' ']'
++ _load_platform_hooks Platform/Xiaomi/msm8953/tissot.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.sh.inc' ']'
++ _load_platform_hooks Platform/Xiaomi/msm8953/tissot.sh.inc
++ '[' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.sh.inc' ']'
++ _call_hook platform_pre_acpi
++ local NAME=platform_pre_acpi
++ shift
++ declare -F platform_pre_acpi
++ return 0
++ false
++ rm -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/boot-tissot.img' '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/uefi-tissot*'
++ 'C:\Users\Administrator\AppData\Local\Programs\WorkBuddyAI\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\safe-bin/rm' -f '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/boot-tissot.img' '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/uefi-tissot*'
++ case "${MODE}" in
++ _MODE=DEBUG
++ echo 'Building BootShim'
+Building BootShim
++ pushd '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/tools/BootShim'
+~/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/tools/BootShim ~/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm
++ rm -f BootShim.bin BootShim.elf BootShim.Dualboot.bin BootShim.Dualboot.elf
++ 'C:\Users\Administrator\AppData\Local\Programs\WorkBuddyAI\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\safe-bin/rm' -f BootShim.bin BootShim.elf BootShim.Dualboot.bin BootShim.Dualboot.elf
++ make UEFI_BASE=0xCE000000 UEFI_SIZE=0x02000000
+"C:/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/tools/win/zig/ziglang/zig.exe" cc -target aarch64-linux-gnu -c BootShim.S -o BootShim.elf -DUEFI_BASE=0xCE000000 -DUEFI_SIZE=0x02000000
+"C:/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/tools/win/zig/ziglang/zig.exe" objcopy -O binary BootShim.elf BootShim.bin
+"C:/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/tools/win/zig/ziglang/zig.exe" cc -target aarch64-linux-gnu -c BootShim.Dualboot.S -o BootShim.Dualboot.elf -DUEFI_BASE=0xCE000000 -DUEFI_SIZE=0x02000000
+"C:/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/tools/win/zig/ziglang/zig.exe" objcopy -O binary BootShim.Dualboot.elf BootShim.Dualboot.bin
++ popd
+~/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm
++ _call_hook platform_pre_build
++ local NAME=platform_pre_build
++ shift
++ declare -F platform_pre_build
++ return 0
++ mkdir -p '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Common/edk2/Conf'
++ cp '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/tools/build_rule.txt' '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/tools/tools_def.txt' '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Common/edk2/Conf/'
++ build -s -n 0 -a AARCH64 -t CLANG38 -p '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Platform/Xiaomi/msm8953/tissot.dsc' -b DEBUG -D FIRMWARE_VER=e195262 -D USE_UART=0 -D FIX_CLANG=0 -D NO_EXCEPTION_DISPLAY=0 -D FD_BASE=0xCE000000 -D FD_SIZE=0x02000000 -D ENABLE_LINUX_UTILS=
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+Build environment: Windows-10-10.0.19045-SP0
+Build start time: 10:32:32, Nov.27 2026
+
+WORKSPACE        = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace
+PACKAGES_PATH    = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\common\edk2;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\common\edk2-p~1;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\gpldri~1\library\simple~1;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\gpldrivers
+EDK_TOOLS_PATH   = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\common\edk2\basetools
+CONF_PATH        = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\conf
+PYTHON_COMMAND   = python
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+
+Processing meta-data .
+Architecture(s)  = AARCH64
+Build target     = DEBUG
+Toolchain        = CLANG38
+
+Active Platform          = C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Platform\Xiaomi\msm8953\tissot.dsc
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+...C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+.Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+.Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+Parser...
+C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\QcomCommonDsc.inc(26): warning: Suspicious expression: == Comparison between Operand of string type and Boolean/Number Type always return False.
+    !if $(ENABLE_LINUX_UTILS) == 1 
+.C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+...C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+..C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+.C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+.C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+ done!
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseStackCheckLib\BaseStackCheckLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\CompilerIntrinsicsLib\CompilerIntrinsicsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiDriverEntryPoint\UefiDriverEntryPoint.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeReportStatusCodeLib\DxeReportStatusCodeLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiRuntimeServicesTableLib\UefiRuntimeServicesTableLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiDevicePathLib\UefiDevicePathLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiMemoryAllocationLib\UefiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiBootServicesTableLib\UefiBootServicesTableLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugLibSerialPort\BaseDebugLibSerialPort.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\Msm8953UartSerialPortLib\Msm8953UartSerialPortLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BasePrintLib\BasePrintLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugPrintErrorLevelLib\BaseDebugPrintErrorLevelLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseIoLibIntrinsic\BaseIoLibIntrinsic.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\RegisterFilterLibNull\RegisterFilterLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseLib\BaseLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxePcdLib\DxePcdLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseMemoryLib\BaseMemoryLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\VirtualRealTimeClockLib\VirtualRealTimeClockLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\FrameBufferBltLib\FrameBufferBltLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmSmcPsciResetSystemLib\ArmSmcPsciResetSystemLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmSmcLib\ArmSmcLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\GPLDRI~1\Library\SIMPLE~1\libs\libufdt\UfdtLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\PlatformPrePiLib\PlatformPrePiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\MemoryInitPeiLib\PeiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\PlatformPeiLib\PlatformPeiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Library\MemoryMapHelperLib\MemoryMapHelperLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiMemoryAllocationLib\PrePiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\Xiaomi\msm8953\Library\tissot\PlatformMemoryMapLib\PlatformMemoryMapLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiLib\PrePiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiExtractGuidedSectionLib\PrePiExtractGuidedSectionLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\PrePiHobLib\PrePiHobLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BasePerformanceLibNull\BasePerformanceLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPlatformPkg\Library\PrePiHobListPointerLib\PrePiHobListPointerLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiScsiLib\UefiScsiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\SOCSmbiosInfoLib\SOCSmbiosInfoLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\GPLDRI~1\Library\SIMPLE~1\src\lib\SimpleInitLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\TimeBaseLib\TimeBaseLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\FdtLib\FdtLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\GPLDRI~1\Library\SIMPLE~1\libs\compatible\SimpleInitCompatible.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\RenegadePkg\Library\PlatformBootManagerLib\PlatformBootManagerLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootLogoLib\BootLogoLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCapsuleLibNull\DxeCapsuleLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\MsPlatformDevicesLib\MsPlatformDevicesLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\LzmaCustomDecompressLib\LzmaCustomDecompressLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCrc32GuidedSectionExtractLib\DxeCrc32GuidedSectionExtractLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DebugAgentLibNull\DebugAgentLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCorePerformanceLib\DxeCorePerformanceLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseUefiDecompressLib\BaseUefiDecompressLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxeExtractGuidedSectionLib\DxeExtractGuidedSectionLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxeCoreHobLib\DxeCoreHobLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxeCoreEntryPoint\DxeCoreEntryPoint.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeCoreMemoryAllocationLib\DxeCoreMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BaseBmpSupportLib\BaseBmpSupportLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffLib\BasePeCoffLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffExtraActionLibNull\BasePeCoffExtraActionLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\CustomizedDisplayLib\CustomizedDisplayLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellAcpiViewCommandLib\UefiShellAcpiViewCommandLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellNetwork1CommandsLib\UefiShellNetwork1CommandsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellInstall1CommandsLib\UefiShellInstall1CommandsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellDebug1CommandsLib\UefiShellDebug1CommandsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellDriver1CommandsLib\UefiShellDriver1CommandsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel3CommandsLib\UefiShellLevel3CommandsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel1CommandsLib\UefiShellLevel1CommandsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLevel2CommandsLib\UefiShellLevel2CommandsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\NetworkPkg\Library\DxeNetLib\DxeNetLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellBcfgCommandLib\UefiShellBcfgCommandLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellCommandLib\UefiShellCommandLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiHandleParsingLib\UefiHandleParsingLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Library\UefiShellLib\UefiShellLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseOrderedCollectionRedBlackTreeLib\BaseOrderedCollectionRedBlackTreeLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiFileHandleLib\UefiFileHandleLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugLibNull\BaseDebugLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\NonDiscoverableDeviceRegistrationLib\NonDiscoverableDeviceRegistrationLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxeSecurityManagementLib\DxeSecurityManagementLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Library\DxeDtPlatformDtbLoaderLibDefault\DxeDtPlatformDtbLoaderLibDefault.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BasePcdLibNull\BasePcdLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmExceptionLib\ArmExceptionLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseCpuLib\BaseCpuLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmMmuLib\ArmMmuBaseLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\DefaultExceptionHandlerLib\DefaultExceptionHandlerLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmDisassemblerLib\ArmDisassemblerLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmCacheMaintenanceLib\ArmCacheMaintenanceLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootMaintenanceManagerUiLib\BootMaintenanceManagerUiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BootManagerUiLib\BootManagerUiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DeviceManagerUiLib\DeviceManagerUiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiApplicationEntryPoint\UefiApplicationEntryPoint.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\FileExplorerLib\FileExplorerLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiBootManagerLib\UefiBootManagerLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\DxePerformanceLib\DxePerformanceLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BasePeCoffGetEntryPointLib\BasePeCoffGetEntryPointLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxeServicesLib\DxeServicesLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiSortLib\UefiSortLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmGicArchLib\ArmGicArchLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Drivers\ArmGic\ArmGicLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VariablePolicyHelperLib\VariablePolicyHelperLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VariablePolicyLib\VariablePolicyLibRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\BaseVariableFlashInfoLib\BaseVariableFlashInfoLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\VarCheckLib\VarCheckLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\AuthVariableLibNull\AuthVariableLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\TpmMeasurementLibNull\TpmMeasurementLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxeServicesTableLib\DxeServicesTableLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiRuntimeLib\UefiRuntimeLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseSynchronizationLib\BaseSynchronizationLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseSafeIntLib\BaseSafeIntLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxeHobLib\DxeHobLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmArchTimerLib\ArmArchTimerLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmGenericTimerPhyCounterLib\ArmGenericTimerPhyCounterLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\ArmLib\ArmBaseLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiHiiLib\UefiHiiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiUsbLib\UefiUsbLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiLib\UefiLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Library\UefiHiiServicesLib\UefiHiiServicesLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\Xiaomi\msm8953\TissotEmmcDiagDxe\TissotEmmcDiagDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\EmbeddedMonotonicCounter\EmbeddedMonotonicCounter.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SerialDxe\SerialDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\Xiaomi\msm8953\TissotSdccDxe\TissotSdccDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Disk\UnicodeCollation\EnglishDxe\EnglishDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\PrintDxe\PrintDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\DevicePathDxe\DevicePathDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\RenegadePkg\Drivers\LogoDxe\LogoDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\WatchdogTimerDxe\WatchdogTimer.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\CapsuleRuntimeDxe\CapsuleRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\PrePi\PrePi.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMouseAbsolutePointerDxe\UsbMouseAbsolutePointerDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\MetronomeDxe\MetronomeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDevice.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\StatusCodeHandler\RuntimeDxe\StatusCodeHandlerRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\AcpiTableDxe\AcpiTableDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Scsi\ScsiDiskDxe\ScsiDiskDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\FvSimpleFileSystemDxe\FvSimpleFileSystemDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\SdMmcPciHcDxe\SdMmcPciHcDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\RealTimeClockRuntimeDxe\RealTimeClockRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\EsrtFmpDxe\EsrtFmpDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\RenegadePkg\Drivers\SetCPUFreqDxe\SetCPUFreqDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Disk\DiskIoDxe\DiskIoDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SimpleFbDxe\SimpleFbDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMassStorageDxe\UsbMassStorageDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Drivers\TimerDxe\TimerDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\ResetSystemRuntimeDxe\ResetSystemRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Scsi\ScsiBusDxe\ScsiBusDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\ConPlatformDxe\ConPlatformDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\RenegadePkg\Drivers\PlatformSmbiosDxe\PlatformSmbiosDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\BdsDxe\BdsDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Core\Dxe\DxeMain.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\BootGraphicsResourceTableDxe\BootGraphicsResourceTableDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Core\RuntimeDxe\RuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\DisplayEngineDxe\DisplayEngineDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Drivers\VirtualKeyboardDxe\VirtualKeyboardDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ShellPkg\Application\Shell\Shell.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\RenegadePkg\Application\Reboot2PayloadApp\Reboot2PayloadApp.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Disk\PartitionDxe\PartitionDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsTCMDxe\SynapticsTCMDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\RenegadePkg\Drivers\KernelErrataPatcher\KernelErrataPatcher.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\SimpleTextInOutSerial\SimpleTextInOutSerial.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\DriverHealthManagerDxe\DriverHealthManagerDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SmbiosDxe\SmbiosDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\ConSplitterDxe\ConSplitterDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\HiiDatabaseDxe\HiiDatabaseDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\NonDiscoverablePciDeviceDxe\NonDiscoverablePciDeviceDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\FatPkg\EnhancedFatDxe\Fat.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbMouseDxe\UsbMouseDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SecurityStubDxe\SecurityStubDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\SetupBrowserDxe\SetupBrowserDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\EmbeddedPkg\Drivers\DtPlatformDxe\DtPlatformDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\PCD\Dxe\Pcd.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\TerminalDxe\TerminalDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Drivers\CpuDxe\CpuDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\QcomPkg\Drivers\SynapticsRmi4Dxe\SynapticsTouchDevice.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Console\GraphicsConsoleDxe\GraphicsConsoleDxe.inf [AARCH64]
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Application\UiApp\UiApp.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Drivers\ArmGic\ArmGicDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Pci\PciBusDxe\PciBusDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Sd\EmmcDxe\EmmcDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\ReportStatusCodeRouter\RuntimeDxe\ReportStatusCodeRouterRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Acpi\AcpiPlatformDxe\AcpiPlatformDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Universal\Variable\RuntimeDxe\VariableRuntimeDxe.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe.inf [AARCH64]
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:31: SyntaxWarning: invalid escape sequence '\s'
+  gLineControlDirective = re.compile('^\s*#(?:line)?\s+([0-9]+)\s+"*([^"]*)"')
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:33: SyntaxWarning: invalid escape sequence '\s'
+  gTypedefPattern = re.compile("^\s*typedef\s+struct(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:35: SyntaxWarning: invalid escape sequence '\s'
+  gPragmaPattern = re.compile("^\s*#pragma\s+pack", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:37: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_SinglePattern = re.compile("^\s*typedef", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:39: SyntaxWarning: invalid escape sequence '\s'
+  gTypedef_MulPattern = re.compile("^\s*(typedef)?\s+(struct|union)(\s+\w+)?\s*[{]*$", re.MULTILINE)
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\Trim\Trim.py:54: SyntaxWarning: invalid escape sequence '\s'
+  gAslIncludePattern = re.compile("^(\s*)[iI]nclude\s*\(\"?([^\"\(\)]+)\"\)", re.MULTILINE)
+
+Fd File Name:MSM8953_UEFI (c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\Build\tissot\DEBUG_CLANG38\FV\MSM8953_UEFI.fd)
+
+Generate Region at Offset 0x0
+   Region Size = 0x2000000
+   Region Name = FV
+
+Generating FVMAIN_COMPACT FV
+
+Generating FVMAIN FV
+###########
+GUID cross reference file can be found at c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\Build\tissot\DEBUG_CLANG38\FV\Guid.xref
+
+FV Space Information
+FVMAIN [99%Full] 5096448 (0x4dc400) total, 5096408 (0x4dc3d8) used, 40 (0x28) free
+FVMAIN_COMPACT [2%Full] 33554432 (0x2000000) total, 754192 (0xb8210) used, 32800240 (0x1f47df0) free
+
+- Done -
+Build end time: 10:33:06, Nov.27 2026
+Build total time: 00:00:34
+
++ _call_hook platform_build_kernel
++ local NAME=platform_build_kernel
++ shift
++ declare -F platform_build_kernel
++ eval platform_build_kernel
+++ platform_build_kernel
+++ local KERNEL_OUT=C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/workspace/uefi-tissot-kernel
+++ cat '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/tools/BootShim/BootShim.bin' C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/workspace/Build/tissot/DEBUG_CLANG38/FV/MSM8953_UEFI.fd
+++ gzip -c
+++ cat C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/workspace/uefi-tissot.img.gz '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/Platform/Xiaomi/msm8953/FdtBlob_compat/tissot.dtb'
++ return 0
++ _call_hook platform_build_bootimg
++ local NAME=platform_build_bootimg
++ shift
++ declare -F platform_build_bootimg
++ eval platform_build_bootimg
+++ platform_build_bootimg
+++ python3 '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/tools/mkbootimg.py' --kernel C:/Users/ADMINI~1/WORKBU~3/209233~1/TISSOT~1/work/edk2-msm/workspace/uefi-tissot-kernel --ramdisk ramdisk --base 0x80000000 --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --pagesize 2048 --os_version 15.0.0 --os_patch_level 2025-07 --header_version 0 -o '/c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/boot-tissot.img'
++ return 0
++ echo 'Build done: /c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/boot-tissot.img'
+Build done: /c/Users/Administrator/WorkBuddy AI/2026-11-25-21-51-48/tissot-uefi/work/edk2-msm/boot-tissot.img
++ false
++ set +x

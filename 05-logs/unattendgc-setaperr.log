@@ -1,0 +1,2 @@
+﻿2021-06-05 07:26:26, Error                        [windeploy.exe] Found failed generalization state [6] --> system is in an invalid state
+2021-06-05 07:26:26, Error                        [windeploy.exe] Failure occured during online installation; cannot complete at this time [0x8030000C]

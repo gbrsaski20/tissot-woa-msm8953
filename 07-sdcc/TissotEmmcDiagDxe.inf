@@ -1,0 +1,39 @@
+## @file
+## Paints the eMMC bring-up status on the panel, then halts.
+##
+## Tissot has no usable input in UEFI, so this replaces "drivers" + "map -r"
+## from the Shell. See TissotEmmcDiagDxe.c for the legend.
+##
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TissotEmmcDiagDxe
+  FILE_GUID                      = b7c3e1a4-2f58-4d19-8c6e-5a9b0d7f3e21
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TissotEmmcDiagDxeEntryPoint
+
+[Sources]
+  TissotEmmcDiagDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiBlockIoProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiSdMmcPassThruProtocolGuid
+  gEdkiiNonDiscoverableDeviceProtocolGuid
+
+[Depex]
+  TRUE

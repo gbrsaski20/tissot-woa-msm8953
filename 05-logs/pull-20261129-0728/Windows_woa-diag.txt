@@ -1,0 +1,147 @@
+===== WOA BOOT DIAG ===== 
+date=Sat 06/05/2021 time= 7:41:11.04 
+ 
+--- whoami --- 
+nt authority\system
+ 
+--- HKLM\SYSTEM\Setup --- 
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup
+    CmdLine    REG_SZ    cmd /c oobe\w.cmd
+    OOBEInProgress    REG_DWORD    0x1
+    OsLoaderPath    REG_SZ    \
+    RespecializeCmdLine    REG_SZ    Sysprep\sysprep.exe /respecialize /quiet
+    RestartSetup    REG_DWORD    0x0
+    SetupPhase    REG_DWORD    0x0
+    SetupSupported    REG_DWORD    0x1
+    SetupType    REG_DWORD    0x0
+    SystemPartition    REG_SZ    \Device\HarddiskVolume52
+    SystemSetupInProgress    REG_DWORD    0x1
+    CloneTag    REG_MULTI_SZ    Sat Jun 05 14:19:02 2021
+    WorkingDirectory    REG_SZ    C:\Windows\Panther
+    SetupShutdownRequired    REG_DWORD    0x1
+    Respecialize    REG_DWORD    0x0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\AFD
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\CoreMessagingRegistrar
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\ERSvc
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\EventLog
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\LSM
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\NetSetupSvc
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\PlugPlay
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\Power
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\ProfSvc
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\ProtectedStorage
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\RPCSS
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\SamSs
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\sppsvc
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\SystemEventsBroker
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\AllowStart\WS2IFSL
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\BuildUpdate
+    SourceOSVersion    REG_QWORD    0xa000055f0013e
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\DJOIN
+    OnlineSetupComputerNameSet    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Pid
+    Pid    REG_SZ    00000270
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines
+    CurrentVersion    REG_SZ    2.0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\1.0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\1.0\0
+    Flags    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\1.0\0\CoreOS
+    DisplayName    REG_SZ    Windows Core OS Components
+    Type    REG_DWORD    0x0
+    Version    REG_SZ    6.0.6000.16386
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\2.0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\2.0\0
+    Flags    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\2.0\0\CoreOS
+    DisplayName    REG_SZ    Windows Core OS Components
+    Type    REG_DWORD    0x0
+    Version    REG_SZ    6.0.6000.16386
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\2.0\1
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Baselines\2.0\1\CoreOS
+    DisplayName    REG_SZ    Windows Core OS Components
+    Type    REG_DWORD    0x0
+    Version    REG_SZ    10.0.22000.1
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Components
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Service Reporting API\Components\CoreOS
+    DisplayName    REG_SZ    Windows Core OS Components
+    Type    REG_DWORD    0x0
+    Version    REG_SZ    10.0.22000.1
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\SetupCl
+    BlockOperations    REG_DWORD    0x0
+    HiveTime    REG_DWORD    0x3a9dd
+    FileACLTime    REG_DWORD    0x0
+    RunTime    REG_DWORD    0x3a9ed
+    ExecutionSuccessful    REG_DWORD    0x1
+    NTSTATUS    REG_DWORD    0x0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\SetupCl\PendingRequest
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Status
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Status\ChildCompletion
+    setup.exe    REG_DWORD    0x0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Status\SysprepStatus
+    GeneralizationState    REG_DWORD    0x4
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Timers
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Timers\OobeBootPerf
+    StartLow    REG_DWORD    0xfc905b93
+    StartHigh    REG_DWORD    0x1d75a15
+    StopLow    REG_DWORD    0x0
+    StopHigh    REG_DWORD    0x0
+
+HKEY_LOCAL_MACHINE\SYSTEM\Setup\Timers\SysprepPnpTimer
+    StartLow    REG_DWORD    0x44b3b6d
+    StartHigh    REG_DWORD    0x1d75a16
+    StopLow    REG_DWORD    0x29d5e88b
+    StopHigh    REG_DWORD    0x1d75a16
+
+ 
+--- HKLM\SYSTEM\Select --- 
+
+HKEY_LOCAL_MACHINE\SYSTEM\Select
+    Current    REG_DWORD    0x1
+    Default    REG_DWORD    0x1
+    Failed    REG_DWORD    0x0
+    LastKnownGood    REG_DWORD    0x1
+
+ 
+--- disks --- 

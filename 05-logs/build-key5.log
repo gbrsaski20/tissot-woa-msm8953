@@ -1,0 +1,52 @@
+C:\Users\Administrator\WorkBuddy AI\2026-11-25-21-51-48\tissot-uefi\work\edk2-msm\Common\edk2\BaseTools\Source\Python\AutoGen\GenMake.py:31: SyntaxWarning: invalid escape sequence '\('
+  gMacroPattern = re.compile("([_A-Z][_A-Z0-9]*)[ \t]*\((.+)\)", re.UNICODE)
+Build environment: Windows-10-10.0.19045-SP0
+Build start time: 16:07:59, Nov.26 2026
+
+WORKSPACE        = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace
+PACKAGES_PATH    = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\common\edk2;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\common\edk2-p~1;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\gpldri~1\library\simple~1;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm;c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\gpldrivers
+EDK_TOOLS_PATH   = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\common\edk2\basetools
+CONF_PATH        = c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\Conf
+PYTHON_COMMAND   = python
+
+
+Processing meta-data 
+.Architecture(s)  = AARCH64
+Build target     = RELEASE
+Toolchain        = CLANG38
+
+Active Platform          = C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\Xiaomi\msm8953\tissot.dsc
+Active Module            = C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe.inf
+. done!
+Generating code . done!
+Generating makefile . done!
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseStackCheckLib\BaseStackCheckLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\ArmPkg\Library\CompilerIntrinsicsLib\CompilerIntrinsicsLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiMemoryAllocationLib\UefiMemoryAllocationLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiDriverEntryPoint\UefiDriverEntryPoint.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\UefiBootServicesTableLib\UefiBootServicesTableLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugLibSerialPort\BaseDebugLibSerialPort.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Silicon\Qualcomm\msm8953\Library\Msm8953UartSerialPortLib\Msm8953UartSerialPortLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BasePrintLib\BasePrintLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseDebugPrintErrorLevelLib\BaseDebugPrintErrorLevelLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseIoLibIntrinsic\BaseIoLibIntrinsic.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\RegisterFilterLibNull\RegisterFilterLibNull.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseLib\BaseLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\DxePcdLib\DxePcdLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Common\edk2\MdePkg\Library\BaseMemoryLib\BaseMemoryLib.inf [AARCH64]
+Building ... C:\Users\ADMINI~1\WORKBU~3\209233~1\TISSOT~1\work\edk2-msm\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe.inf [AARCH64]
+objcopy not needed for c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.dll
+        1 file(s) copied.
+--strip-unneeded -R .eh_frame c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.dll
+ c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.dll
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+c:\users\admini~1\workbu~3\209233~1\tissot~1\work\edk2-msm\workspace\Build\tissot\RELEASE_CLANG38\AARCH64\Platform\Xiaomi\msm8953\TissotKeyDxe\TissotKeyDxe\DEBUG\TissotKeyDxe.map
+        1 file(s) copied.
+        1 file(s) copied.
+
+- Done -
+Build end time: 16:08:09, Nov.26 2026
+Build total time: 00:00:10
+
