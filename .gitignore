@@ -13,3 +13,6 @@ __pycache__/
 *.pyc
 .vscode/
 .idea/
+
+# Payload besar: driver pack 62 MB melebihi batas nyaman GitHub
+**/*.zip
